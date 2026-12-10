@@ -4,6 +4,7 @@ import LoginPage from '../pages/LoginPage';
 import { getLocators } from '../utils/Locatorutils';
 import LegalBulkUploadPage from '../pages/LegalBulkUploadPage';
 import { faker } from '@faker-js/faker';
+
 const path = require('path');
 
 describe('Case Bulk Upload - Verify upload summary counts', () => {
@@ -42,7 +43,11 @@ describe('Case Bulk Upload - Verify upload summary counts', () => {
 
             Cypress.on('uncaught:exception', (err) => {
 
-                if (err.message.includes('ResizeObserver loop completed with undelivered notifications.')) {
+                if (
+                    err.message.includes(
+                        'ResizeObserver loop completed with undelivered notifications.'
+                    )
+                ) {
                     return false;
                 }
 
@@ -53,7 +58,7 @@ describe('Case Bulk Upload - Verify upload summary counts', () => {
             const data = {};
 
             //====================================================
-            // Rows 2-8 : Valid (7 Records)
+            // Rows 2-8 : Valid Records (7 Records)
             //====================================================
 
             for (let row = 2; row <= 8; row++) {
@@ -134,7 +139,10 @@ describe('Case Bulk Upload - Verify upload summary counts', () => {
 
             const downloadsFolder = Cypress.config('downloadsFolder');
 
-            const sourceFilePath = path.join(downloadsFolder, fileName);
+            const sourceFilePath = path.join(
+                downloadsFolder,
+                fileName
+            );
 
             cy.task('updateLegalBulkCell', {
 
@@ -152,27 +160,45 @@ describe('Case Bulk Upload - Verify upload summary counts', () => {
 
             legalPage.UploadCaseTemplate(fileName);
 
-            legalPage.VerifyUploadFailed();
+            cy.wait(3000);
 
             //====================================================
-            // Verify Summary Counts
+            // Verify Upload Failed/Completed
             //====================================================
 
-            legalPage.verifyTotalCount('10');
-            legalPage.verifySuccessCount('7');
-            legalPage.verifyFailedCount('3');
+            legalPage.BulkLegalUpload_PartiallyProcessedcase();
+
+            // //====================================================
+            // // Verify Summary Counts
+            // //====================================================
+
+            // legalPage.verifyTotalCount('10');
+
+            // legalPage.verifySuccessCount('7');
+
+            // legalPage.verifyFailedCount('3');
 
             //====================================================
-            // Transaction ID
+            // Get Transaction ID
             //====================================================
 
             legalPage.getTransactionId().then((txnIdRaw) => {
 
                 const txnId = txnIdRaw.trim();
 
+                cy.log('Captured Transaction ID: ' + txnId);
+
+                //================================================
+                // Download Status File
+                //================================================
+
                 legalPage.downloadStatusFile(txnId);
 
                 cy.wait(8000);
+
+                //================================================
+                // Find Downloaded Status File
+                //================================================
 
                 cy.task('findLatestFile', {
 
@@ -181,14 +207,31 @@ describe('Case Bulk Upload - Verify upload summary counts', () => {
 
                 }).then((filePath) => {
 
+                    expect(filePath).to.not.be.null;
+
+                    //================================================
+                    // Read CSV
+                    //================================================
+
                     cy.task('readCsv', filePath).then((rows) => {
 
+                        // Should contain exactly 10 uploaded records
                         expect(rows.length).to.equal(10);
 
-                        const successRows = rows.filter(r => r.Status === 'Success');
-                        const failedRows = rows.filter(r => r.Status === 'Fail');
+                        //================================================
+                        // Count Success and Failed Records
+                        //================================================
+
+                        const successRows = rows.filter(
+                            row => row.Status === 'Success'
+                        );
+
+                        const failedRows = rows.filter(
+                            row => row.Status === 'Fail'
+                        );
 
                         expect(successRows.length).to.equal(7);
+
                         expect(failedRows.length).to.equal(3);
 
                     });

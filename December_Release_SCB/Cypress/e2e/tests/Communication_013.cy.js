@@ -28,7 +28,7 @@ describe('Communication Module - Create Trigger Template', () => {
 
       cy.wait(2000);
 
-      communicationPage.CommunicationPage_13();
+      communicationPage.CommunicationPage_12();
     });
   });
 });

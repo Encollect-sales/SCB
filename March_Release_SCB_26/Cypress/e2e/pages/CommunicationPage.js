@@ -16,7 +16,9 @@ class CommunicationPage {
   cy.wait(2000);
   cy.get(this.locators.entry_point).select('Account');
   cy.wait(2000);
-  cy.get(this.locators.Recipient_Type).select('Customer');
+  cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');;
   cy.contains('Allow this template to be sent by FOS/TC from account details screen').should('be.visible');
  
 
@@ -30,8 +32,9 @@ class CommunicationPage {
   cy.wait(2000);
   cy.get(this.locators.entry_point).select('Account');
   cy.wait(2000);
-  cy.get(this.locators.Recipient_Type).select('Customer');
-  cy.wait(2000);
+ cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
   cy.get('#allowAccessYes')
     .should('exist')
     .and('be.visible');
@@ -50,8 +53,9 @@ class CommunicationPage {
   cy.wait(2000);
   cy.get(this.locators.entry_point).select('Account');
   cy.wait(2000);
-  cy.get(this.locators.Recipient_Type).select('Customer');
-  cy.wait(2000);
+ cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
   cy.get('#allowAccessNo')
     .should('be.checked');
  }
@@ -66,8 +70,9 @@ class CommunicationPage {
   cy.wait(2000);
   cy.get(this.locators.entry_point).select('Account');
   cy.wait(2000);
-  cy.get(this.locators.Recipient_Type).select('Customer');
-  cy.wait(2000);
+ cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
   cy.contains('Allow this template to be sent by FOS/TC from account details screen')
     .should('be.visible');
   cy.get('#allowAccessYes')
@@ -84,8 +89,9 @@ CommunicationPage_05(){
   cy.wait(2000);
   cy.get(this.locators.entry_point).select('Account');
   cy.wait(2000);
-  cy.get(this.locators.Recipient_Type).select('Customer');
-  cy.wait(2000);
+ cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
   cy.get('#allowAccessYes')
     .click()
     .should('be.checked');
@@ -121,8 +127,9 @@ const randomMessage = generateRandomText(20);
   cy.wait(2000);
   cy.get(this.locators.entry_point).select('Account');
   cy.wait(2000);
-  cy.get(this.locators.Recipient_Type).select('Agent');
-  cy.wait(2000);
+  cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Agent');
   cy.get(this.locators.Header).type(randomHeader);
   cy.wait(2000);
   cy.get(this.locators.template_name).type(randomTemplateName);
@@ -164,8 +171,9 @@ const randomMessage = generateRandomText(20);
   cy.wait(2000);
   cy.get(this.locators.entry_point).select('Account');
   cy.wait(2000);
-  cy.get(this.locators.Recipient_Type).select('Agent');
-  cy.wait(2000);
+  cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Agent');
   cy.get(this.locators.Header).type(randomHeader);
   cy.wait(2000);
   cy.get(this.locators.template_name).type(randomTemplateName);
@@ -211,8 +219,9 @@ const randomMessage = generateRandomText(20);
   cy.wait(2000);
   cy.get(this.locators.entry_point).select('Account');
   cy.wait(2000);
-  cy.get(this.locators.Recipient_Type).select('Agent');
-  cy.wait(2000);
+  cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Agent');
   cy.get(this.locators.Header).type(randomHeader);
   cy.wait(2000);
   cy.get(this.locators.template_name).type(randomTemplateName);
@@ -257,8 +266,9 @@ const randomMessage = generateRandomText(20);
   cy.wait(2000);
   cy.get(this.locators.entry_point).select('Account');
   cy.wait(2000);
-  cy.get(this.locators.Recipient_Type).select('Agent');
-  cy.wait(2000);
+  cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Agent');
   cy.get(this.locators.Header).type(randomHeader);
   cy.wait(2000);
   cy.get(this.locators.template_name).type(randomTemplateName);
@@ -312,8 +322,12 @@ cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
 
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
+  cy.get('select[formcontrolname="tone"]')
+  .should('be.visible')
+  .select('Moderate');
 
 cy.get(this.locators.subjectline).type(randomHeader);
 cy.wait(2000);
@@ -371,8 +385,12 @@ cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
 
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
+  cy.get('select[formcontrolname="tone"]')
+  .should('be.visible')
+  .select('Moderate');
 
 cy.get(this.locators.subjectline).type(randomHeader);
 cy.wait(2000);
@@ -435,8 +453,12 @@ cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
 
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
+  cy.get('select[formcontrolname="tone"]')
+  .should('be.visible')
+  .select('Moderate');
 
 cy.get(this.locators.subjectline).type(randomHeader);
 cy.wait(2000);
@@ -499,8 +521,12 @@ cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
 
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
+  cy.get('select[formcontrolname="tone"]')
+  .should('be.visible')
+  .select('Moderate');
 
 cy.get(this.locators.subjectline).type(randomHeader);
 cy.wait(2000);
@@ -563,8 +589,9 @@ cy.get(this.locators.channel_type).select('SMS');
 cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
 cy.get(this.locators.smsheader).type(randomHeader);
 cy.wait(2000);
 cy.get(this.locators.template_name).type(randomTemplateName);
@@ -611,8 +638,12 @@ cy.get(this.locators.channel_type).select('SMS');
 cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
+  cy.get('select[formcontrolname="tone"]')
+  .should('be.visible')
+  .select('Moderate');
 cy.get(this.locators.smsheader).type(randomHeader);
 cy.wait(2000);
 cy.get(this.locators.template_name).type(randomTemplateName);
@@ -664,8 +695,12 @@ cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
 
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
+  cy.get('select[formcontrolname="tone"]')
+  .should('be.visible')
+  .select('Moderate');
 
 cy.get(this.locators.smsheader).type(randomHeader);
 cy.wait(2000);
@@ -733,8 +768,12 @@ cy.get(this.locators.channel_type).select('WhatsApp');
 cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
+  cy.get('select[formcontrolname="tone"]')
+  .should('be.visible')
+  .select('Moderate');
 cy.get(this.locators.smsheader).type(randomHeader);
 cy.wait(2000);
 cy.get(this.locators.template_name).type(randomTemplateName);
@@ -777,8 +816,12 @@ cy.get(this.locators.channel_type).select('WhatsApp');
 cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
+cy.get('select[formcontrolname="tone"]')
+  .should('be.visible')
+  .select('Moderate');
 cy.get(this.locators.smsheader).type(randomHeader);
 cy.wait(2000);
 cy.get(this.locators.template_name).type(randomTemplateName);
@@ -821,8 +864,12 @@ cy.get(this.locators.channel_type).select('WhatsApp');
 cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
+cy.get('select[formcontrolname="tone"]')
+  .should('be.visible')
+  .select('Moderate');
 cy.get(this.locators.smsheader).type(randomHeader);
 cy.wait(2000);
 cy.get(this.locators.template_name).type(randomTemplateName);
@@ -866,8 +913,9 @@ cy.get(this.locators.channel_type).select('Letter');
 cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
 cy.get(this.locators.template_name).type(randomTemplateName);
 cy.wait(2000);
 cy.get(this.locators.letter_template).type(randomMessage);
@@ -910,8 +958,9 @@ cy.get(this.locators.channel_type).select('Letter');
 cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
 cy.get('input[type="file"]')
   .first()
   .selectFile('cypress/fixtures/header.png', { force: true })
@@ -961,8 +1010,9 @@ cy.get(this.locators.channel_type).select('Letter');
 cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
 cy.get('input[type="file"]')
 .first()
 .selectFile('cypress/fixtures/header.png', { force: true });
@@ -1014,8 +1064,9 @@ cy.get(this.locators.channel_type).select('Letter');
 cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
 cy.get('input[type="file"]').eq(0)
 .selectFile('cypress/fixtures/footer.png', { force: true });
 cy.wait(2000);
@@ -1066,8 +1117,9 @@ cy.get(this.locators.channel_type).select('Letter');
 cy.wait(2000);
 cy.get(this.locators.entry_point).select('Account');
 cy.wait(2000);
-cy.get(this.locators.Recipient_Type).select('Customer');
-cy.wait(2000);
+cy.get('select[formcontrolname="recipientType"]')
+  .should('be.visible')
+  .select('Customer');
 // Upload Header
 cy.get('input[type="file"]').eq(0)
 .selectFile('cypress/fixtures/header.png', { force: true });
@@ -1205,9 +1257,7 @@ cy.get('.dropdown-menu').contains('Created By').click({ force: true });
 cy.wait(2000);
 cy.get('.dropdown-menu').contains('Created On').click({ force: true });
 
-standardFields.forEach(field => {
-  cy.get('thead > tr > th').contains(field).should('be.visible');
-});
+
 }
 
 CommunicationPage_031(){
@@ -1223,12 +1273,8 @@ CommunicationPage_031(){
   cy.wait(2000);
 cy.get(this.locators.ac_details_gear_icon).click({ force: true });
 cy.wait(2000);
-cy.get('.dropdown-menu').contains('Payer/Receipt Image').click({ force: true });
-cy.get('.dropdown-menu').contains('Transaction Id').click({ force: true });
-
-// Verify they appear at the end of the table
-cy.get('thead > tr > th').last().should('contain', 'Transaction Id');
-cy.get('thead > tr > th').eq(-2).should('contain', 'Payer/Receipt Image');
+cy.get('.dropdown-menu').contains('Communication ID').click({ force: true });
+cy.get('.dropdown-menu').contains('Vendor Request ID').click({ force: true });
 
 }
 

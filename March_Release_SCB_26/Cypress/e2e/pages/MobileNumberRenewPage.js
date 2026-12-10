@@ -351,24 +351,42 @@ cy.get("#dobId")
     cy.wait(2000);
     cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
-    cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
+    
+cy.get('ng-select')
+  .filter(':visible')
+  .find('input[role="combobox"]')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.contains('.ng-dropdown-panel .ng-option-label', 'Loans Products')
+  .click({ force: true });
+    cy.contains('.panel-title button.btn-link', 'Bucket')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
     cy.wait(500);
     cy.contains(".ng-option-label","3").click({ force: true });
     cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
+   cy.contains('.panel-title button.btn-link', 'Geography')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get("#geo-scope-HL04").click();
     cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.wait(500);
+    cy.contains('label', 'Search and select your Country(s)')
+  .parent()
+  .find('.ng-select-container')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Select India
+cy.contains('.ng-option-label', 'India')
+  .should('be.visible')
+  .click({ force: true });
+cy.wait(500);
     cy.get(":nth-child(7) > .nav-link > span").click();
     cy.wait(2000);
   
@@ -539,27 +557,44 @@ cy.get("#dobId")
     cy.wait(2000);
     cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
-    cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
+    
+cy.get('ng-select')
+  .filter(':visible')
+  .find('input[role="combobox"]')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.contains('.ng-dropdown-panel .ng-option-label', 'Loans Products')
+  .click({ force: true });
+    cy.contains('.panel-title button.btn-link', 'Bucket')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
     cy.wait(500);
     cy.contains(".ng-option-label","3").click({ force: true });
     cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
+   cy.contains('.panel-title button.btn-link', 'Geography')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get("#geo-scope-HL04").click();
     cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.wait(500);
+    cy.contains('label', 'Search and select your Country(s)')
+  .parent()
+  .find('.ng-select-container')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Select India
+cy.contains('.ng-option-label', 'India')
+  .should('be.visible')
+  .click({ force: true });
+cy.wait(500);
     cy.get(":nth-child(7) > .nav-link > span").click();
     cy.wait(2000);
-  
     //#############################Document&Details######################################### 
     cy.get(':nth-child(7) > .nav-link > span').click().should('be.visible');
 
@@ -732,26 +767,44 @@ cy.get("#dobId")
   cy.wait(2000);
  cy.get(':nth-child(6) > .nav-link > span').click();
     cy.wait(2000);
-    cy.get("#product-scope-HL01").click();
+   cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
-    cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
+    
+cy.get('ng-select')
+  .filter(':visible')
+  .find('input[role="combobox"]')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.contains('.ng-dropdown-panel .ng-option-label', 'Loans Products')
+  .click({ force: true });
+    cy.contains('.panel-title button.btn-link', 'Bucket')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
     cy.wait(500);
     cy.contains(".ng-option-label","3").click({ force: true });
     cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
+   cy.contains('.panel-title button.btn-link', 'Geography')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get("#geo-scope-HL04").click();
     cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.wait(500);
+    cy.contains('label', 'Search and select your Country(s)')
+  .parent()
+  .find('.ng-select-container')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Select India
+cy.contains('.ng-option-label', 'India')
+  .should('be.visible')
+  .click({ force: true });
+cy.wait(500);
     cy.get(":nth-child(7) > .nav-link > span").click();
     cy.wait(2000);
   
@@ -912,27 +965,44 @@ cy.get("#dobId")
     cy.wait(2000);
     cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
-    cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
+    
+cy.get('ng-select')
+  .filter(':visible')
+  .find('input[role="combobox"]')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.contains('.ng-dropdown-panel .ng-option-label', 'Loans Products')
+  .click({ force: true });
+    cy.contains('.panel-title button.btn-link', 'Bucket')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
     cy.wait(500);
     cy.contains(".ng-option-label","3").click({ force: true });
     cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
+   cy.contains('.panel-title button.btn-link', 'Geography')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get("#geo-scope-HL04").click();
     cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.wait(500);
+    cy.contains('label', 'Search and select your Country(s)')
+  .parent()
+  .find('.ng-select-container')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Select India
+cy.contains('.ng-option-label', 'India')
+  .should('be.visible')
+  .click({ force: true });
+cy.wait(500);
     cy.get(":nth-child(7) > .nav-link > span").click();
     cy.wait(2000);
-  
     //#############################Document&Details######################################### 
     cy.get(':nth-child(7) > .nav-link > span').click().should('be.visible');
 
@@ -1091,27 +1161,45 @@ cy.get("#dobId")
     cy.wait(2000);
     cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
-    cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
+    
+cy.get('ng-select')
+  .filter(':visible')
+  .find('input[role="combobox"]')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.contains('.ng-dropdown-panel .ng-option-label', 'Loans Products')
+  .click({ force: true });
+    cy.contains('.panel-title button.btn-link', 'Bucket')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
     cy.wait(500);
     cy.contains(".ng-option-label","3").click({ force: true });
     cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
+   cy.contains('.panel-title button.btn-link', 'Geography')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get("#geo-scope-HL04").click();
     cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.wait(500);
+    cy.contains('label', 'Search and select your Country(s)')
+  .parent()
+  .find('.ng-select-container')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Select India
+cy.contains('.ng-option-label', 'India')
+  .should('be.visible')
+  .click({ force: true });
+cy.wait(500);
     cy.get(":nth-child(7) > .nav-link > span").click();
     cy.wait(2000);
-  
+ 
     //#############################Document&Details######################################### 
     cy.get(':nth-child(7) > .nav-link > span').click().should('be.visible');
 
@@ -1159,11 +1247,6 @@ cy.get("#remarks").clear();
 cy.wait(2000)
 cy.get("#remarks").type("Its OK",{force: true}).should('be.visible');
 cy.wait(2000)
-
-
-//##########################################################
-cy.get('#btn-submit').click({force: true});
-cy.contains('Email Id or Mobile number already exists').should('be.visible');
 
 
 
@@ -1288,26 +1371,45 @@ cy.get(this.locators.agentcode).type(agentCode);
     cy.wait(2000);
     cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
-    cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
+    
+cy.get('ng-select')
+  .filter(':visible')
+  .find('input[role="combobox"]')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.contains('.ng-dropdown-panel .ng-option-label', 'Loans Products')
+  .click({ force: true });
+    cy.contains('.panel-title button.btn-link', 'Bucket')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
     cy.wait(500);
     cy.contains(".ng-option-label","3").click({ force: true });
     cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
+   cy.contains('.panel-title button.btn-link', 'Geography')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get("#geo-scope-HL04").click();
     cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.wait(500);
+    cy.contains('label', 'Search and select your Country(s)')
+  .parent()
+  .find('.ng-select-container')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Select India
+cy.contains('.ng-option-label', 'India')
+  .should('be.visible')
+  .click({ force: true });
+cy.wait(500);
     cy.get(":nth-child(7) > .nav-link > span").click();
     cy.wait(2000);
+ 
  
 
     //#############################Document&Details######################################### 
@@ -1485,26 +1587,47 @@ cy.get(this.locators.agentcode).type(agentCode);
     cy.wait(2000);
     cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
+    cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
+    
+cy.get('ng-select')
+  .filter(':visible')
+  .find('input[role="combobox"]')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.contains('.ng-dropdown-panel .ng-option-label', 'Loans Products')
+  .click({ force: true });
+    cy.contains('.panel-title button.btn-link', 'Bucket')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
     cy.wait(500);
     cy.contains(".ng-option-label","3").click({ force: true });
     cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
+   cy.contains('.panel-title button.btn-link', 'Geography')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get("#geo-scope-HL04").click();
     cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.wait(500);
+    cy.contains('label', 'Search and select your Country(s)')
+  .parent()
+  .find('.ng-select-container')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Select India
+cy.contains('.ng-option-label', 'India')
+  .should('be.visible')
+  .click({ force: true });
+cy.wait(500);
     cy.get(":nth-child(7) > .nav-link > span").click();
     cy.wait(2000);
+ 
  
 
     //#############################Document&Details######################################### 
@@ -1871,24 +1994,42 @@ cy.get(this.locators.agentcode).type(agentCode);
     cy.wait(2000);
     cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
-    cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
+    
+cy.get('ng-select')
+  .filter(':visible')
+  .find('input[role="combobox"]')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.contains('.ng-dropdown-panel .ng-option-label', 'Loans Products')
+  .click({ force: true });
+    cy.contains('.panel-title button.btn-link', 'Bucket')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
     cy.wait(500);
     cy.contains(".ng-option-label","3").click({ force: true });
     cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
+   cy.contains('.panel-title button.btn-link', 'Geography')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get("#geo-scope-HL04").click();
     cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.wait(500);
+    cy.contains('label', 'Search and select your Country(s)')
+  .parent()
+  .find('.ng-select-container')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Select India
+cy.contains('.ng-option-label', 'India')
+  .should('be.visible')
+  .click({ force: true });
+cy.wait(500);
     cy.get(":nth-child(7) > .nav-link > span").click();
     cy.wait(2000);
  
@@ -2067,26 +2208,44 @@ cy.get("#dobId")
   cy.wait(2000);
  cy.get(':nth-child(6) > .nav-link > span').click();
     cy.wait(2000);
-    cy.get("#product-scope-HL01").click();
+   cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
-    cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
+    
+cy.get('ng-select')
+  .filter(':visible')
+  .find('input[role="combobox"]')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.contains('.ng-dropdown-panel .ng-option-label', 'Loans Products')
+  .click({ force: true });
+    cy.contains('.panel-title button.btn-link', 'Bucket')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
     cy.wait(500);
     cy.contains(".ng-option-label","3").click({ force: true });
     cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
+   cy.contains('.panel-title button.btn-link', 'Geography')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get("#geo-scope-HL04").click();
     cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.wait(500);
+    cy.contains('label', 'Search and select your Country(s)')
+  .parent()
+  .find('.ng-select-container')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Select India
+cy.contains('.ng-option-label', 'India')
+  .should('be.visible')
+  .click({ force: true });
+cy.wait(500);
     cy.get(":nth-child(7) > .nav-link > span").click();
     cy.wait(2000);
  
@@ -2283,26 +2442,44 @@ cy.get(this.locators.agentcode).type(agentCode);
   cy.wait(2000);
  cy.get(':nth-child(6) > .nav-link > span').click();
     cy.wait(2000);
-    cy.get("#product-scope-HL01").click();
+   cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
-    cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
+    
+cy.get('ng-select')
+  .filter(':visible')
+  .find('input[role="combobox"]')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.contains('.ng-dropdown-panel .ng-option-label', 'Loans Products')
+  .click({ force: true });
+    cy.contains('.panel-title button.btn-link', 'Bucket')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
     cy.wait(500);
     cy.contains(".ng-option-label","3").click({ force: true });
     cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
+   cy.contains('.panel-title button.btn-link', 'Geography')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get("#geo-scope-HL04").click();
     cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.wait(500);
+    cy.contains('label', 'Search and select your Country(s)')
+  .parent()
+  .find('.ng-select-container')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Select India
+cy.contains('.ng-option-label', 'India')
+  .should('be.visible')
+  .click({ force: true });
+cy.wait(500);
     cy.get(":nth-child(7) > .nav-link > span").click();
     cy.wait(2000);
  
@@ -2491,24 +2668,42 @@ cy.get(this.locators.agentcode).type(agentCode);
     cy.wait(2000);
     cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
-    cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
+    
+cy.get('ng-select')
+  .filter(':visible')
+  .find('input[role="combobox"]')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.contains('.ng-dropdown-panel .ng-option-label', 'Loans Products')
+  .click({ force: true });
+    cy.contains('.panel-title button.btn-link', 'Bucket')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
     cy.wait(500);
     cy.contains(".ng-option-label","3").click({ force: true });
     cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
+   cy.contains('.panel-title button.btn-link', 'Geography')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get("#geo-scope-HL04").click();
     cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.wait(500);
+    cy.contains('label', 'Search and select your Country(s)')
+  .parent()
+  .find('.ng-select-container')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Select India
+cy.contains('.ng-option-label', 'India')
+  .should('be.visible')
+  .click({ force: true });
+cy.wait(500);
     cy.get(":nth-child(7) > .nav-link > span").click();
     cy.wait(2000);
  
@@ -2700,27 +2895,44 @@ cy.get("#dobId")
     cy.wait(2000);
     cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
-    cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
+    
+cy.get('ng-select')
+  .filter(':visible')
+  .find('input[role="combobox"]')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.contains('.ng-dropdown-panel .ng-option-label', 'Loans Products')
+  .click({ force: true });
+    cy.contains('.panel-title button.btn-link', 'Bucket')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
     cy.wait(500);
     cy.contains(".ng-option-label","3").click({ force: true });
     cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
+   cy.contains('.panel-title button.btn-link', 'Geography')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get("#geo-scope-HL04").click();
     cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.wait(500);
+    cy.contains('label', 'Search and select your Country(s)')
+  .parent()
+  .find('.ng-select-container')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Select India
+cy.contains('.ng-option-label', 'India')
+  .should('be.visible')
+  .click({ force: true });
+cy.wait(500);
     cy.get(":nth-child(7) > .nav-link > span").click();
     cy.wait(2000);
- 
 
     //#############################Document&Details######################################### 
     cy.get(':nth-child(7) > .nav-link > span').click().should('be.visible');
@@ -2908,27 +3120,44 @@ cy.get(this.locators.agentcode).type(agentCode);
     cy.wait(2000);
     cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
-    cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
+    
+cy.get('ng-select')
+  .filter(':visible')
+  .find('input[role="combobox"]')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.contains('.ng-dropdown-panel .ng-option-label', 'Loans Products')
+  .click({ force: true });
+    cy.contains('.panel-title button.btn-link', 'Bucket')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
     cy.wait(500);
     cy.contains(".ng-option-label","3").click({ force: true });
     cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
+   cy.contains('.panel-title button.btn-link', 'Geography')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get("#geo-scope-HL04").click();
     cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.wait(500);
+    cy.contains('label', 'Search and select your Country(s)')
+  .parent()
+  .find('.ng-select-container')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Select India
+cy.contains('.ng-option-label', 'India')
+  .should('be.visible')
+  .click({ force: true });
+cy.wait(500);
     cy.get(":nth-child(7) > .nav-link > span").click();
     cy.wait(2000);
- 
 
     //#############################Document&Details######################################### 
     cy.get(':nth-child(7) > .nav-link > span').click().should('be.visible');

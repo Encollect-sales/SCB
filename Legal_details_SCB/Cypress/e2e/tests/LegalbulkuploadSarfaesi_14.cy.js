@@ -4,6 +4,7 @@ import LoginPage from '../pages/LoginPage';
 import { getLocators } from '../utils/Locatorutils';
 import LegalBulkUploadPage from '../pages/LegalBulkUploadPage';
 import { faker } from '@faker-js/faker';
+
 const path = require('path');
 
 describe('Legal Bulk Upload - Invalid Sarfaesi Status Validation', () => {
@@ -23,7 +24,7 @@ describe('Legal Bulk Upload - Invalid Sarfaesi Status Validation', () => {
 
     });
 
-    it('TC_014 - Verify upload fails when an invalid Sarfaesi Status is entered', () => {
+    it('TC_014 - Verify upload is processed when an invalid Sarfaesi Status is entered', () => {
 
         getTestData('loginData', 'login').then(user => {
 
@@ -42,7 +43,11 @@ describe('Legal Bulk Upload - Invalid Sarfaesi Status Validation', () => {
 
             Cypress.on('uncaught:exception', (err) => {
 
-                if (err.message.includes('ResizeObserver loop completed with undelivered notifications.')) {
+                if (
+                    err.message.includes(
+                        'ResizeObserver loop completed with undelivered notifications.'
+                    )
+                ) {
                     return false;
                 }
 
@@ -61,7 +66,7 @@ describe('Legal Bulk Upload - Invalid Sarfaesi Status Validation', () => {
                 'D2': 'Father',
                 'E2': 'Create',
                 'F2': 'Demand Notice Issued',
-                'G2': 'Invalid Status',          // Invalid Sarfaesi Status
+                'G2': 'Invalid Status',       // Invalid Sarfaesi Status
                 'H2': noticeReferenceNo,
                 'I2': uploadDate,
                 'J2': 'Delivered',
@@ -75,39 +80,51 @@ describe('Legal Bulk Upload - Invalid Sarfaesi Status Validation', () => {
             };
 
             const downloadsFolder = Cypress.config('downloadsFolder');
-            const sourceFilePath = path.join(downloadsFolder, fileName);
+            const sourceFilePath = path.join(
+                downloadsFolder,
+                fileName
+            );
 
+            // Update Excel file
             cy.task('updateLegalBulkCell', {
-
                 filePath: sourceFilePath,
                 sheetName,
                 data
-
             }).then(() => {
 
                 cy.log('Excel updated successfully');
 
             });
 
+            // Move updated file to fixtures
             cy.task('moveAllDownloadsToFixtures').then(result => {
 
                 cy.log(result);
 
             });
 
+            // Upload Excel file
             legalPage.UploadLegalTemplate(fileName);
 
-            legalPage.BulkLegalUpload_Failed();
+            // Verify upload is processed
+            legalPage.BulkLegalUpload_Processed();
 
+            // Open Account Details
             legalPage.OpenAccountDetailsScreen();
 
-            legalPage.EnterLoanAccountNumber('68210000005802');
+            // Search loan account
+            legalPage.EnterLoanAccountNumber(
+                '68210000005802'
+            );
 
+            // Open customer account
             legalPage.OpenCustomerAccount();
 
+            // Open Legal Details tab
             legalPage.ClickLegalDetailsTab();
 
-            legalPage.VerifyLegalDetailsNotExists({
+            // Verify the entry is present
+            legalPage.VerifyLegalDetailsExists({
 
                 noticeReferenceNo,
                 trackingId

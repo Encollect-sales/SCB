@@ -5,20 +5,6 @@ import { getLocators } from '../utils/Locatorutils';
 import LegalBulkUploadPage from '../pages/LegalBulkUploadPage';
 const path = require('path');
 
-// ===========================================================================
-// NOTE: This is a FILE-LEVEL scenario (TC_E2E_02), not a single-record field
-// validation. It requires building/modifying a multi-row or structurally
-// different upload file rather than editing a single cell.
-//
-// Automation note from the test matrix: Requires multi-row file build step (not single record).
-//
-// This spec assumes a cy.task named 'buildLegalBulkFile' exists (or is added)
-// in cypress/plugins/index.js, accepting a description of how to construct
-// the file (rows to write, columns to drop/duplicate/reorder, extension to
-// use, target size, etc.). Update the task name/args to match your actual
-// plugin implementation before running.
-// ===========================================================================
-
 describe('Notice Bulk Upload - Upload a file containing a mix of valid and invalid rows', () => {
 
     let loginPage;
@@ -55,11 +41,129 @@ describe('Notice Bulk Upload - Upload a file containing a mix of valid and inval
 
             Cypress.on('uncaught:exception', (err) => {
 
-                if (err.message.includes('ResizeObserver loop completed with undelivered notifications.')) {
+                if (
+                    err.message.includes(
+                        'ResizeObserver loop completed with undelivered notifications.'
+                    )
+                ) {
                     return false;
                 }
 
             });
+
+            //====================================================
+            // Test Data
+            //====================================================
+
+            const data = {
+
+                //================================================
+                // Row 2 - VALID
+                //================================================
+
+                A2: '41174',
+                B2: '1667',
+                C2: 'Create',
+                D2: 'Rajesh Kumar',
+                E2: 'Self',
+                F2: 'Demand Notice',
+                G2: `NREF${Date.now()}01`,
+                H2: '2026-07-20',
+                I2: 'Delivered',
+                J2: '2026-07-21',
+                K2: 'Delivered',
+                L2: '2026-07-21',
+                M2: 'Delivered',
+                N2: '2026-07-22',
+                O2: 'TRK20260722001',
+
+                //================================================
+                // Row 3 - VALID
+                //================================================
+
+                A3: '41174',
+                B3: '1667',
+                C3: 'Create',
+                D3: 'Suresh Kumar',
+                E3: 'Self',
+                F3: 'Demand Notice',
+                G3: `NREF${Date.now()}02`,
+                H3: '2026-07-20',
+                I3: 'Delivered',
+                J3: '2026-07-21',
+                K3: 'Delivered',
+                L3: '2026-07-21',
+                M3: 'Delivered',
+                N3: '2026-07-22',
+                O3: 'TRK20260722002',
+
+                //================================================
+                // Row 4 - VALID
+                //================================================
+
+                A4: '41174',
+                B4: '1667',
+                C4: 'Create',
+                D4: 'Amit Kumar',
+                E4: 'Self',
+                F4: 'Demand Notice',
+                G4: `NREF${Date.now()}03`,
+                H4: '2026-07-20',
+                I4: 'Delivered',
+                J4: '2026-07-21',
+                K4: 'Delivered',
+                L4: '2026-07-21',
+                M4: 'Delivered',
+                N4: '2026-07-22',
+                O4: 'TRK20260722003',
+
+                //================================================
+                // Row 5 - INVALID
+                // Physical Delivery Status > 50 characters
+                //================================================
+
+                A5: '41174',
+                B5: '1667',
+                C5: 'Create',
+                D5: 'Invalid User',
+                E5: 'Self',
+                F5: 'Demand Notice',
+                G5: `NREF${Date.now()}04`,
+                H5: '2026-07-20',
+                I5: 'Delivered',
+                J5: '2026-07-21',
+                K5: 'Delivered',
+                L5: '2026-07-21',
+                M5: 'D'.repeat(60),
+                N5: '2026-07-22',
+                O5: 'TRK20260722004',
+
+                //================================================
+                // Row 6 - INVALID
+                // Customer Id / Account Number blank
+                //================================================
+
+                A6: '',
+                B6: '1667',
+                C6: 'Create',
+                D6: 'Invalid User',
+                E6: 'Self',
+                F6: 'Demand Notice',
+                G6: `NREF${Date.now()}05`,
+                H6: '2026-07-20',
+                I6: 'Delivered',
+                J6: '2026-07-21',
+                K6: 'Delivered',
+                L6: '2026-07-21',
+                M6: 'Delivered',
+                N6: '2026-07-22',
+                O6: 'TRK20260722005'
+
+            };
+
+            //====================================================
+            // Update Excel
+            //====================================================
 
             const downloadsFolder = Cypress.config('downloadsFolder');
 
@@ -68,17 +172,11 @@ describe('Notice Bulk Upload - Upload a file containing a mix of valid and inval
                 fileName
             );
 
-            //====================================================
-            // Build the file for this scenario
-            // Rows/structure: a mix of valid and invalid rows
-            //====================================================
-
-            cy.task('buildLegalBulkFile', {
+            cy.task('updateLegalBulkCell', {
 
                 filePath: sourceFilePath,
                 sheetName,
-                scenario: 'TC_E2E_02',
-                description: 'a mix of valid and invalid rows'
+                data
 
             });
 
@@ -90,10 +188,17 @@ describe('Notice Bulk Upload - Upload a file containing a mix of valid and inval
 
             legalPage.UploadLegalNoticeTemplate(fileName);
 
-            // Expectation: Valid rows are expected to be processed; invalid rows are expected to be rejected with field-level errors in the status report.
-            // TODO: replace with a concrete VerifyNoticeUploadStatus(...) call
-            // and status-report assertions once the exact expected behavior
-            // is confirmed with the business/dev team (see note above).
+            cy.wait(3000);
+
+            //====================================================
+            // Verify Upload
+            //====================================================
+
+            legalPage.BulkNoticeUpload_PartiallyProcessed();
+
+            //====================================================
+            // Get Transaction ID
+            //====================================================
 
             legalPage.getTransactionId().then((txnIdRaw) => {
 
@@ -101,9 +206,17 @@ describe('Notice Bulk Upload - Upload a file containing a mix of valid and inval
 
                 cy.log('Transaction ID : ' + txnId);
 
+                //================================================
+                // Download Status File
+                //================================================
+
                 legalPage.downloadStatusFile(txnId);
 
                 cy.wait(8000);
+
+                //================================================
+                // Find Downloaded Status File
+                //================================================
 
                 cy.task('findLatestFile', {
 
@@ -114,14 +227,61 @@ describe('Notice Bulk Upload - Upload a file containing a mix of valid and inval
 
                     expect(filePath).to.not.be.null;
 
+                    cy.log('Status File : ' + filePath);
+
+                    //================================================
+                    // Read Status CSV
+                    //================================================
+
                     cy.task('readCsv', filePath).then((rows) => {
 
-                        cy.log(`Status report rows: ${JSON.stringify(rows)}`);
+                        cy.log(
+                            `Status report rows: ${JSON.stringify(rows)}`
+                        );
 
-                        // TODO: add row-by-row assertions specific to
-                        // TC_E2E_02 once the expected per-row outcome is
-                        // finalized. See the description above:
-                        // Valid rows are expected to be processed; invalid rows are expected to be rejected with field-level errors in the status report.
+                        //================================================
+                        // Verify Total Records
+                        //================================================
+
+                        expect(rows.length).to.equal(5);
+
+                        //================================================
+                        // Count Success Records
+                        //================================================
+
+                        const successRows = rows.filter(row =>
+                            row.Status &&
+                            row.Status.trim().toLowerCase() === 'success'
+                        );
+
+                        //================================================
+                        // Count Failed Records
+                        //================================================
+
+                        const failedRows = rows.filter(row =>
+                            row.Status &&
+                            row.Status.trim().toLowerCase() === 'fail'
+                        );
+
+                        cy.log(
+                            'Total Records : ' + rows.length
+                        );
+
+                        cy.log(
+                            'Success Records : ' + successRows.length
+                        );
+
+                        cy.log(
+                            'Failed Records : ' + failedRows.length
+                        );
+
+                        //================================================
+                        // Expected Counts
+                        //================================================
+
+                        expect(successRows.length).to.equal(3);
+
+                        expect(failedRows.length).to.equal(2);
 
                     });
 

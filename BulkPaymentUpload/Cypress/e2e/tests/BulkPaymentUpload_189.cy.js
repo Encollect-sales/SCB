@@ -130,7 +130,7 @@ describe('Bulk Payment Upload - Receipt Status Verification', () => {
 
             cy.task('moveAllDownloadsToFixtures');
 
-            paymentPage.BulkPaymentUpload_Success();
+            paymentPage.BulkPaymentUpload_Processed();
             paymentPage.verifyReceiptStatus(receiptNo2, 'OpsAcknowledgedInBulk');
         });
 

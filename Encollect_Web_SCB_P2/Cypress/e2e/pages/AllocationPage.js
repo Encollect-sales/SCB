@@ -613,9 +613,21 @@ class AllocationPage {
     cy.get('#Filename').type('Mumbai');
     cy.wait(500);
   cy.get('#fileuploaddate').click();
-    cy.wait(1000);
-    cy.get(this.locators.enterdate).click();
-    cy.wait(500);
+cy.wait(500);
+
+cy.get('#fileuploaddate')
+  .should('be.visible')
+  .then(($input) => {
+    const today = new Date();
+    const date = today.toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    }).replace(/ /g, '-');
+
+    cy.wrap($input).clear({ force: true });
+    cy.wrap($input).type(date, { force: true });
+  });
    cy.get('#transactionid').type('1234568',{force : true});
     cy.wait(500);
     cy.get('#search').click();

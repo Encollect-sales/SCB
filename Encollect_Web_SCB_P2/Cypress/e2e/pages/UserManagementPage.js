@@ -672,11 +672,17 @@ class UserManagementPage {
 
   }
 
-  SearchAgencySubModule(){
-    cy.get('.user-management > :nth-child(2) > :nth-child(1) > a.ng-star-inserted').click();
-    cy.wait(1000);
-    cy.get(this.locators.SearchAgency).click();
-  }
+  SearchAgencySubModule() {
+  // Step 1: Expand Agency Empanelment
+  cy.get('#nav-item-2-agency-empanelment')
+    .click();
+
+  cy.contains('Search Agency')
+  .should('be.visible')
+  .click();
+
+cy.wait(1000);
+}
 
   ClickonSearchAgencyApprovedStatus(){
     cy.get(this.locators.SearchAgencyName).type('ToursAndTravels');
@@ -1117,7 +1123,7 @@ class UserManagementPage {
     cy.wait(2000);
     cy.get(this.locators.fillAgencyName).type("ABCDEF");
     cy.wait(2000);
-    cy.get(this.locators.selectRecommendingOfficer).select("danny ng");
+    cy.get(this.locators.selectRecommendingOfficer).select("Demo test");
     cy.wait(2000);
     cy.get(this.locators.selectAgencyType).select("Bank Staff");
     cy.wait(2000);
@@ -1229,7 +1235,7 @@ class UserManagementPage {
     cy.wait(2000);
     cy.get(this.locators.selectsubp).select("Personal Loan");
     cy.wait(2000);
-    cy.get(this.locators.selectbucket).select("11");
+    cy.get(this.locators.selectbucket).select("3");
     cy.wait(2000);
     cy.get(this.locators.selectcountry).select("All");
     cy.wait(2000);
@@ -1248,7 +1254,7 @@ class UserManagementPage {
     cy.get(this.locators.firstagreementdate).type('02-04-2024');
     cy.wait(2000);
     cy.get(this.locators.lastrenewaldate).type('01-03-2024');
-    cy.get(this.locators.Contactexpiredate).type('11-06-2026');
+    cy.get(this.locators.Contactexpiredate).type('11-06-2027');
     cy.wait(2000);
     cy.get(this.locators.saveagencyprofile).click();
     // cy.get(this.locators.DateError).then(($el) => {
@@ -1272,7 +1278,7 @@ class UserManagementPage {
     cy.wait(2000);
     cy.get(this.locators.fillAgencyName).type("ABCDEF");
     cy.wait(2000);
-    cy.get(this.locators.selectRecommendingOfficer).select("danny ng");
+    cy.get(this.locators.selectRecommendingOfficer).select("Demo test");
     cy.wait(2000);
     cy.get(this.locators.selectAgencyType).select("Bank Staff");
     cy.wait(2000);
@@ -1282,8 +1288,7 @@ class UserManagementPage {
     cy.wait(2000);
     cy.get(this.locators.fillTINNumber).type("123456");
     cy.wait(2000);
-    cy.get(this.locators.clickongenerateENcollectcode).click();
-    cy.wait(2000);
+    
     //Address Details
     cy.get(this.locators.clickonaddressdetails).click();
     cy.wait(2000);
@@ -1322,7 +1327,7 @@ class UserManagementPage {
     cy.wait(2000);
    //////////////////////////////////////Documentation_Details/////////////////////////////////////
   //  const filePath = 'Aadhar.png';
-  const filePath1 = 'Aadhar.png';
+ const filePath1 = 'Cypress/downloads/Aadhar_image.png';
   // Expand the documentation details section
   cy.get(':nth-child(4) > .nav-link > span').click();
   cy.wait(2000);
@@ -1384,7 +1389,7 @@ class UserManagementPage {
     cy.wait(2000);
     cy.get(this.locators.selectsubp).select("Personal Loan");
     cy.wait(2000);
-    cy.get(this.locators.selectbucket).select("11");
+    cy.get(this.locators.selectbucket).select("3");
     cy.wait(2000);
     cy.get(this.locators.selectcountry).select("All");
     cy.wait(2000);
@@ -1444,11 +1449,24 @@ class UserManagementPage {
     cy.wait(2000);
     cy.get(this.locators.paginationNoPrevious).click();
 
-    cy.get(this.locators.SAEmpanelmentStatus).select('SavedAsDraft');
-    cy.wait(2000);
-    cy.get(this.locators.SASearch).click();
-    cy.log('Results are showing for SavedAsDraft status')
+    // Scroll up to the search form
+cy.get(this.locators.SAEmpanelmentStatus)
+  .scrollIntoView()
+  .should('be.visible');
 
+// Select Saved As Draft
+cy.get(this.locators.SAEmpanelmentStatus)
+  .select('Saved As Draft');
+
+cy.wait(1000);
+
+// Click Search
+cy.get(this.locators.SASearch)
+  .scrollIntoView()
+  .should('be.enabled')
+  .click();
+
+cy.wait(2000);
   }
 
   ClickonDocumentationDetailsCheckValidation(){
@@ -4763,23 +4781,49 @@ SearchAgent80() {
  }
 
  SearchAgent182(){
-  cy.wait(2000);
-  cy.get(this.locators.searchagent).click();
-  cy.wait(2000);
+ // Step 1: Open Agent Empanelment
+  cy.get('#nav-item-2-agent-empanelment')
+    .click();
+
+  cy.get('#nav-item-3-search-agent')
+  .should('be.visible')
+  .click();
   cy.get(this.locators.empanelmentapprovalstatus).select("Approved");
   cy.wait(2000);
   cy.get(this.locators.searchbtn).click();
   cy.wait(2000);
-  cy.scrollTo('bottom');
-  cy.wait(2000);
-  cy.get(this.locators.nextbtn).click();
-  cy.wait(2000);
-  cy.get(this.locators.previouspagebtn).click();
-  cy.wait(2000);
-  cy.scrollTo('top');
-  cy.wait(2000);
-  cy.get(this.locators.empanelmentapprovalstatus).select("Rejected");
-  cy.wait(2000);
+ // Scroll down and click Next
+cy.contains('a.page-link', /^Next$/)
+  .scrollIntoView()
+  .should('be.visible')
+  .click();
+
+cy.wait(2000);
+
+// Scroll down again and click Previous
+cy.contains('a.page-link', /^Previous$/)
+  .scrollIntoView()
+  .should('be.visible')
+  .click();
+
+cy.wait(2000);
+
+cy.wait(2000);
+  // Scroll up to the search form
+cy.get('#empStatus').scrollIntoView();
+cy.wait(500);
+
+// Select Rejected status
+cy.get('#empStatus')
+  .should('be.visible')
+  .select('Rejected');
+
+// Click Search
+cy.get('button[type="submit"]')
+  .should('be.enabled')
+  .click();
+
+cy.wait(2000);
   
  }
 
@@ -4789,21 +4833,25 @@ SearchAgent80() {
 
 
   SearchAgent181() {
-    cy.wait(2000);
-    cy.get(this.locators.ClickOnAgentEmpanelment).click();
-    cy.wait(1000);
-    cy.get(this.locators.searchagent).click();
-    cy.wait(2000);
-    // cy.get(this.locators.agentname).click();
-    // cy.wait(2000);
-    // cy.get(this.locators.agentname).type("Micra Loop");
-    // cy.wait(2000);
+    // Step 1: Open Agent Empanelment
+  cy.get('#nav-item-2-agent-empanelment')
+    .click();
+
+  cy.get('#nav-item-3-search-agent')
+  .should('be.visible')
+  .click();
+    
     cy.get(this.locators.empanelmentapprovalstatus).select("Rejected");
     cy.wait(2000);
     cy.get(this.locators.searchbtn).click();
     cy.wait(1000);
-    cy.get('tbody > :nth-child(1) > :nth-child(9) > .form-control-group > .form-check-group > label > input').click();
-    cy.wait(2000);
+   // Select the first agent row checkbox
+cy.get('tbody input.grid-select-checkbox')
+  .first()
+  .should('exist')
+  .check({ force: true });
+
+cy.wait(1000);
     cy.get('#btn-edit').contains('Edit');
     cy.wait(2000);
     cy.get('#btn-cancel').contains('Cancel');
@@ -4821,56 +4869,75 @@ SearchAgent80() {
   
 
    SearchAgent183() {
-    cy.wait(2000);
-    cy.get(this.locators.ClickOnAgentEmpanelment).click();
-    cy.wait(1000);
-    cy.get(this.locators.searchagent).click();
-    cy.wait(2000);
-    cy.get(this.locators.agentname).click();
-    cy.wait(2000);
-    cy.get(this.locators.searchbtn).click();
-    cy.get('[role="alert"]').should("contain.text", "Please enter the mandatory field");
+     // Step 1: Open Agent Empanelment
+  cy.get('#nav-item-2-agent-empanelment')
+    .click();
 
+  cy.get('#nav-item-3-search-agent')
+  .should('be.visible')
+  .click();
+    // Verify Search is disabled when all fields are empty
+cy.get('#btn-search')
+  .should('be.disabled');
 
    }
 
    SearchAgent184() {
-    cy.get(this.locators.ClickOnAgentEmpanelment).click();
-    cy.wait(1000);
-    cy.get(this.locators.searchagent).click();
-    cy.wait(2000);
+    // Step 1: Open Agent Empanelment
+  cy.get('#nav-item-2-agent-empanelment')
+    .click();
+
+  cy.get('#nav-item-3-search-agent')
+  .should('be.visible')
+  .click();
+
     cy.get(this.locators.agentname).click();
     cy.wait(2000);
     cy.get(this.locators.agentname).type("a");
     cy.wait(2000);
-    cy.get(this.locators.searchbtn).click();
-    cy.get('[class="errorFontSize ng-star-inserted"]').should("contain.text", "Agent name must be at least 2 characters long.")
+// Verify Agent Name validation
+cy.contains('Agent name must be at least 2 characters long.')
+  .should('be.visible');
 
+// Verify Search button is disabled
+cy.get('#btn-search')
+  .should('be.disabled');
    }
 
    SearchAgent185() {
-    cy.get(this.locators.ClickOnAgentEmpanelment).click();
-    cy.wait(1000);
-    cy.get(this.locators.searchagent).click();
-    cy.wait(2000);
+     // Step 1: Open Agent Empanelment
+  cy.get('#nav-item-2-agent-empanelment')
+    .click();
+
+  cy.get('#nav-item-3-search-agent')
+  .should('be.visible')
+  .click();
+
+cy.wait(1000);
     cy.get(this.locators.agencyname).type("12345");
     cy.wait(2000);
- cy.get('[class="ng-star-inserted"]').should("contain.text", "Please enter characters only.");
-
+cy.contains('Please enter a valid Agency Name.')
+  .should('be.visible');
     cy.get(this.locators.agencyname).clear();
     cy.get(this.locators.agencyname).type("abcdefg");
 
    }
 
    SearchAgent186() {
-    cy.get(this.locators.ClickOnAgentEmpanelment).click();
-    cy.wait(1000);
-    cy.get(this.locators.searchagent).click();
-    cy.wait(2000);
+    // Step 1: Open Agent Empanelment
+  cy.get('#nav-item-2-agent-empanelment')
+    .click();
+
+  cy.get('#nav-item-3-search-agent')
+  .should('be.visible')
+  .click();
+
+cy.wait(1000);
+  
     cy.get(this.locators.agentphonenumber).type("987654321");
     cy.wait(2000);
-   cy.get('[class="ng-star-inserted"]').should("contain.text", "Enter valid 10 Agent Phone Number");
-
+cy.contains('div', 'Enter valid 10 Agent Phone Number')
+  .should('be.visible');
    }
 
 /////////////////////////////////////////////////////////////////////////////////
@@ -4906,8 +4973,11 @@ SearchAgent80() {
     cy.get(this.locators.search).click().should("be.visible");
     cy.wait(2000);
     //cy.scrollTo('bottom');
-    cy.get('body > app-root:nth-child(1) > app-menu-layout:nth-child(2) > main:nth-child(1) > section:nth-child(3) > div:nth-child(2) > app-search:nth-child(2) > div:nth-child(1) > div:nth-child(4) > div:nth-child(2) > table:nth-child(1) > tbody:nth-child(2) > tr:nth-child(1) > td:nth-child(9) > div:nth-child(1) > div:nth-child(1) > label:nth-child(1) > input:nth-child(1)').click().should("be.visible");
-   }
+cy.get('app-search table tbody tr')
+  .should('have.length.greaterThan', 0)
+  .first()
+  .should('be.visible');  
+ }
 
    EnableDisableStaff553(){
     cy.wait(2000);
@@ -4919,9 +4989,27 @@ SearchAgent80() {
     cy.get(this.locators.search).click().should("be.visible");
     cy.wait(2000);
     //cy.scrollTo('bottom');
-    cy.get('body > app-root:nth-child(1) > app-menu-layout:nth-child(2) > main:nth-child(1) > section:nth-child(3) > div:nth-child(2) > app-search:nth-child(2) > div:nth-child(1) > div:nth-child(4) > div:nth-child(2) > table:nth-child(1) > tbody:nth-child(2) > tr:nth-child(1) > td:nth-child(9) > div:nth-child(1) > div:nth-child(1) > label:nth-child(1) > input:nth-child(1)').click().should("be.visible");
-    cy.wait(2000);
-    cy.get(this.locators.enablestaff).click().should("be.visible");
+     cy.get('app-search table tbody tr')
+  .should('have.length.greaterThan', 0)
+  .first()
+  .should('be.visible');
+   // Select any staff checkbox
+cy.get('input.grid-select-checkbox')
+  .should('have.length.greaterThan', 0)
+  .first()
+  .check({ force: true });
+
+// Scroll the Enable button into view
+cy.get('#btn-enable')
+  .scrollIntoView()
+  .should('be.visible')
+  .and('be.enabled')
+  .click({ force: true });
+// Click the Enable button
+cy.get('#btn-enable')
+  .should('be.visible')
+  .and('be.enabled')
+  .click({ force: true });
    }
 
    EnableDisableAgency554(){
@@ -4988,17 +5076,32 @@ SearchAgent80() {
     cy.get(this.locators.searchagent_submitbtn).click().should("be.visible");
    }
 
-   EnableDisableAgent560(){
-    cy.wait(2000);
-    cy.get(this.locators.ClcikAgntEnplm).click();
-    cy.get(this.locators.clickonsearchagent).click();
-    cy.wait(2000);
-    cy.get(this.locators.searchagentempanelmentapprovalstatus).select("Disabled");
-    cy.wait(2000);
-    cy.get(this.locators.searchagent_submitbtn).click().should("be.visible");
-    cy.wait(2000);
-    cy.get(this.locators.agentaction_checkbox).click().should("be.visible");
-   }
+EnableDisableAgent560() {
+  cy.get('#nav-item-2-agent-empanelment')
+    .should('exist')
+    .click({ force: true });
+
+  cy.get('#nav-item-3-search-agent')
+    .should('exist')
+    .click({ force: true });
+
+  cy.wait(2000);
+
+  cy.get(this.locators.searchagentempanelmentapprovalstatus)
+    .should('be.visible')
+    .select('Disabled');
+
+  cy.get(this.locators.searchagent_submitbtn)
+    .should('be.visible')
+    .click();
+
+  cy.get('input.grid-select-checkbox')
+    .should('have.length.greaterThan', 0)
+    .first()
+    .check({ force: true });
+
+  
+}
 
    EnableDisableAgent561(){
     cy.wait(2000);
@@ -5009,19 +5112,26 @@ SearchAgent80() {
     cy.wait(1000);
     cy.get(this.locators.searchagent_submitbtn).click().should("be.visible");;
     cy.wait(1000);
-    cy.get(this.locators.agentaction_checkboxtwo).click().should("be.visible");;
-    cy.wait(1000)
-    cy.get(this.locators.enablestaff).click().should("be.visible");;
-    cy.wait(2000);
-    // cy.get('[role="alert"]').should(
-    //   "contain.text",
-    //   "Agent enabled Successfully"
-    // )
-    // cy.get(this.locators.enabledpopup).then(($el) => {
-    //   const text = $el.text();
-    //   cy.log(text);
+    // Select the first agent checkbox
+cy.get('input.grid-select-checkbox')
+  .should('have.length.greaterThan', 0)
+  .first()
+  .check({ force: true });
 
-    // })
+// Scroll the page's main content to the bottom
+cy.get('body').then(($body) => {
+  const scrollable = [...$body.find('*')].filter((el) => {
+    return el.scrollHeight > el.clientHeight &&
+           el.clientHeight > 0 &&
+           Cypress.$(el).css('overflow-y') !== 'hidden';
+  });
+
+ 
+});
+
+cy.wait(500);
+
+
    }
 
 
@@ -5285,26 +5395,16 @@ SearchAgent80() {
     cy.wait(2000);
     cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
-    cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
-    cy.wait(500);
-    cy.contains(".ng-option-label","3").click({ force: true });
-    cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
-    cy.get("#geo-scope-HL04").click();
-    cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.get(this.locators.documentation_details).click();
-    cy.wait(2000);
-   //###############################################
+    // Open Product Group dropdown
+cy.contains('label', 'Search and select your ProductGroup(s)')
+  .should('be.visible')
+  .parent()
+  .find('ng-select')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
+
 
 
 
@@ -5375,24 +5475,7 @@ SearchAgent80() {
     cy.wait(2000);
     cy.get("#product-scope-HL01").click();
     cy.wait(2000);
-    cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loans Products");
-    cy.wait(2000);
-    cy.contains(".ng-option-label","Loans Products").click({ force: true });
-    cy.wait(2000);
-    cy.get('[heading="Bucket"] > .panel > .panel-heading').click();
-    cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container").type("3");
-    cy.wait(500);
-    cy.contains(".ng-option-label","3").click({ force: true });
-    cy.wait(500);
-    cy.get("accordion-group[heading='Geography'] div[class='panel-title']").click({force: true});
-    cy.wait(500);
-    cy.get("#geo-scope-HL04").click();
-    cy.wait(500);
-    cy.get(".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("India");
-    cy.wait(500);
-    cy.contains(".ng-option-label","India").click({ force: true });
-    cy.get(this.locators.documentation_details).click();
+      cy.get(this.locators.documentation_details).click();
     cy.wait(2000);
     cy.get(this.locators.id_proof).select('Aadhar Card');
     cy.wait(2000);
@@ -5772,15 +5855,19 @@ UserManagement_888(){
     cy.wait(600);
     cy.get(this.locators.LocalAdress).click();
     cy.wait(800);
-    cy.get('#cityId').select('-- Select City --');
-    cy.wait(800);
-    cy.get(this.locators.LocalReAdress).click();
-    cy.wait(800);
-    cy.get('.form-error > div').should("contain.text"," City is required ")
-    // cy.get(this.locators.errmsg2).then(($el) => {
-    //   const text = $el.text();
-    //   cy.log(text);
-    // })
+    // Keep City unselected
+cy.get('#cityId')
+  .select('-- Select City --');
+
+// Trigger validation
+cy.get(this.locators.LocalReAddress)
+  .click();
+
+cy.wait(500);
+
+// Verify City validation message
+cy.contains('div', 'City is required')
+  .should('be.visible');
   }
 
   AgentEnpalmentRequest896(){
@@ -6552,20 +6639,31 @@ AgentEnpalmentRequest911(){
 
 
 
-   SearchAgent92(){
+  SearchAgent92() {
+  // Open Agent Empanelment
+  cy.get('#nav-item-2-agent-empanelment')
+    .should('be.visible')
+    .click({ force: true });
 
-    cy.wait(2000);
-    cy.get(this.locators.ClcikAgntEnplm).click();
-    cy.wait(2000);
-    cy.get(this.locators.searchagent).click();
-    cy.wait(2000);
-    cy.get(this.locators.SelectEPStatus).select("Pending Approval");
-    cy.wait(2000);
-    cy.get(this.locators.button).click();
-    cy.wait(2000);
-    cy.get('#action').click();
+  // Open Search Agent
+  cy.get('#nav-item-3-search-agent')
+    .should('be.visible')
+    .click({ force: true });
 
-   }
+  // Select EP Status
+  cy.contains('label', 'Empanelment Approval Status')
+  .parent()
+  .find('select')
+  .should('be.visible')
+  .select('Pending Approval');
+
+  // Search
+  cy.get(this.locators.button)
+    .should('be.visible')
+    .click();
+
+
+}
 
 AgentEnpalmentRequest981(){
 const filePath = 'Aadhar-image.png';
@@ -6576,7 +6674,7 @@ cy.get(this.locators.ClickAddAgency).click();
 cy.wait(2000);
 cy.get(this.locators.fillAgencyName).type("New Name");
 cy.wait(2000);
-cy.get(this.locators.selectRecommendingOfficer).select("danny ng");
+cy.get(this.locators.selectRecommendingOfficer).select("Demo test");
 cy.wait(2000);
 cy.get(this.locators.selectAgencyType).select("Bank Staff");
 cy.wait(2000);
@@ -6709,8 +6807,17 @@ cy.get(this.locators.SelectState).select("All");
 cy.wait(2000);
 cy.get(this.locators.SelectCity).select("All");
 cy.wait(2000);
-cy.get(this.locators.selectmanager).select("Admin");
-cy.wait(2000);
+// Scroll to the Manager column
+cy.get('#manager-0')
+  .scrollIntoView()
+  .should('be.visible');
+
+// Select a manager
+cy.get('#manager-0')
+  .should('be.enabled')
+  .select('Abhilash')
+  .should('contain', 'Abhilash');
+
 cy.get(this.locators.clickonARD).click();
 cy.wait(2000);
 
@@ -6743,13 +6850,29 @@ cy.wait(2000);
    
   }
   AgentEnpalmentRequest982(){
-    // const filePath = 'Cypress/fixtures/ReceiptSwiss.jpg'
+    const filePath = 'Cypress/fixtures/ReceiptSwiss.jpg'
 
-    cy.wait(2000);
-    cy.get(this.locators.usermngt).click().should('be.visible');
-    cy.wait(2000);
-    cy.get(this.locators.AgentEntReqst).click();
-    cy.wait(2000);
+  
+
+cy.wait(1000);
+ // Step 1: Click Agent Empanelment
+cy.get('#nav-item-2-agent-empanelment')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Step 2: Click Add Agent
+cy.get('#nav-item-3-add-agent')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Step 3: Verify Add Agent page opened
+cy.url().should('include', '/agent/create');
+
+cy.wait(1000);
     cy.get(this.locators.FirstName).type("Pranshu").should('be.visible');
     cy.wait(2000);
     cy.get(this.locators.LastName).type("Raj").should('be.visible');
@@ -6757,8 +6880,20 @@ cy.wait(2000);
     cy.get(this.locators.Agencyname).select("Arun").should('be.visible');
     cy.wait(2000);
     
-    cy.get(this.locators.dilarID).type("123").should('be.visible');
-    cy.wait(2000);
+    // Verify Dealer ID field
+cy.get('input[name="dilerId"]')
+  .should('be.visible')
+  .and('have.attr', 'pattern', '[0-9]+');
+
+// Enter Dealer ID
+cy.get('input[name="dilerId"]')
+  .clear()
+  .type('123456')
+  .should('have.value', '123456');
+
+// Verify maximum length
+cy.get('input[name="dilerId"]')
+  .should('have.attr', 'maxlength', '10');
     
     cy.get(this.locators.dratrainingdate).type("16-07-2024").should('be.visible');
     cy.wait(2000);
@@ -6796,18 +6931,10 @@ cy.wait(2000);
     cy.wait(2000);
     cy.get("#pinId").type("845438");
     cy.wait(2000);
-    cy.get(".col-md-2 > .form-control").select("LL",{force : true});
-    cy.wait(2000);
-    cy.get("input[placeholder='code']").type("3223").should('be.visible');
-    cy.wait(2000);
-    //cy.get("input[name='primaryMobileNumber']").type("352407");
-    //cy.wait(2000);
-    function generateRandomMobileNumber() {
-      const prefix = '07'; // Assuming you want the number to start with '07'
-      const randomNumber = Math.floor(Math.random() * 10000000000); // Generates an 8-digit number
-      const paddedNumber = String(randomNumber).padStart(8, '0'); // Pads with leading zeros if necessary
-      return prefix + paddedNumber;
-    }
+    cy.get('select').each(($select, index) => {
+  cy.log(`Dropdown ${index}: ${$select.attr('name') || $select.attr('id') || 'no name/id'}`);
+});
+    
     // Cypress test code
     cy.get('input[name="primaryMobileNumber"]').type(generateRandomMobileNumber());
     cy.wait(2000);

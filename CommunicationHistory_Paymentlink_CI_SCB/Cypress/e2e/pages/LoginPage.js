@@ -29,9 +29,7 @@ class LoginPage {
   }
 
   clickcompanyname() {
-    cy.contains(".ng-option-label", /^ENCollect$/)
-      .should("be.visible")
-      .click({ force: true });
+    cy.get(".ng-option-label").should("be.visible").click({ force: true });
 
     cy.wait(2000);
   }

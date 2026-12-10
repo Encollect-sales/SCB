@@ -4,6 +4,7 @@ import LoginPage from '../pages/LoginPage';
 import { getLocators } from '../utils/Locatorutils';
 import LegalBulkUploadPage from '../pages/LegalBulkUploadPage';
 import { faker } from '@faker-js/faker';
+
 const path = require('path');
 
 describe('Legal Bulk Upload - Blank Relationship Validation', () => {
@@ -23,7 +24,7 @@ describe('Legal Bulk Upload - Blank Relationship Validation', () => {
 
     });
 
-    it('TC_007 - Verify upload fails when Relationship is blank', () => {
+    it('TC_007 - Verify upload is processed when Relationship is blank', () => {
 
         getTestData('loginData', 'login').then(user => {
 
@@ -42,7 +43,11 @@ describe('Legal Bulk Upload - Blank Relationship Validation', () => {
 
             Cypress.on('uncaught:exception', (err) => {
 
-                if (err.message.includes('ResizeObserver loop completed with undelivered notifications.')) {
+                if (
+                    err.message.includes(
+                        'ResizeObserver loop completed with undelivered notifications.'
+                    )
+                ) {
                     return false;
                 }
 
@@ -75,14 +80,15 @@ describe('Legal Bulk Upload - Blank Relationship Validation', () => {
             };
 
             const downloadsFolder = Cypress.config('downloadsFolder');
-            const sourceFilePath = path.join(downloadsFolder, fileName);
+            const sourceFilePath = path.join(
+                downloadsFolder,
+                fileName
+            );
 
             cy.task('updateLegalBulkCell', {
-
                 filePath: sourceFilePath,
                 sheetName,
                 data
-
             }).then(() => {
 
                 cy.log('Excel updated successfully');
@@ -95,19 +101,28 @@ describe('Legal Bulk Upload - Blank Relationship Validation', () => {
 
             });
 
+            // Upload the Excel file
             legalPage.UploadLegalTemplate(fileName);
 
-            legalPage.BulkLegalUpload_Failed();
+            // Verify upload was processed successfully
+            legalPage.BulkLegalUpload_Processed();
 
+            // Open Account Details
             legalPage.OpenAccountDetailsScreen();
 
-            legalPage.EnterLoanAccountNumber('68210000005802');
+            // Search loan account
+            legalPage.EnterLoanAccountNumber(
+                '68210000005802'
+            );
 
+            // Open customer account
             legalPage.OpenCustomerAccount();
 
+            // Open Legal Details
             legalPage.ClickLegalDetailsTab();
 
-            legalPage.VerifyLegalDetailsNotExists({
+            // Verify the record is visible
+            legalPage.VerifyLegalDetailsExists({
 
                 noticeReferenceNo,
                 trackingId

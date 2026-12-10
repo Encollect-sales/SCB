@@ -48,7 +48,7 @@ describe('Contact Enrichment Scenarios', () => {
       contactenrichmentpage.CE_BCU_002();
 
       const sheetName = 'Sheet1';
-      const agreementId = '1667';
+      const agreementId = '2234';
 
       // Generate test data for Contact 1 - Residential
       const phone1 = faker.string.numeric(10);
@@ -117,12 +117,16 @@ describe('Contact Enrichment Scenarios', () => {
       cy.log('File upload and processing completed');
 
       // ---------------- Step 2: Open History Tab for Agreement ID ----------------
-      cy.log('Step 2: Opening History tab for the Agreement ID');
-      
-      cy.wait(2000);
-      cy.get('.account-search > a.ng-star-inserted').click({force:true});
-      cy.wait(2000);
-      cy.log('Opened account search');
+    
+cy.log('Step 2: Opening Account Search');
+
+cy.contains('a, button, span, div', 'Account Search')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.wait(2000);
+cy.log('Account Search opened');
 
       // Search by Agreement ID
       cy.get('@agreementId').then((agreementId) => {
@@ -132,11 +136,19 @@ describe('Contact Enrichment Scenarios', () => {
         cy.get('#search-submit-button').click({force:true});
         cy.wait(2000);
       });
-      
       cy.log('Opening account details');
-      cy.get("tbody tr[class='ng-star-inserted'] td:nth-child(4) a:nth-child(1)").click({force:true});
-      cy.wait(2000);
-      
+
+cy.log('Opening account details');
+cy.get('table tbody tr')
+  .should('exist')
+  .first()
+  .find('td')
+  .eq(3)
+  .find('a')
+  .first()
+  .should('exist')
+  .click({ force: true });
+cy.wait(2000);
       cy.log('Navigating to Customer Contact Hub');
       cy.get('#toggleButton').click({force:true});
       cy.wait(2000);

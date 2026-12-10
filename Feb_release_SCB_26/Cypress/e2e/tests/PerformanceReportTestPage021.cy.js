@@ -3,7 +3,7 @@ import LoginPage from '../pages/LoginPage.js';
 import { getLocators } from '../utils/Locatorutils.js';
 import PerformanceReportPage from '../pages/PerformanceReportPage.js';
 
-describe('Performance Page - Monthly report option is disabled(Telecaller)', () => {
+describe('Performance Page - Verify report row sequence order', () => {
 
     let loginPage;
     let performanceReportPage;
@@ -19,9 +19,9 @@ describe('Performance Page - Monthly report option is disabled(Telecaller)', () 
         });
     });
 
-    it('Monthly report option is disabled(Telecaller)', () => {
+    it('Verify report row sequence order', () => {
 
-        getTestData('loginData', 'login1').then(user => {
+        getTestData('loginData', 'login').then(user => {
 
             loginPage.login(
                 user.Companyname,

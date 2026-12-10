@@ -31,7 +31,7 @@ describe('Payment Link Generation - Verify customer-specific link', () => {
             communicationTemplatePage.enterTemplateName('WhatsApp');
             cy.wait(2000);
             communicationTemplatePage.SelectRecipientType();
-            communicationTemplatePage.selectEntryPoint('Collection');
+            communicationTemplatePage.selectEntryPoint('Account');
             communicationTemplatePage.selectTone('Soft');
             communicationTemplatePage.enterHeader();
             communicationTemplatePage.TemplateBody('Please complete your payment using ');
@@ -49,7 +49,7 @@ describe('Payment Link Generation - Verify customer-specific link', () => {
             cy.wait(2000);
             communicationTemplatePage.SelectRecipientType();
             cy.wait(2000);
-            communicationTemplatePage.selectEntryPoint('Collection');
+            communicationTemplatePage.selectEntryPoint('Account');
             communicationTemplatePage.selectTone('Soft');
             communicationTemplatePage.enterHeader();
             communicationTemplatePage.TemplateBody('Please complete your payment using ');

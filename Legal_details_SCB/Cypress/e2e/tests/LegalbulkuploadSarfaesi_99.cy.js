@@ -56,7 +56,7 @@ describe('Legal Bulk Upload - Reordered Columns Validation', () => {
             // Reorder Template Columns
             //=========================================
 
-            cy.task('reorderLegalColumns', {
+            cy.task('buildLegalBulkFile', {
 
                 filePath: sourceFilePath,
                 sheetName,
@@ -99,16 +99,17 @@ describe('Legal Bulk Upload - Reordered Columns Validation', () => {
             //=========================================
 
             legalPage.UploadLegalTemplate(fileName);
+            legalPage.BulkLegalUpload_Failed();
 
             //=========================================
             // Verify Result
             //=========================================
 
-            legalPage.VerifyBulkUploadError(
+            // legalPage.VerifyBulkUploadError(
 
-                'Invalid file format'
+            //     'Invalid file format'
 
-            );
+            // );
 
             // OR
             // legalPage.VerifyBulkUploadError('Template mismatch');

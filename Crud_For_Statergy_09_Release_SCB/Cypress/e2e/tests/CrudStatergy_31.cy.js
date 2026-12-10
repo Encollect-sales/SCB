@@ -1,0 +1,55 @@
+import { getTestData } from '../utils/TestDataUtils';
+import LoginPage from '../pages/LoginPage';
+import { getLocators } from '../utils/Locatorutils';
+import DigitalStrategiesPage from '../pages/DigitalStrategiesPage';
+
+describe('Digital Strategies - Editable Tone', () => {
+
+    let loginPage;
+    let digitalStrategiesPage;
+
+    before(() => {
+
+        getLocators('loginPage').then(locators => {
+            loginPage = new LoginPage(locators);
+        });
+
+        getLocators('DigitalStrategies').then(locators => {
+            digitalStrategiesPage = new DigitalStrategiesPage(locators);
+        });
+
+    });
+
+    it('TC_031_POS - Verify newly added strategy row is editable', () => {
+
+        getTestData('loginData', 'login').then(user => {
+
+            loginPage.login(
+                user.Companyname,
+                user.email,
+                user.password
+            );
+
+            digitalStrategiesPage.navigateToDigitalStrategies();
+            cy.get(':nth-child(1) > .actions > .d-flex > .action-icon-button').click({force:true});
+            cy.wait(5000);
+            cy.get(':nth-child(2) > .dropdown-item').contains("Duplicate").click({force:true});
+            cy.wait(2000);
+             cy.get('.timeline-list > .timeline-item')
+            .its('length')
+            .then(originalCount => {
+
+                digitalStrategiesPage.clickAddStrategyDay();
+
+                cy.get('.timeline-list > .timeline-item')
+                    .should('have.length', originalCount + 1);
+
+                digitalStrategiesPage.verifyNewStrategyRowIsEditable();
+
+
+        });
+
+    });
+
+});
+});

@@ -27,7 +27,7 @@ describe("TC-461 Verify campaign cancellation functionality", () => {
 
             cy.wait(2000);
 
-            collectionPage.DigitalCampaignTestPage_461();
+            collectionPage.DigitalCampaignRunsTestPage_461();
 
         });
 

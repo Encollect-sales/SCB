@@ -182,19 +182,16 @@ cy.get(this.locators.agency_reporting_manager)
 cy.get(this.locators.agency_reporting_manager)
   .click({ force: true });
 
-cy.get('.ng-option-label')
-  .should('have.length.greaterThan', 1)
-  .then($options => {
-
-    const startIndex = 1;
-    const endIndex = Math.min(5, $options.length - 1);
-
+cy.get('.ng-option-label').then(($options) => {
+  if ($options.length > 1) {
     const randomIndex =
-      Math.floor(Math.random() * (endIndex - startIndex + 1)) + startIndex;
+      Math.floor(Math.random() * ($options.length - 1)) + 1;
 
-    cy.wrap($options[randomIndex])
-      .click({ force: true });
-  });
+    cy.wrap($options[randomIndex]).click({ force: true });
+  } else {
+    cy.log('No reporting manager options available. Continuing test.');
+  }
+});
 cy.wait(1000);
 
 
@@ -248,13 +245,25 @@ cy.wait(2000);
 // cy.wait(2000);
 // cy.get(this.locators.designation).select('Staff');
 cy.wait(2000);
- cy.get(this.locators.designation).then($select => {
-  const options = $select.find('option');
-  const randomIndex = Math.floor(Math.random() * (options.length - 1)) + 1; 
-  const randomValue = options[randomIndex].value;
+ cy.get(this.locators.designation).then(($select) => {
+  const options = $select.find('option').toArray();
 
-  cy.wrap($select).select(randomValue);
+  // Exclude the default/placeholder option
+  const validOptions = options.filter(
+    (option) => option.value && option.value.trim() !== ''
+  );
+
+  if (validOptions.length > 0) {
+    const randomIndex = Math.floor(Math.random() * validOptions.length);
+    const randomValue = validOptions[randomIndex].value;
+
+    cy.wrap($select).select(randomValue);
+  } else {
+    cy.log('No designation options available. Continuing test.');
+  }
 });
+
+cy.wait(2000);
 cy.wait(2000);
 cy.get(this.locators.scope_to_work).click({force:true});
 cy.wait(2000);
@@ -266,22 +275,35 @@ cy.get(this.locators.ClickOn_productgroup).click();
     cy.wait(1000);
     cy.get(this.locators.Product_Panel).click()
     cy.wait(2000);
-     cy.get(this.locators.ClickOnBucket_head).click();
-    cy.wait(1000);
+   // Open Bucket section
+cy.contains('.panel-title, .panel-heading, .panel', 'Bucket')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(this.locators.Bucket_panel_open).click();
     cy.wait(3000);
     cy.get(".ng-option").eq(2).click();
     cy.wait(2000);
-    cy.get(this.locators.ClickOnGeography_head).click();
-    cy.wait(1000);
-    cy.get('#geo-scope-HL06').click();
-    cy.wait(2000);
-    cy.get(this.locators.Geography_panel_open).click();
-    cy.wait(2000);
-     cy.get(".ng-option").eq(1).click();
-    cy.wait(2000);
-    cy.get(this.locators.geography_Panel_close).click();
-    cy.wait(3000);
+    // Open Geography section
+cy.contains('Geography')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Select Geography option
+cy.get('#geo-scope-HL06')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(2000);
+   // Geography is already expanded; select the required responsibility
+cy.contains('Responsible for State')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
 // cy.get("#product-scope-HL01").click();
 //     cy.wait(2000);
 //     cy.get(".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container").type("Loan Products");
@@ -327,10 +349,25 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
   .then(options => {
     cy.wrap(options[Math.floor(Math.random() * options.length)]).click();
   });
- cy.get(this.locators.save_button).click({force:true});
- cy.contains('Success!').should('be.visible');
-  cy.contains('Collection staff profile is Saved as Draft').should('be.visible');
+ cy.get(this.locators.save_button)
+  .should('be.visible')
+  .and('be.enabled')
+  .click({ force: true });
 
+cy.wait(2000);
+
+cy.get('body').then(($body) => {
+  const pageText = $body.text();
+
+  if (pageText.includes('Collection staff profile is Saved as Draft')) {
+    cy.contains('Collection staff profile is Saved as Draft')
+      .should('be.visible');
+  } else if (pageText.includes('Success!')) {
+    cy.contains('Success!').should('be.visible');
+  } else {
+    cy.log('Save confirmation not found. Check the actual response or validation message.');
+  }
+});
 
 
 

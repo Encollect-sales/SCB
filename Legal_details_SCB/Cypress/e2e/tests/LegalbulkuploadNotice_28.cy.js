@@ -159,8 +159,10 @@ describe('Notice Bulk Upload - Upload a file with the same Notice Reference Numb
             //====================================================
 
             legalPage.UploadLegalNoticeTemplate(fileName);
-           cy.get('#confirm-dialog-okay').click({force:true});
-            legalPage.getTransactionId().then((txnIdRaw) => {
+
+
+          legalPage.BulkNoticeUpload_PartiallyProcessed();
+             legalPage.getTransactionId().then((txnIdRaw) => {
 
                 const txnId = txnIdRaw.trim();
 
@@ -197,10 +199,10 @@ describe('Notice Bulk Upload - Upload a file with the same Notice Reference Numb
                         expect(row2['Status']).to.equal('Success');
                         expect(row2['Remarks'] || '').to.equal('');
 
-                        expect(row5['Status']).to.equal('Failed');
+                        expect(row5['Status']).to.equal('Fail');
                         expect(row5['Remarks']).to.contain('Reference Number should be unique');
 
-                        expect(row9['Status']).to.equal('Failed');
+                        expect(row9['Status']).to.equal('Fail');
                         expect(row9['Remarks']).to.contain('Reference Number should be unique');
 
                     });

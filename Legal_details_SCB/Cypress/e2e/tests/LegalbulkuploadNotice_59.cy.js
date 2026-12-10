@@ -89,6 +89,7 @@ describe('Notice Bulk Upload - Upload a file with a missing mandatory column hea
             //====================================================
 
             legalPage.UploadLegalNoticeTemplate(fileName);
+            legalPage.VerifyUploadNoticeFailed();
 
             // Expectation: System is expected to throw a template/column mismatch error.
             // TODO: replace with a concrete VerifyNoticeUploadStatus(...) call

@@ -133,7 +133,7 @@ describe('Bulk Payment Upload - Valid Transfers Payment', () => {
 
             cy.task('moveAllDownloadsToFixtures');
 
-            paymentPage.BulkPaymentUpload_Success();
+            paymentPage.BulkPaymentUpload_Processed();
 
         });
 

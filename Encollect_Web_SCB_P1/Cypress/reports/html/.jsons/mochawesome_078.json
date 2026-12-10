@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-26T17:35:04.420Z",
+    "end": "2026-11-26T17:38:57.036Z",
+    "duration": 232616,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "191f6e68-2f6f-41b0-acde-06c070a83744",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AgencyEmpanelmentRequest_83.cy.js",
+      "file": "cypress\\e2e\\tests\\AgencyEmpanelmentRequest_83.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "51dab219-6393-417a-b8a0-688523ac249d",
+          "title": "User Management - Agency Empanelment Request-Logged in user to validate the values of all Drop down fields should be as per masters",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Create Agency - TC_ID_83",
+              "fullTitle": "User Management - Agency Empanelment Request-Logged in user to validate the values of all Drop down fields should be as per masters Create Agency - TC_ID_83",
+              "timedOut": null,
+              "duration": 216941,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  userManagementPage.CreateAgency008();\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Agency Profile has been Submitted for Approval.' but never did.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Agency Profile has been Submitted for Approval.' but never did.\n    at UserManagementPage.CreateAgency008 (webpack:///./cypress/e2e/pages/UserManagementPage.js:620:67)\n    at Context.eval (webpack:///./cypress/e2e/tests/AgencyEmpanelmentRequest_83.cy.js:24:25)",
+                "diff": null
+              },
+              "uuid": "c4a03073-6b56-474f-9567-169784acb2f7",
+              "parentUUID": "51dab219-6393-417a-b8a0-688523ac249d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "c4a03073-6b56-474f-9567-169784acb2f7"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 216941,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

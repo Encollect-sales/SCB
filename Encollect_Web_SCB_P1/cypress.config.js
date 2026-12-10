@@ -116,6 +116,10 @@ module.exports = defineConfig({
         updateStaffTemplateCell({ filePath, sheetName, data }) {
           return excelUtils.writeExcelFile(filePath, sheetName, data);
         },
+        deleteFile(filePath) {
+        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+        return null;
+        },
         moveAllDownloadsToFixtures() {
           const downloadsFolder = path.join(
             config.projectRoot,

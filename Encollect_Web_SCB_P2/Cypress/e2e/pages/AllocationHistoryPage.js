@@ -20,20 +20,26 @@ class AllocationHistoryPage {
         cy.get("a[title='Agency Bulk Upload']").click();
 
         cy.wait(1000);
-        cy.get('.allocation > :nth-child(2) > :nth-child(1) > .sub-nav-list > :nth-child(2) > a').click();
-        cy.wait(500);
+        cy.get('#nav-item-3-agency-bulk-allocation-account-level')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
         //cy.scrollTo('bottom');
         cy.wait(500);
         // cy.get(".card-content > :nth-child(2) > .btn").select("Allocation Template For Allocation Owner");
         cy.get('#downloadTemplateType1').click();
         cy.wait(500);
-        cy.get(this.locators.downloadTemplateOfPrimaryAllocationFile).click();
+      
     }
  
  
     // Method to upload the Excel file
     fileuploadAllocationHistory546() {
-        const filePath = 'Cypress/downloads/PrimaryAgency_Customerlevel.xlsx'
+        const filePath = 'Cypress/downloads/PrimaryAgency_Accountlevel.xlsx';
+
+  cy.get('input[type="file"]')
+    .selectFile(filePath, { force: true });
         const newRowData = ['abc', 'omg', 'kyc'];
         cy.get('#allocationType1').click();
         cy.wait(1000);
@@ -63,7 +69,11 @@ class AllocationHistoryPage {
 
     // Method to upload the Excel file
     fileuploadAllocationHistory547() {
-        const filePath = 'Cypress/downloads/PrimaryAgency_Customerlevel.xlsx'
+        const filePath = 'Cypress/downloads/PrimaryAgency_Accountlevel.xlsx';
+
+  cy.get('input[type="file"]')
+    .selectFile(filePath, { force: true });
+
         const newRowData = ['abc','omg', 'kyc'];
         cy.get('#allocationType1').click();
         cy.wait(1000);

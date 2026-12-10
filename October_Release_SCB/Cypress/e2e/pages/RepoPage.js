@@ -347,10 +347,20 @@ RepoTestPage_19(){
 
 RepoTestPage_20(){
 
-  cy.get(this.locators.ClickOn_Repo).click();
-  cy.wait(2000);
-   cy.get(this.locators.ClickOn_MyRequests).click();
-  cy.wait(2000);
+ // Expand Repossession menu
+cy.contains('span', 'Repossession')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Click My Requests for the Repo module only
+cy.get('a#nav-item-2-my-requests[href="#/repo/my-repo-summary"]')
+  .click({ force: true });
+
+cy.wait(2000);
+
+// Confirm correct page
+cy.url().should('include', '/repo/my-repo-summary');
    cy.get('.page-title').contains("My Requests").should("be.visible");
   cy.wait(1000);
   cy.contains("Summary Of Open Repossession").should("be.visible");

@@ -5,9 +5,9 @@
     "passes": 0,
     "pending": 0,
     "failures": 1,
-    "start": "2026-09-09T19:29:11.600Z",
-    "end": "2026-09-09T19:30:44.795Z",
-    "duration": 93195,
+    "start": "2026-11-26T13:59:52.048Z",
+    "end": "2026-11-26T14:01:08.686Z",
+    "duration": 76638,
     "testsRegistered": 1,
     "passPercent": 0,
     "pendingPercent": 0,
@@ -18,41 +18,41 @@
   },
   "results": [
     {
-      "uuid": "cf222d3f-0618-4a52-933f-15c1f18ab674",
+      "uuid": "d5edee79-7780-489e-88d6-83db9f8329ab",
       "title": "",
-      "fullFile": "cypress\\e2e\\tests\\AgentEmpanelmentRequestPageTest_631.cy.js",
-      "file": "cypress\\e2e\\tests\\AgentEmpanelmentRequestPageTest_631.cy.js",
+      "fullFile": "cypress\\e2e\\tests\\AddStaffPageTest_654.cy.js",
+      "file": "cypress\\e2e\\tests\\AddStaffPageTest_654.cy.js",
       "beforeHooks": [],
       "afterHooks": [],
       "tests": [],
       "suites": [
         {
-          "uuid": "89d2df22-5d43-4814-87ad-bbb241969182",
-          "title": "Agent Empanelment Request - Create Agent - User will enter all mandatory fields in local address details for creating the agent.",
+          "uuid": "d0d3ebfd-76de-4d38-a646-e03c2b2cd75a",
+          "title": "User management - Department and Designations - Branch Cashier - .User should be able to add department & designations by selecting department as \"Branch Backend\" and designation as \"Branch Cashier user can also click on add button to add one more department and designation",
           "fullFile": "",
           "file": "",
           "beforeHooks": [],
           "afterHooks": [],
           "tests": [
             {
-              "title": "Agent Empanelment Request - TC_ID_631",
-              "fullTitle": "Agent Empanelment Request - Create Agent - User will enter all mandatory fields in local address details for creating the agent. Agent Empanelment Request - TC_ID_631",
+              "title": "Add Staff - TC_ID_654",
+              "fullTitle": "User management - Department and Designations - Branch Cashier - .User should be able to add department & designations by selecting department as \"Branch Backend\" and designation as \"Branch Cashier user can also click on add button to add one more department and designation Add Staff - TC_ID_654",
               "timedOut": null,
-              "duration": 58766,
+              "duration": 60759,
               "state": "failed",
               "speed": null,
               "pass": false,
               "fail": true,
               "pending": false,
               "context": null,
-              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  agentemplimentationRequest.AgentEnpalmentRequest631();\n});",
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.task('getExcelData', '../fixtures/userManagementData.xlsx').then(excelData => {\n    const firstRow = excelData['Sheet1'][0];\n    cy.wait(2000);\n    addStaffPage.Clikonusermanagement();\n    addStaffPage.Clikonaddstaff();\n    const employeeId = addStaffPage.fillemployeeID();\n    //addStaffPage.fillemployeeID(firstRow.EmployeeID); \n    addStaffPage.fillfirstname(firstRow.FirstName);\n    addStaffPage.filllastname(firstRow.LastName);\n    addStaffPage.fillemailid(firstRow.EmailID);\n    addStaffPage.fillmobilenumber(firstRow.MobileNumber);\n    cy.wait(2000);\n    addStaffPage.clickondandd();\n    cy.wait(2000);\n    addStaffPage.seleDD54();\n  });\n});",
               "err": {
-                "message": "CypressError: Timed out retrying after 4000ms: `cy.select()` failed because it could not find a single `<option>` with value, index, or text matching: `Arun`\n\nhttps://on.cypress.io/select",
-                "estack": "CypressError: Timed out retrying after 4000ms: `cy.select()` failed because it could not find a single `<option>` with value, index, or text matching: `Arun`\n\nhttps://on.cypress.io/select\n    at getOptions (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114180:72)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1830:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4338:29)\n    at retryOptions (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114212:70)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1830:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4338:29)\n    at whenStable (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:143744:68)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:143685:14)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1830:23)\n    at Promise._settlePromiseFromHandler (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1542:31)\n    at Promise._settlePromise (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1599:18)\n    at Promise._settlePromise0 (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1644:10)\n    at Promise._settlePromises (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1724:18)\n    at Promise._fulfill (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1668:18)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:5473:46)\nFrom Your Spec Code:\n    at AgentEmpanelmentRequestPage.AgentEnpalmentRequest631 (webpack:///./cypress/e2e/pages/AgentEmpanelmentRequestPage.js:1106:37)\n    at Context.eval (webpack:///./cypress/e2e/tests/AgentEmpanelmentRequestPageTest_631.cy.js:27:43)",
+                "message": "CypressError: Timed out retrying after 4000ms: `cy.type()` failed because this element:\n\n`<input _ngcontent-ng-c3580910755=\"\" type=\"text\" id=\"domainId\" name=\"DomainId\" required=\"\" maxlength=\"25\" pattern=\"[a-zA-Z0-9]+\" class=\"form-control ng-untouched ng-pristine ng-invalid\">`\n\nis being covered by another element:\n\n`<div _ngcontent-ng-c4185060958=\"\" class=\"global-loader-container\">...</div>`\n\nFix this problem, or use {force: true} to disable error checking.\n\nhttps://on.cypress.io/element-cannot-be-interacted-with",
+                "estack": "CypressError: Timed out retrying after 4000ms: `cy.type()` failed because this element:\n\n`<input _ngcontent-ng-c3580910755=\"\" type=\"text\" id=\"domainId\" name=\"DomainId\" required=\"\" maxlength=\"25\" pattern=\"[a-zA-Z0-9]+\" class=\"form-control ng-untouched ng-pristine ng-invalid\">`\n\nis being covered by another element:\n\n`<div _ngcontent-ng-c4185060958=\"\" class=\"global-loader-container\">...</div>`\n\nFix this problem, or use {force: true} to disable error checking.\n\nhttps://on.cypress.io/element-cannot-be-interacted-with\n    at ensureIsDescendent (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:112915:68)\n    at ensureDescendents (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:112966:5)\n    at ensureDescendentsAndScroll (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:112972:14)\n    at ensureElIsNotCovered (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113103:5)\n    at runAllChecks (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113302:52)\n    at retryActionability (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113339:16)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1830:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4338:29)\n    at whenStable (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:143744:68)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:143685:14)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1830:23)\n    at Promise._settlePromiseFromHandler (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1542:31)\n    at Promise._settlePromise (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1599:18)\n    at Promise._settlePromise0 (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1644:10)\n    at Promise._settlePromises (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1724:18)\n    at Promise._fulfill (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1668:18)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:5473:46)\nFrom Your Spec Code:\n    at AddStaffPage.fillemployeeID (webpack:///./cypress/e2e/pages/AddStaffPage.js:175:7)\n    at Context.eval (webpack:///./cypress/e2e/tests/AddStaffPageTest_654.cy.js:32:48)",
                 "diff": null
               },
-              "uuid": "3846c717-ae77-42f4-a64d-2957cd55454a",
-              "parentUUID": "89d2df22-5d43-4814-87ad-bbb241969182",
+              "uuid": "61a55f37-5930-40db-b7d7-9a9dad2b8c20",
+              "parentUUID": "d0d3ebfd-76de-4d38-a646-e03c2b2cd75a",
               "isHook": false,
               "skipped": false
             }
@@ -60,11 +60,11 @@
           "suites": [],
           "passes": [],
           "failures": [
-            "3846c717-ae77-42f4-a64d-2957cd55454a"
+            "61a55f37-5930-40db-b7d7-9a9dad2b8c20"
           ],
           "pending": [],
           "skipped": [],
-          "duration": 58766,
+          "duration": 60759,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000

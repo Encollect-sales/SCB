@@ -9,23 +9,23 @@ class UserManagementPage {
 
 UserManagementTestPage_01(){
 
-cy.contains("User Management").scrollIntoView().should("be.visible").click();
+cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
  cy.wait(1000);
- cy.contains("Agent Empanelment").scrollIntoView().should("be.visible").click();
+ cy.contains("Agent Empanelment").scrollIntoView().should("be.visible").click({force:true});
  cy.wait(1000);
-cy.contains("Add Agent").scrollIntoView().should("be.visible").click();
+cy.contains("Add Agent").scrollIntoView().should("be.visible").click({force:true});
  cy.wait(1000);
 //  cy.contains("Wallet Limit").should("be.visible");
 //  cy.wait(1000);
- cy.get(this.locators.ClickOnWalletLimit).click();
+ cy.get(this.locators.ClickOnWalletLimit).click({force:true});
  cy.wait(1000);
  cy.get('#walletLimit').type(20000);
  cy.wait(1000);
- cy.get(this.locators.ClickOnSearchAgent).click();
+ cy.contains('Search Agent').scrollIntoView().click({force:true});
  cy.wait(1000);
  cy.get('#empStatus').select("Approved");
  cy.wait(2000);
- cy.get(this.locators.ClickOnSearchButton).click();
+ cy.get(this.locators.ClickOnSearchButton).click({force:true});
  cy.wait(2000);
  cy.contains("Search Result").should("be.visible");
  cy.wait(1000);
@@ -35,23 +35,23 @@ cy.contains("Add Agent").scrollIntoView().should("be.visible").click();
 
 UserManagementTestPage_02(){
 
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-    cy.contains("Staff Empanelment").scrollIntoView().should("be.visible").click();
+    cy.contains("Staff Empanelment").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-   cy.contains("Add Staff ").scrollIntoView().should("be.visible").click();
+   cy.contains("Add Staff ").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
     //cy.contains("Wallet Limit").should("be.visible");
     cy.wait(1000);
-    cy.get(this.locators.ClickOnWalletLimit).click();
+    cy.get(":nth-child(4) > .nav-link > span").click({force:true});
     cy.wait(1000);
     cy.get('#walletLimit').type(20000);
     cy.wait(1000);
-    cy.get('.user-management > :nth-child(2) > :nth-child(3) > .sub-nav-list > :nth-child(2) > a').click();
+    cy.contains('Search Staff').scrollIntoView().click({force:true});
     cy.wait(1000);
     cy.get('#empStatus').select("Approved");
     cy.wait(2000);
-    cy.get(this.locators.ClickOnSearchButton).click();
+    cy.get(this.locators.ClickOnSearchButton).click({force:true});
     cy.wait(2000);
     cy.contains("Search Result").should("be.visible");
     cy.wait(1000)
@@ -59,13 +59,13 @@ UserManagementTestPage_02(){
 
 UserManagementTestPage_03(){
 
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-cy.contains("Agency Empanelment ").scrollIntoView().should("be.visible").click();
+cy.contains("Agency Empanelment ").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(2000);
-    cy.contains("Add Agency").scrollIntoView().should("be.visible").click();
+    cy.contains("Add Agency").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-    cy.get(this.locators.ClickOnAddressDetails).click();
+    cy.get(this.locators.ClickOnAddressDetails).click({force:true});
     cy.wait(1000);
     cy.contains("Primary Owner Middle Name").should("be.visible");
     cy.wait(1000);
@@ -80,11 +80,11 @@ cy.contains("Agency Empanelment ").scrollIntoView().should("be.visible").click()
 
 UserManagementTestPage_04(){
 
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-    cy.contains("Agent Empanelment").scrollIntoView().should("be.visible").click();
+    cy.contains("Agent Empanelment").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-   cy.contains("Add Agent").scrollIntoView().should("be.visible").click();
+   cy.contains("Add Agent").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
     cy.contains("Middle Name").should("be.visible");
     cy.wait(1000);
@@ -104,11 +104,11 @@ UserManagementTestPage_04(){
 
 UserManagementTestPage_05(){
 
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-    cy.contains("Staff Empanelment").scrollIntoView().should("be.visible").click();
+    cy.contains("Staff Empanelment").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-   cy.contains("Add Staff ").scrollIntoView().should("be.visible").click();
+   cy.contains("Add Staff ").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
     cy.contains("Middle Name").should("be.visible");
     cy.wait(1000);
@@ -128,11 +128,11 @@ UserManagementTestPage_05(){
 
 UserManagementTestPage_1082(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-    cy.contains("Agent Empanelment").scrollIntoView().should("be.visible").click();
+    cy.contains("Agent Empanelment").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-   cy.contains("Add Agent").scrollIntoView().should("be.visible").click();
+   cy.contains("Add Agent").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
     cy.contains("Middle Name").should("be.visible");
     cy.wait(1000);
@@ -151,11 +151,11 @@ UserManagementTestPage_1082(){
 
 UserManagementTestPage_1083(){
 
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-    cy.contains("Staff Empanelment").scrollIntoView().should("be.visible").click();
+    cy.contains("Staff Empanelment").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-   cy.contains("Add Staff ").scrollIntoView().should("be.visible").click();
+   cy.contains("Add Staff ").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
     cy.contains("Middle Name").should("be.visible");
     cy.wait(1000);

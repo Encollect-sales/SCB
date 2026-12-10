@@ -98,7 +98,7 @@ describe('Notice Bulk Upload - Enter a future date', () => {
 
             legalPage.UploadLegalNoticeTemplate(fileName);
 
-            legalPage.VerifyNoticeUploadStatus("Failed");
+            legalPage.VerifyUploadNoticeFailed("Failed");
 
             //====================================================
             // Verify Status Report

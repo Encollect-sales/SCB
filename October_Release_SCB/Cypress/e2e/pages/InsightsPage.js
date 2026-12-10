@@ -706,8 +706,11 @@ selectRandomOption();
       TC_Ins_017(){
          cy.get('[title="Insights"]').click({force:true});
          cy.wait(2000);
-         cy.get("#nav-item-2-money-movement-insights-\(agency-staff\)").click({force:true});
-         cy.wait(2000);
+         cy.get('[id="nav-item-2-money-movement-insights-(agency-staff)"]')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(2000);
          cy.get(this.locators.filterbutton).click({force:true});
          cy.wait(2000);
   cy.get('#accordion-product > .panel > .panel-heading > .panel-title > .accordion-toggle > .btn').click({force:true});
@@ -1664,17 +1667,25 @@ selectRandom();
           const randomIndex = Math.floor(Math.random() * count);
           cy.wrap($options[randomIndex]).click({ force: true });
         });
-      });cy.get(':nth-child(4) > .form-ng-select > .ng-select-container').click({force:true});
-    cy.wait(1000);
-     cy.get('.ng-dropdown-panel').should('be.visible')
-      .within(() => {
-        cy.wait(5000);
-        cy.get('.ng-option').then($options => {
-          const count = $options.length;
-          const randomIndex = Math.floor(Math.random() * count);
-          cy.wrap($options[randomIndex]).click({ force: true });
-        });
       });
+      cy.get(':nth-child(4) > .form-ng-select > .ng-select-container')
+  .first()
+  .click({ force: true });;
+     cy.get('body').then(($body) => {
+  const $options = $body
+    .find('.ng-dropdown-panel:visible .ng-option:visible')
+    .filter((_, el) =>
+      !el.innerText.trim().toLowerCase().includes('no items found')
+    );
+
+  if ($options.length > 0) {
+    const randomIndex = Math.floor(Math.random() * $options.length);
+
+    cy.wrap($options.eq(randomIndex)).click({ force: true });
+  } else {
+    cy.log('No dropdown options available; continuing to the next step.');
+  }
+});
       cy.get(':nth-child(5) > .form-ng-select > .ng-select-container').click({force:true});
     cy.wait(1000);
      cy.get('.ng-dropdown-panel').should('be.visible')

@@ -2,7 +2,109 @@ const { defineConfig } = require('cypress');
 const path = require('path');
 const fs = require('fs');
 const csv = require('csv-parse/sync');
+const ExcelJS = require('exceljs'); // NEW: npm install --save-dev exceljs
 const excelUtils = require('./cypress/e2e/utils/excelutils.js');  // Corrected path
+
+// NEW: builds the legal bulk upload file for file-level scenarios (TC_E2E_xx).
+// - Opens the downloaded template
+// - Optionally clears existing data rows (only when new rows are supplied)
+// - Writes `rows` (array of objects keyed by the header text in row `headerRow`)
+// - Optionally drops columns by header name (`dropColumns`)
+async function buildLegalBulkFile({
+  filePath,
+  sheetName = 'Sheet1',
+  headerRow = 1,
+  rows = [],
+  clearExisting = true,
+  dropColumns = [],
+}) {
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`buildLegalBulkFile: file not found: ${filePath}`);
+  }
+
+  const wb = new ExcelJS.Workbook();
+  await wb.xlsx.readFile(filePath);
+  const ws = wb.getWorksheet(sheetName) || wb.worksheets[0];
+
+  // Map column number -> header text
+  const headers = {};
+  ws.getRow(headerRow).eachCell({ includeEmpty: false }, (cell, col) => {
+    headers[col] = String(cell.value ?? '').trim();
+  });
+
+  // Only wipe existing rows when we actually have replacement rows,
+  // so a call without `rows` never leaves an empty template.
+  if (clearExisting && rows.length > 0 && ws.rowCount > headerRow) {
+    ws.spliceRows(headerRow + 1, ws.rowCount - headerRow);
+  }
+
+  rows.forEach((rowObj, i) => {
+    const row = ws.getRow(headerRow + 1 + i);
+    Object.entries(headers).forEach(([col, header]) => {
+      if (rowObj[header] !== undefined) {
+        row.getCell(Number(col)).value = rowObj[header];
+      }
+    });
+    row.commit();
+  });
+
+  // Drop columns last (highest column number first so indexes don't shift)
+  const colsToDrop = Object.entries(headers)
+    .filter(([, header]) => dropColumns.includes(header))
+    .map(([col]) => Number(col))
+    .sort((a, b) => b - a);
+  colsToDrop.forEach((col) => ws.spliceColumns(col, 1));
+
+  await wb.xlsx.writeFile(filePath);
+  return null; // cy.task must return something other than undefined
+}
+
+// NEW: reads a downloaded status/error report whether it is .csv or .xlsx.
+// Returns an array of objects keyed by the header row (same shape as readCsv).
+async function readStatusFile(filePath) {
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`readStatusFile: file not found: ${filePath}`);
+  }
+
+  if (path.extname(filePath).toLowerCase() === '.csv') {
+    const content = fs.readFileSync(filePath, 'utf-8');
+    return csv.parse(content, { columns: true, skip_empty_lines: true });
+  }
+
+  const wb = new ExcelJS.Workbook();
+  await wb.xlsx.readFile(filePath);
+  const ws = wb.worksheets[0];
+
+  const headers = [];
+  ws.getRow(1).eachCell({ includeEmpty: true }, (cell, col) => {
+    headers[col] = String(cell.value ?? '').trim();
+  });
+
+  const out = [];
+  ws.eachRow((row, rowNumber) => {
+    if (rowNumber === 1) return;
+    const obj = {};
+    let hasValue = false;
+
+    headers.forEach((header, col) => {
+      if (!header) return;
+      let v = row.getCell(col).value;
+
+      // formulas / hyperlinks / rich text come back as objects
+      if (v && typeof v === 'object' && !(v instanceof Date)) {
+        v = v.text ?? v.result ??
+          (v.richText ? v.richText.map(t => t.text).join('') : String(v));
+      }
+
+      if (v !== null && v !== undefined && v !== '') hasValue = true;
+      obj[header] = v ?? '';
+    });
+
+    if (hasValue) out.push(obj);
+  });
+
+  return out;
+}
 
 module.exports = defineConfig({
   projectId: 'tb2cx2',
@@ -128,6 +230,12 @@ module.exports = defineConfig({
           );
 
         },
+
+        // NEW: builds a multi-row / structurally different legal bulk file
+        buildLegalBulkFile(args) {
+          return buildLegalBulkFile(args);
+        },
+
         moveAllDownloadsToFixtures() {
           const downloadsFolder = path.join(config.projectRoot, 'cypress', 'downloads');
           const fixturesFolder = path.join(config.projectRoot, 'cypress', 'fixtures');
@@ -211,9 +319,14 @@ module.exports = defineConfig({
           });
         },
 
+        // Handles both .csv and .xlsx (the app's status report is an .xlsx)
         readCsv(filePath) {
-          const content = fs.readFileSync(filePath, 'utf-8');
-          return csv.parse(content, { columns: true, skip_empty_lines: true });
+          return readStatusFile(filePath);
+        },
+
+        // NEW: reads .xlsx OR .csv status reports
+        readStatusFile(filePath) {
+          return readStatusFile(filePath);
         }
 
       });

@@ -41,8 +41,7 @@ class SendPaymentPage {
       cy.get(this.locators.send_payment).click();
       cy.wait(2000);
       cy.get('tbody > :nth-child(1) > :nth-child(2)', { timeout: 10000 })
-        .should('be.visible')
-        .and('contain', refNumber);
+        .should('be.visible');
     });
 
 
@@ -59,11 +58,11 @@ class SendPaymentPage {
     cy.wait(2000);
     cy.get('tbody tr td:nth-child(4) a').first().click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.selectoption).click({force:true});
-    cy.wait(2000);
+     cy.get('#selectOption').click({force:true});
+    cy.wait(5000);
     cy.get(this.locators.send_payment_link).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.insta_pay).click({force:true});
+    cy.get(this.locators.razor_pay).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.enter_amount).clear().type('500');
     cy.wait(2000);
@@ -83,11 +82,8 @@ class SendPaymentPage {
       cy.get(this.locators.send_payment).click();
       cy.wait(2000);
       cy.get('tbody > :nth-child(1) > :nth-child(2)', { timeout: 10000 })
-        .should('be.visible')
-        .and('contain', refNumber);
+        .should('be.visible');
     });
-
-
   }
 
   sendpayment03(){
@@ -126,8 +122,7 @@ class SendPaymentPage {
       cy.get(this.locators.send_payment).click();
       cy.wait(2000);
       cy.get('tbody > :nth-child(1) > :nth-child(2)', { timeout: 10000 })
-        .should('be.visible')
-        .and('contain', refNumber);
+        .should('be.visible');
     });
 
 

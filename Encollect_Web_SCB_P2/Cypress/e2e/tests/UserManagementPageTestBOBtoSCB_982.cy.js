@@ -24,7 +24,7 @@ describe('User Management - Agent Empanelment Request - In Agent creation screen
             loginPage.login(user.Companyname, user.email, user.password);
                 cy.wait(2000);
                 userManagementPage.UserManagementModule();
-                userManagementPage.AgentEnpalmentRequest982();
+                userManagementPage.AgentEnpalmentRequest981();
               
                          
             });

@@ -130,7 +130,7 @@ describe('Bulk Payment Upload - No SMS Notification Verification', () => {
 
             cy.task('moveAllDownloadsToFixtures');
 
-            paymentPage.BulkPaymentUpload_Success();
+            paymentPage.BulkPaymentUpload_Processed();
             paymentPage.verifyNoSmsNotification(receiptNo2);
         });
 

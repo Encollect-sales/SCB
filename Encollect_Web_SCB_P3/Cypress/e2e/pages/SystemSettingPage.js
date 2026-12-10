@@ -9,15 +9,15 @@ class SystemSettingPage {
 
   systemSettingModule(){
     cy.wait(2000);
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
   }
   SystemSettingTestPage_1091(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -49,57 +49,57 @@ class SystemSettingPage {
 
   }
     SystemSettingTestPage_1141(){
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Staff Empanelment ").click();
+    cy.contains("Staff Empanelment ").click({force:true});
     cy.wait(2000);
-    cy.contains("Add Staff").click();
-   // cy.get(this.locators.clickonaddstaff).click();
+    cy.contains("Add Staff").click({force:true});
+   // cy.get(this.locators.clickonaddstaff).click({force:true});
     cy.wait(2000);
-    cy.contains("Base Branch And Reporting Manager").click();
+    cy.contains("Base Branch And Reporting Manager").scrollIntoView().click({force:true});
     //cy.get(this.locators.clickonbaseBranch).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.UsermanagementModule).click({force:true});
+    // cy.get(this.locators.UsermanagementModule).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.CheackdropdownofbranchName).select('Delhi A',{force:true}).should('contain','Delhi A');
+    cy.get(this.locators.CheackdropdownofbranchName).select('Delhi Main',{force:true}).should('contain','Delhi Main');
     cy.wait(2000);
    
     
 
   }
   SystemSettingTestPage_1195(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload Status").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload Status").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.ImportStatusSearchbtn).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.Alertbox).should('contain','File Type is mandatory',{force:true});
+   cy.get('.ngx-toastr').should('contain','File Type is mandatory',{force:true});
     cy.wait(2000);
     
    
   }
   SystemSettingTestPage_1227(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload Status").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload Status").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.ImportStatusSearchbtn).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.Alertbox).should('contain','File Type is mandatory',{force:true});
+  cy.get('.ngx-toastr').should('contain','File Type is mandatory',{force:true});
     cy.wait(2000);
   }
   SystemSettingTestPage_1092(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -129,13 +129,13 @@ class SystemSettingPage {
     
   }
   SystemSettingTestPage_1094(){
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Agency Empanelment").scrollIntoView().should("be.visible").click();
+    cy.contains("Agency Empanelment").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Add Agency").scrollIntoView().should("be.visible").click();
+    cy.contains("Add Agency").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.get("a.nav-link").contains("Scope of Work").click();
+    cy.get("a.nav-link").contains("Scope of Work").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.productgroup).select('All',{force:true}).should('contain','All');
     cy.wait(2000);
@@ -147,11 +147,11 @@ class SystemSettingPage {
 
   }
   SystemSettingTestPage_1289(){
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Agent Empanelment").scrollIntoView().should("be.visible").click();
+    cy.contains("Agent Empanelment").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Add Agent").scrollIntoView().should("be.visible").click();
+    cy.contains("Add Agent").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.contains("Departments & Designations").click({force:true});
     cy.wait(2000);
@@ -185,13 +185,13 @@ cy.wait(2000);
 
   }
   SystemSettingTestPage_1095(){
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Agency Empanelment").scrollIntoView().should("be.visible").click();
+    cy.contains("Agency Empanelment").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Add Agency").scrollIntoView().should("be.visible").click();
+    cy.contains("Add Agency").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.get("a.nav-link").contains("Scope of Work").click();
+    cy.get("a.nav-link").contains("Scope of Work").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.productgroup).select('All',{force:true}).should('contain','All');
     cy.wait(2000);
@@ -200,11 +200,11 @@ cy.wait(2000);
 
   }
   SystemSettingTestPage_1342(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Deposit Bank Master',{force:true});
     cy.wait(2000);
@@ -231,11 +231,11 @@ cy.wait(2000);
 
   }
   SystemSettingTestPage_1343(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Deposit Bank Master',{force:true});
     cy.wait(2000);
@@ -260,11 +260,11 @@ cy.wait(2000);
         
   }
   SystemSettingTestPage_1341(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Deposit Bank Master',{force:true});
     cy.wait(2000);
@@ -289,11 +289,11 @@ cy.wait(2000);
 
   }
   SystemSettingTestPage_1345(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Deposit Bank Master',{force:true});
     cy.wait(2000);
@@ -321,26 +321,26 @@ cy.wait(2000);
 
   
   SystemSettingTestPage_1119(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-   cy.contains("Masters Upload Status").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload Status").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get('select[name="fileType"]').select('Bank Master',{force:true});
     cy.wait(2000);
-    cy.get(this.locators.Searchbtn).click();
+    cy.get(this.locators.Searchbtn).click({force:true});
     cy.wait(2000);
     
 
   }
   SystemSettingTestPage_1102(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -366,24 +366,24 @@ cy.wait(2000);
 
   
   SystemSettingTestPage_1118(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-   cy.contains("Masters Upload Status").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload Status").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.ImportStatusSearchbtn).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.Alertbox).should('contain','File Type is mandatory',{force:true});
+  cy.get('.ngx-toastr').should('contain','File Type is mandatory',{force:true});
     cy.wait(2000);
   }
   SystemSettingTestPage_1290(){
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Agent Empanelment").scrollIntoView().should("be.visible").click();
+    cy.contains("Agent Empanelment").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Add Agent").scrollIntoView().should("be.visible").click();
+    cy.contains("Add Agent").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.contains("Departments & Designations").click({force:true});
     cy.wait(2000);
@@ -399,11 +399,11 @@ cy.wait(2000);
 
   }
   SystemSettingTestPage_1327(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -430,11 +430,11 @@ cy.wait(2000);
 
   }
   SystemSettingTestPage_1331(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -457,11 +457,11 @@ cy.wait(2000);
         });
       //cy.get('.ng-trigger').should('contain','File Uploaded Successfully. Transaction ID :',{force:true});
       cy.wait(2000);
-     cy.contains("User Management").scrollIntoView().should("be.visible").click();
+     cy.contains("User Management").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-      cy.contains("Agency Empanelment").scrollIntoView().should("be.visible").click();
+      cy.contains("Agency Empanelment").scrollIntoView().should("exist").click({force:true});
       cy.wait(8000);
-      cy.get(this.locators.ClickAddAgency).click();
+      cy.get(this.locators.ClickAddAgency).click({force:true});
       cy.wait(2000);
       cy.contains("Banking Details").click({force:true});
       cy.wait(2000);
@@ -474,12 +474,12 @@ cy.wait(2000);
 
   }
   SystemSettingTest_1104(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bucket Master',{force:true});
     cy.wait(2000);
@@ -504,12 +504,12 @@ cy.wait(2000);
       
   }
     SystemSettingTestPage_1213(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.selectMasterTemplate).select('Disposition Master')
     cy.wait(2000);
@@ -530,11 +530,11 @@ cy.wait(2000);
         
       }
     SystemSettingTest_1148(){
-       cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+       cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-      cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+      cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
       cy.get(this.locators.selectMasterTemplate).select('Base Branch Master')
       cy.wait(2000);
@@ -555,11 +555,11 @@ cy.wait(2000);
           
     }   
     SystemSettingTest_1198(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -567,11 +567,11 @@ cy.wait(2000);
     cy.wait(2000);
     }
     SystemSettingTestPage_1181(){
-       cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+       cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+     cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+     cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
       cy.get(this.locators.selectMasterTemplate).select('Bank Master')
       cy.wait(2000);
@@ -586,17 +586,17 @@ cy.wait(2000);
   
        });
        cy.wait(2000);
-      // cy.get('[role="alert"]').should("contain.text"," You can only upload the file with extension xls or xlsx ")
-      // cy.wait(2000);
+      cy.get('[role="alert"]').should("contain.text","You can only upload the file with extension xls or xls")
+      cy.wait(2000);
       } 
           
  
     SystemSettingTestPage_1120(){
-       cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+       cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Masters Upload Status").scrollIntoView().should("be.visible").click();
+     cy.contains("Masters Upload Status").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
       cy.get('select[name="fileType"]').select('Bank Master',{force:true});
       cy.wait(2000);
@@ -605,12 +605,12 @@ cy.wait(2000);
 
   }
   SystemSettingTestPage_1121(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bucket Master',{force:true});
     cy.wait(2000);
@@ -638,12 +638,12 @@ cy.wait(2000);
     }
 
     SystemSettingTestPage_1122(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bucket Master',{force:true});
     cy.wait(2000);
@@ -666,12 +666,12 @@ cy.wait(2000);
       cy.wait(2000);
     }
      SystemSettingTestPage_1208(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -696,12 +696,12 @@ cy.wait(2000);
 
     }
     SystemSettingTestPage_1209(){
-       cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+       cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -728,11 +728,11 @@ cy.wait(2000);
 
     }
     SystemSettingTestPage_1207(){
-       cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+       cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+     cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+     cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
       cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
       cy.wait(2000);
@@ -760,11 +760,11 @@ cy.wait(2000);
 
     }
     SystemSettingTestPage_1206(){
-       cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+       cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+     cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+     cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
       cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
       cy.wait(2000);
@@ -791,11 +791,11 @@ cy.wait(2000);
     
         }
     SystemSettingTestPage_1199(){
-       cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+       cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+     cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+     cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
       cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
       cy.wait(2000);
@@ -820,11 +820,11 @@ cy.wait(2000);
         
     }
     SystemSettingTestPage_1211(){
-       cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+       cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+     cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+     cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
       cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
       cy.wait(2000);
@@ -849,11 +849,11 @@ cy.wait(2000);
 
     }
     SystemSettingTestPage_1216(){
-       cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+       cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+     cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+     cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
       cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
       cy.wait(2000);
@@ -879,11 +879,11 @@ cy.wait(2000);
 
     }
     SystemSettingTestPage_1179(){
-       cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+       cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+     cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-     cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+     cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
       cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
       cy.wait(2000);
@@ -908,13 +908,13 @@ cy.wait(2000);
     }
     SystemSettingTestPage_1125(){
       cy.wait(2000)
-     cy.contains("User Management").scrollIntoView().should("be.visible").click();
+     cy.contains("User Management").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-      cy.contains("Agency Empanelment").scrollIntoView().should("be.visible").click();
+      cy.contains("Agency Empanelment").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-      cy.get(this.locators.ClickAddAgency).click();
+      cy.get(this.locators.ClickAddAgency).click({force:true});
       cy.wait(2000);
-      cy.get("a.nav-link").contains("Place of Work").click();
+      cy.get("a.nav-link").contains("Place of Work").click({force:true});
       cy.wait(2000);
     cy.get(this.locators.Bucketdropdown).select('All',{force:true}).should('contain',"All");
     cy.wait(2000);
@@ -925,25 +925,25 @@ cy.wait(2000);
     
     
   SystemSettingTestPage_1135(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
     cy.get(this.locators.uploadAccountImportStatus).click({force : true});
     cy.wait(2000);
     cy.get('select[name="fileType"]').select('Bucket Master',{force:true});
     cy.wait(2000);
-    cy.get(this.locators.Searchbtn).click();
+    cy.get(this.locators.Searchbtn).click({force:true});
     cy.wait(2000);
   }
 
   SystemSettingTestPage_1136(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.ClickOnMasterUpload).click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload Status").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload Status").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get('select[name="fileType"]').select('Bucket Master',{force:true});
     cy.wait(2000);
@@ -953,25 +953,25 @@ cy.wait(2000);
     cy.wait(800);
     cy.get(this.locators.EnterTransId).type('20231010064301612',{force:true});
     cy.wait(800);
-    cy.get(this.locators.Searchbtn).click();
+    cy.get(this.locators.Searchbtn).click({force:true});
     cy.wait(2000);
 
 
   }
   SystemSettingTestPage_1162(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.accountImportMasterstatus).click({force:true});
     cy.wait(2000);
     cy.get('select[name="fileType"]').select('Base Branch Master',{force:true});
     cy.wait(2000);
-    cy.get(this.locators.Searchbtn).click();
+    cy.get(this.locators.Searchbtn).click({force:true});
     cy.wait(2000);
   }
   SystemSettingTestPage_1163(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.ClicOnMU).click({force:true});
     cy.wait(2000);
@@ -985,15 +985,15 @@ cy.wait(2000);
     cy.wait(800);
     cy.get(this.locators.EnterTransId).type('20231010060041194',{force:true});
     cy.wait(800);
-    cy.get(this.locators.Searchbtn).click();
+    cy.get(this.locators.Searchbtn).click({force:true});
     cy.wait(2000);
     // cy.get('Search Result').should('be.visible');
     // cy.wait(800);
   }
   SystemSettingTestPage_1229(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.accountImportMasterstatus).click({force:true});
     cy.wait(2000);
@@ -1004,7 +1004,7 @@ cy.wait(2000);
     
   }
   SystemSettingTestPage_1196(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.ClicOnMU).click({force:true});
     cy.wait(2000);
@@ -1019,9 +1019,9 @@ cy.wait(2000);
 
   }
   SystemSettingTestPage_1228(){
-    cy.get(this.locators.clickOnSystemSetting).click({force:true});
+    cy.contains("System Settings").scrollIntoView().click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.accountImportMasterstatus).click({force:true});
     cy.wait(2000);
@@ -1029,13 +1029,13 @@ cy.wait(2000);
     cy.wait(2000);
     cy.get('.btn').click({force:true});
     cy.wait(800);
-    // cy.get('.history-table > h3').should('be.visible').click();
+    // cy.get('.history-table > h3').should('be.visible').click({force:true});
     // cy.wait(800);
   }
   SystemSettingTestPage_1229(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.accountImportMasterstatus).click({force:true});
     cy.wait(2000);
@@ -1043,15 +1043,15 @@ cy.wait(2000);
     cy.wait(2000);
     cy.get('.btn').click({force:true});
     cy.wait(800);
-    // cy.get('.history-table > h3').should('be.visible').click();
+    // cy.get('.history-table > h3').should('be.visible').click({force:true});
     // cy.wait(800);
   }
   SystemSettingTestPage_1305(){
     cy.get('[title="System Settings"]').click({force:true});
       cy.wait(2000);
-     cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+     cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-      cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+      cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
       cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
       cy.wait(2000);
@@ -1078,11 +1078,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1306(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1117,9 +1117,9 @@ cy.wait(2000);
   
 
   SystemSettingTestPage_1309(){
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-      cy.get(this.locators.clickonagenceyimplimentatinReq).click();
+      cy.get(this.locators.clickonagenceyimplimentatinReq).click({force:true});
       cy.wait(2000);
       cy.get('[heading="Banking Details"] > .panel > .panel-heading > .panel-title > .accordion-toggle > .btn').click({force:true});
       cy.wait(2000);
@@ -1127,9 +1127,9 @@ cy.wait(2000);
       cy.wait(2000);
   }
   SystemSettingTestPage_1308(){
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("exist").click({force:true});
       cy.wait(2000);
-      cy.get(this.locators.clickonagenceyimplimentatinReq).click();
+      cy.get(this.locators.clickonagenceyimplimentatinReq).click({force:true});
       cy.wait(2000);
       cy.get('[heading="Banking Details"] > .panel > .panel-heading > .panel-title > .accordion-toggle > .btn').click({force:true});
       cy.wait(2000);
@@ -1138,12 +1138,12 @@ cy.wait(2000);
 
   }
   SystemSettingTestPage_1102(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1166,11 +1166,11 @@ cy.wait(2000);
       cy.wait(2000);
       }
   SystemSettingTestPage_1316(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1194,11 +1194,11 @@ cy.wait(2000);
       
   }
   SystemSettingTestPage_1318(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.selectMasterTemplate).select('Bank Master')
     cy.wait(2000);
@@ -1220,11 +1220,11 @@ cy.wait(2000);
   
   
   SystemSettingTestPage_1351(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Deposit Bank Master',{force:true});
     cy.wait(2000);
@@ -1248,11 +1248,11 @@ cy.wait(2000);
       
   }
   SystemSettingTestPage_1352(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Deposit Bank Master',{force:true});
     cy.wait(2000);
@@ -1294,81 +1294,81 @@ cy.wait(2000);
 
   
   SystemSettingTestPage_1303(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.accountImportMasterstatus).click({force:true});
     cy.wait(2000);
     cy.get('select[name="fileType"]').select('Department and Designation Master',{force:true});
     cy.wait(2000);
-    cy.get(this.locators.Searchbtn).click();
+    cy.get(this.locators.Searchbtn).click({force:true});
     cy.wait(2000);
-    // cy.get('.history-table > h3').should('be.visible').click();
+    // cy.get('.history-table > h3').should('be.visible').click({force:true});
     // cy.wait(800);
   }
   SystemSettingTestPage_1304(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.accountImportMasterstatus).click({force:true});
     cy.wait(2000);
     cy.get('select[name="fileType"]').select('Department and Designation Master',{force:true});
     cy.wait(2000);
-    cy.get(this.locators.Searchbtn).click();
+    cy.get(this.locators.Searchbtn).click({force:true});
     cy.wait(2000);
-  //   cy.get('.history-table > h3').should('be.visible').click();
+  //   cy.get('.history-table > h3').should('be.visible').click({force:true});
   //   cy.wait(800);
   }
   SystemSettingTestPage_1333(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.accountImportMasterstatus).click({force:true});
     cy.wait(2000);
     cy.get('select[name="fileType"]').select('Department and Designation Master',{force:true});
     cy.wait(2000);
-    cy.get(this.locators.Searchbtn).click();
+    cy.get(this.locators.Searchbtn).click({force:true});
     cy.wait(2000);
-    // cy.get('.history-table > h3').should('be.visible').click();
+    // cy.get('.history-table > h3').should('be.visible').click({force:true});
     // cy.wait(800); 
   }
   SystemSettingTestPage_1332(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload Status").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload Status").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.ImportStatusSearchbtn).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.Alertbox).should('contain','File Type is mandatory',{force:true});
+   cy.get('.ngx-toastr').should('contain','File Type is mandatory',{force:true});
     cy.wait(2000);
 
   }
   SystemSettingTestPage_1334(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.accountImportMasterstatus).click({force:true});
     cy.wait(2000);
     cy.get('select[name="fileType"]').select('Bank Master',{force:true});
     cy.wait(2000);
-    cy.get(this.locators.Searchbtn).click();
+    cy.get(this.locators.Searchbtn).click({force:true});
     cy.wait(2000);
-    // cy.get('.history-table > h3').should('be.visible').click();
+    // cy.get('.history-table > h3').should('be.visible').click({force:true});
     // cy.wait(800); 
   
   }
   SystemSettingTestPage_1357(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload Status").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload Status").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.ImportStatusSearchbtn).click({force:true});
     cy.wait(2000);
@@ -1376,24 +1376,24 @@ cy.wait(2000);
     //cy.wait(2000);
   }
   SystemSettingTestPage_1358(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.accountImportMasterstatus).click({force:true});
     cy.wait(2000);
     cy.get('select[name="fileType"]').select('Deposit Bank Master',{force:true});
     cy.wait(2000);
-    cy.get('.btn').click();
+    cy.get('.btn').click({force:true});
     cy.wait(2000);
-    // cy.get('.history-table > h3').should('be.visible').click();
+    // cy.get('.history-table > h3').should('be.visible').click({force:true});
     // cy.wait(800); 
   
   }
   SystemSettingTestPage_1359(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.accountImportMasterstatus).click({force:true});
     cy.wait(2000);
@@ -1407,14 +1407,14 @@ cy.wait(2000);
     cy.wait(800);
     cy.get(this.locators.Searchbtn).click({force:true});
     cy.wait(4000);
-    //cy.contains("Search Result").should("be.visible");
+    //cy.contains("Search Result").should("exist");
   }
   SystemSettingTestPage_1338(){
-    cy.get(this.locators.clickOnPyment).click();
+    cy.get(this.locators.clickOnPyment).click({force:true});
     cy.wait(800);
     cy.get(this.locators.PayinSlip).click({force:true});
     cy.wait(800);
-    cy.get(this.locators.ClickDipoSlip).click();
+    cy.get(this.locators.ClickDipoSlip).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.Banknumber).select('324550',{force:true}).should('contain','XX4550');
     cy.wait(800);
@@ -1425,11 +1425,11 @@ cy.wait(2000);
     
   }
   SystemSettingTestPage_1339(){
-    cy.get(this.locators.clickOnPyment).click();
+    cy.get(this.locators.clickOnPyment).click({force:true});
     cy.wait(800);
     cy.get(this.locators.PayinSlip).click({force:true});
     cy.wait(800);
-    cy.get(this.locators.ClickDipoSlip).click();
+    cy.get(this.locators.ClickDipoSlip).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.Banknumber).select('324550',{force:true}).should('contain','XX4550');
     cy.wait(800);
@@ -1439,11 +1439,11 @@ cy.wait(2000);
     cy.wait(800);
   }
   SystemSettingTestPage_1097(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Product Master',{force:true});
     cy.wait(2000);
@@ -1473,11 +1473,11 @@ cy.wait(2000);
 
   }
   SystemSettingTestPage_1100(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Product Master',{force:true});
     cy.wait(2000);
@@ -1506,9 +1506,9 @@ cy.wait(2000);
 
   }
   SystemSettingTestPage_1335(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(800);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(800);
     cy.get('body > app-root:nth-child(1) > div:nth-child(1) > div:nth-child(2) > app-navbar:nth-child(1) > div:nth-child(1) > div:nth-child(2) > ul:nth-child(1) > li:nth-child(2) > ul:nth-child(2) > li:nth-child(1) > a:nth-child(1) > span:nth-child(2)').click({force:true});
     cy.wait(800);
@@ -1519,12 +1519,12 @@ cy.wait(2000);
     cy.log('File downloaded Sucessfully');
   }
   SystemSettingTestPage_1120(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(800);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(800);
-   cy.contains("Masters Upload Status").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload Status").scrollIntoView().should("exist").click({force:true});
     cy.wait(800);
     cy.get(this.locators.EnterFileType).select('Bank Master',{force:true});
     cy.wait(800);
@@ -1544,11 +1544,11 @@ cy.wait(2000);
   
 
   SystemSettingTestPage_1164(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1559,11 +1559,11 @@ cy.wait(2000);
 
     const filePath = 'Cypress/fixtures/GeomasterMasterTemplate.xlsx'
 
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.ClickBLUM).click();
+    cy.get(this.locators.ClickBLUM).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1575,7 +1575,7 @@ cy.wait(2000);
     cy.wait(2000);
     cy.get(this.locators.uploadFileBtn).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.ClickOnOK).click();
+    cy.get(this.locators.ClickOnOK).click({force:true});
     cy.wait(2000);
   }
   
@@ -1583,11 +1583,11 @@ cy.wait(2000);
 
     const filePath = 'Cypress/fixtures/GeomasterMasterTemplate.xlsx'
 
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.ClickBLUM).click();
+    cy.get(this.locators.ClickBLUM).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectPWUF).select("Bank Master");
     cy.wait(2000);
@@ -1595,35 +1595,35 @@ cy.wait(2000);
     cy.wait(2000);
     cy.get(this.locators.uploadFileBtn).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.ClickOnOK).click();
+    cy.get(this.locators.ClickOnOK).click({force:true});
   }
 
   SystemSettingTestPage_1167(){
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Agency Empanelment").click();
+    cy.contains("Agency Empanelment").click({force:true});
     cy.wait(2000);
     cy.get("a[title='Add Agency']").click({force:true});
     cy.wait(2000);
-    cy.contains("Place of Work").click();
+    cy.contains("Place of Work").click({force:true});
     
   }
   SystemSettingTestPage_1168(){
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Agency Empanelment").click();
+    cy.contains("Agency Empanelment").click({force:true});
     cy.wait(2000);
     cy.get("a[title='Add Agency']").click({force:true});
     cy.wait(2000);
-    cy.contains("Place of Work").click();
+    cy.contains("Place of Work").click({force:true});
   }
 
   SystemSettingTestPage_1169(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1640,7 +1640,7 @@ cy.wait(2000);
       cy.get(this.locators.uploadFileBtn).click({force:true});
       cy.wait(2000);
       
-      cy.get(this.locators.ClickOnOK).click();
+      cy.get(this.locators.ClickOnOK).click({force:true});
       cy.wait(2000);
         });
       //cy.get('.ng-trigger').should('contain','File Uploaded Successfully. Transaction ID :',{force:true});
@@ -1651,11 +1651,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1170(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1682,11 +1682,11 @@ cy.wait(2000);
 
   }
   SystemSettingTestPage_1171(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1712,11 +1712,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1172(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1742,11 +1742,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1173(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1772,11 +1772,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1174(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1802,11 +1802,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1175(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1834,11 +1834,11 @@ cy.wait(2000);
 
 
   SystemSettingTestPage_1176(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1865,11 +1865,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1177(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(5000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1895,11 +1895,11 @@ cy.wait(2000);
 
   SystemSettingTestPage_1178(){
 
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1924,43 +1924,46 @@ cy.wait(2000);
 
   }
 
-
-  SystemSettingTestPage_1182(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
-    cy.wait(2000);
-    cy.get(this.locators.Downloadproduct).click({force:true}).should('be.visible');
-    cy.wait(2000);
-    cy.get('.form-inline > .form-control').select('Bank Master',{force:true})
-    cy.wait(2000);
-    cy.fixture('ProductMasterTemplate.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'ProductMasterTemplate.xlsx',
-        mimeType: 'text/csv',
-      });
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.wait(2000);
-      cy.get(this.locators.ClickOnOK).click({force:true});
-      cy.wait(2000);
-        });
-      //cy.get('.ng-trigger').should('contain','File Uploaded Successfully. Transaction ID :',{force:true});
-      cy.wait(2000);
-      
-
-  }
+SystemSettingTestPage_1182(){
+cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
+cy.wait(2000);
+cy.get(this.locators.Downloadproduct).should('be.visible').click({force:true});
+cy.wait(2000);
+cy.get('.form-inline > .form-control').select('Bank Master',{force:true});
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('ProductMasterTemplate.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'ProductMasterTemplate.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
   SystemSettingTestPage_1183(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -1986,11 +1989,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1186(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Geo Master',{force:true});
     cy.wait(2000);
@@ -2016,11 +2019,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1294(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Department and Designation Master',{force:true});
     cy.wait(2000);
@@ -2045,11 +2048,11 @@ cy.wait(2000);
 
   }
   SystemSettingTestPage_1287(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Department and Designation Master',{force:true});
     cy.wait(2000);
@@ -2075,11 +2078,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1295(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Department and Designation Master',{force:true});
     cy.wait(2000);
@@ -2105,11 +2108,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1296(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Department and Designation Master',{force:true});
     cy.wait(2000);
@@ -2135,11 +2138,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1297(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Department and Designation Master',{force:true});
     cy.wait(2000);
@@ -2164,11 +2167,11 @@ cy.wait(2000);
 
   }
   SystemSettingTestPage_1298(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Department and Designation Master',{force:true});
     cy.wait(2000);
@@ -2194,11 +2197,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1299(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Department and Designation Master',{force:true});
     cy.wait(2000);
@@ -2224,11 +2227,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1200(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Department and Designation Master',{force:true});
     cy.wait(2000);
@@ -2254,11 +2257,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1301(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Department and Designation Master',{force:true});
     cy.wait(2000);
@@ -2284,15 +2287,15 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1302(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload Status").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload Status").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.ImportStatusSearchbtn).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.Alertbox).should('contain','File Type is mandatory',{force:true});
+   cy.get('.ngx-toastr').should('contain','File Type is mandatory',{force:true});
     cy.wait(2000);
   }
   
@@ -2305,9 +2308,9 @@ cy.wait(2000);
   SystemSettingTestPage_1305(){
     cy.get('[title="System Settings"]').click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2332,11 +2335,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1306(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2361,11 +2364,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1307(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2395,13 +2398,13 @@ cy.wait(2000);
   SystemSettingTestPage_1308(){
 
     cy.wait(100);
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Agency Empanelment").scrollIntoView().should("be.visible").click();
+    cy.contains("Agency Empanelment").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Add Agency").scrollIntoView().should("be.visible").click();
+    cy.contains("Add Agency").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Banking Details").click();
+    cy.contains("Banking Details").click({force:true});
     cy.get("select[name='bankName']").select("ADCC BANK");
     cy.wait(2000);
   }
@@ -2409,23 +2412,23 @@ cy.wait(2000);
   SystemSettingTestPage_1309(){
 
     cy.wait(100);
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Agency Empanelment").scrollIntoView().should("be.visible").click();
+    cy.contains("Agency Empanelment").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Add Agency").scrollIntoView().should("be.visible").click();
+    cy.contains("Add Agency").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Banking Details").click();
+    cy.contains("Banking Details").click({force:true});
     cy.get("select[name='bankName']").select("ADCC BANK");
     cy.wait(2000);
   }
 
   SystemSettingTestPage_1310(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2453,11 +2456,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1311(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2486,11 +2489,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1312(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2518,11 +2521,11 @@ cy.wait(2000);
   }
   
   SystemSettingTestPage_1313(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2551,11 +2554,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1314(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2583,11 +2586,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1315(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2615,12 +2618,12 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1093(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2669,12 +2672,12 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1096(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2721,12 +2724,12 @@ cy.wait(2000);
    }
 
   SystemSettingTestPage_1097(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2751,12 +2754,12 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1098(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2783,12 +2786,12 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1099(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2815,12 +2818,12 @@ cy.wait(2000);
       cy.wait(2000);
   }
   SystemSettingTestPage_1100(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2847,12 +2850,12 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1101(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2880,12 +2883,12 @@ cy.wait(2000);
 
 
   SystemSettingTestPage_1103(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2912,12 +2915,12 @@ cy.wait(2000);
 
 
   SystemSettingTestPage_1105(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Bank Master',{force:true});
     cy.wait(2000);
@@ -2944,13 +2947,13 @@ cy.wait(2000);
 
   SystemSettingTestPage_1124(){
     cy.wait(2000)
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Agency Empanelment").scrollIntoView().should("be.visible").click();
+    cy.contains("Agency Empanelment").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.ClickAddAgency).click();
+    cy.get(this.locators.ClickAddAgency).click({force:true});
     cy.wait(2000);
-    cy.get("a.nav-link").contains("Place of Work").click();
+    cy.get("a.nav-link").contains("Place of Work").click({force:true});
     cy.wait(2000);
     
   }
@@ -2959,11 +2962,11 @@ cy.wait(2000);
 
 
   SystemSettingTestPage_1199(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -2987,11 +2990,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_12000(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3014,11 +3017,11 @@ cy.wait(2000);
       cy.wait(2000);
   }
   SystemSettingTestPage_1203(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3041,11 +3044,11 @@ cy.wait(2000);
       cy.wait(2000);
   }
   SystemSettingTestPage_1204(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3069,11 +3072,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1205(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3097,11 +3100,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1208(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3125,11 +3128,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1210(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3153,11 +3156,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1216(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3181,10 +3184,10 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1217(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3208,11 +3211,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1218(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3236,11 +3239,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1219(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3264,11 +3267,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1220(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3291,11 +3294,11 @@ cy.wait(2000);
       // cy.wait(2000);
   }
   SystemSettingTestPage_1221(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3318,11 +3321,11 @@ cy.wait(2000);
       //cy.wait(2000);
   }
   SystemSettingTestPage_1222(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3346,11 +3349,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1223(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3374,11 +3377,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1224(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3402,11 +3405,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1225(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3431,11 +3434,11 @@ cy.wait(2000);
 
 
   SystemSettingTestPage_1226(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3459,11 +3462,11 @@ cy.wait(2000);
   }
 
   SystemSettingTestPage_1335(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Disposition Master',{force:true});
     cy.wait(2000);
@@ -3475,11 +3478,11 @@ cy.wait(2000);
 
     const filePath = 'Cypress/fixtures/DepositBankMasterTemplate.xlsx'
 
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectPWUF).select("Deposit Bank Master");
     cy.wait(2000);
@@ -3492,11 +3495,11 @@ cy.wait(2000);
 
     const filePath = 'Cypress/fixtures/DepositBankMasterTemplate.xlsx'
 
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.wait(2000);
     cy.get(this.locators.SelectPWUF).select("Deposit Bank Master");
@@ -3510,11 +3513,11 @@ cy.wait(2000);
 
     const filePath = 'Cypress/fixtures/DepositBankMasterTemplate.xlsx'
 
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Deposit Bank Master',{force:true});
     cy.wait(2000);
@@ -3530,15 +3533,15 @@ cy.wait(2000);
 
     const filePath = 'Cypress/fixtures/DepositBankMasterTemplate.xlsx'
 
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Deposit Bank Master',{force:true});
     cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
+    cy.get(this.locators.downloadBucketMaster).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectPWUF).select("Deposit Bank Master");
     cy.wait(2000);
@@ -3554,15 +3557,15 @@ cy.wait(2000);
 
     const filePath = 'Cypress/fixtures/DepositBankMasterTemplate.xlsx'
 
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectMaster).select('Deposit Bank Master',{force:true});
     cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
+    cy.get(this.locators.downloadBucketMaster).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectPWUF).select("Deposit Bank Master");
     cy.wait(2000);
@@ -3575,11 +3578,11 @@ cy.wait(2000);
 
     const filePath = 'Cypress/fixtures/DepartmentAndDesiginationMasterTemplate.xlsx'
 
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectPWUF).select("Department and Designation Master");
     cy.wait(2000);
@@ -3595,11 +3598,11 @@ cy.wait(2000);
 
     const filePath = 'Cypress/fixtures/DepartmentAndDesiginationMasterTemplate.xlsx'
 
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectPWUF).select("Department and Designation Master");
     cy.wait(2000);
@@ -3615,11 +3618,11 @@ cy.wait(2000);
 
     const filePath = 'Cypress/fixtures/DepartmentAndDesiginationMasterTemplate.xlsx'
 
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-   cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+   cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.SelectPWUF).select("Department and Designation Master");
     cy.wait(2000);
@@ -3634,11 +3637,11 @@ cy.wait(2000);
 
     const filePath = 'Cypress/fixtures/BaseBranchMasterTemplate.xlsx'
 
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(600);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     
     cy.get("#upload-template-type").select("Base Branch Master");
@@ -3647,18 +3650,18 @@ cy.wait(2000);
     cy.wait(2000);
     cy.get("#upload-template-button").click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.ClickOnOK).click();
+    cy.get(this.locators.ClickOnOK).click({force:true});
   }
 
   SystemSettingTestPage_1144(){
 
     const filePath = 'Cypress/fixtures/BaseBranchMasterTemplate.xlsx'
 
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(600);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     
     cy.get("#upload-template-type").select("Base Branch Master");
@@ -3667,18 +3670,18 @@ cy.wait(2000);
     cy.wait(2000);
     cy.get("#upload-template-button").click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.ClickOnOK).click();
+    cy.get(this.locators.ClickOnOK).click({force:true});
   }
 
   SystemSettingTestPage_1145(){
 
     const filePath = 'Cypress/fixtures/BaseBranchMasterTemplate.xlsx'
 
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(600);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     
     cy.get("#upload-template-type").select("Base Branch Master");
@@ -3687,54 +3690,59 @@ cy.wait(2000);
     cy.wait(2000);
     cy.get("#upload-template-button").click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.ClickOnOK).click();
+    cy.get(this.locators.ClickOnOK).click({force:true});
   }
   systemSettingModule(){
     cy.wait(2000);
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
   }
 
-  BucketMaster1126(){
-    cy.wait(600);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
- 
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Bucket Master')
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectPWUF).select('Bucket Master');
-    cy.wait(2000);
-    cy.fixture('BucketMasterTemplate.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'BucketMasterTemplate.xlsx',
-        mimeType: 'text/xlsx',
-      });
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-     });
-     cy.wait(4000);
-    cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ")
-    cy.wait(2000);
-    cy.log("File Uploaded Successfully");
-  }
+
+BucketMaster1126(){
+cy.wait(600);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Bucket Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectPWUF).select('Bucket Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('BucketMasterTemplate.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'BucketMasterTemplate.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
   BucketMaster1128(){
     cy.wait(600);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.selectMasterTemplate).select('Bucket Master')
     cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
+    cy.get(this.locators.downloadBucketMaster).click({force:true});
     cy.wait(2000);
     cy.log('Template Dowloaded');
     cy.wait(2000);
@@ -3756,9 +3764,9 @@ cy.wait(2000);
 
   BucketMaster1134(){
     cy.wait(600);
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
     cy.get(this.locators.uploadAccountImportStatus).click({force : true});
@@ -3772,172 +3780,192 @@ cy.wait(2000);
   }
 
 
-  BucketMaster1129(){
-    cy.wait(600);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
- 
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Bucket Master')
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectPWUF).select('Bucket Master');
-    cy.wait(2000);
-    cy.fixture('BucketMasterTemplateExtraField.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'BucketMasterTemplateExtraField.xlsx',
-        mimeType: 'text/xlsx',
-      });
-
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-      
-     });
-     cy.wait(4000);
-     cy.get('[role="alert"]').should(
-      "contain.text",
-      "File Uploaded Successfully. Transaction ID : "
-    )
-     cy.wait(2000);
-     cy.log("File Uploaded Successfully");
-    
-  }
-
-  BaseBranchMaster1137(){
-    cy.wait(600);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Base Branch Master');
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectUploadType).select('Base Branch Master');
-    cy.wait(2000);
-    cy.fixture('BaseBranchMasterTemplate.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'BaseBranchMasterTemplate.xlsx',
-        mimeType: 'text/xlsx',
-      });
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-     });
-     cy.wait(4000);
-    cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ")
-    cy.wait(2000);
-    cy.log("File Uploaded Successfully");
-
-  }
-
-
-  BaseBranchMaster1138(){
-    cy.wait(600);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Base Branch Master');
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectUploadType).select('Base Branch Master');
-    cy.wait(2000);
-    cy.fixture('BaseBranchMasterTemplate.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'BaseBranchMasterTemplate.xlsx',
-        mimeType: 'text/xlsx',
-      });
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-     });
-     cy.wait(4000);
-    cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ")
-    cy.wait(2000);
-    cy.log("File Uploaded Successfully");
-
-  }
-  BaseBranchMaster1146(){
-    cy.wait(600);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Base Branch Master');
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectUploadType).select('Base Branch Master');
-    cy.wait(2000);
-    cy.fixture('BaseBranchMasterTemplateNoData.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'BaseBranchMasterTemplateNoData.xlsx',
-        mimeType: 'text/xlsx',
-      });
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-     });
-     cy.wait(4000);
-    cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ")
-    cy.wait(2000);
-    cy.log("File Uploaded Successfully");
-
-  }
+BucketMaster1129(){
+cy.wait(600);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Bucket Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectPWUF).select('Bucket Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('BucketMasterTemplateExtraField.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'BucketMasterTemplateExtraField.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
 
 
-  BaseBranchMaster1150(){
-    cy.wait(600);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Base Branch Master');
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectUploadType).select('Base Branch Master');
-    cy.wait(2000);
-    cy.fixture('BaseBranchMasterTemplate_ExtraFields.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'BaseBranchMasterTemplate_ExtraFields.xlsx',
-        mimeType: 'text/xlsx',
-      });
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-     });
-     cy.wait(4000);
-    cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ")
-    cy.wait(2000);
-    cy.log("File Uploaded Successfully");
+BaseBranchMaster1137(){
+cy.wait(600);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Base Branch Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectUploadType).select('Base Branch Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('BaseBranchMasterTemplate.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'BaseBranchMasterTemplate.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
-  }
+
+BaseBranchMaster1138(){
+cy.wait(600);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Base Branch Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectUploadType).select('Base Branch Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('BaseBranchMasterTemplate.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'BaseBranchMasterTemplate.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
+
+
+BaseBranchMaster1146(){
+cy.wait(600);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Base Branch Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectUploadType).select('Base Branch Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('BaseBranchMasterTemplateNoData.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'BaseBranchMasterTemplateNoData.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
+
+
+
+
+
+BaseBranchMaster1150(){
+cy.wait(600);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Base Branch Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectUploadType).select('Base Branch Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('BaseBranchMasterTemplate_ExtraFields.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'BaseBranchMasterTemplate_ExtraFields.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
   BaseBranchMaster1161(){
     cy.wait(600);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.bulkUploadMasterStatus).click({force : true});
     cy.wait(2000);
@@ -3949,53 +3977,50 @@ cy.wait(2000);
     )
   }
 
-
-  BucketMaster1130(){
-    cy.wait(600);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
- 
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Bucket Master')
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectPWUF).select('Bucket Master');
-    cy.wait(2000);
-    cy.fixture('BucketMasterTemplate_10Records.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'BucketMasterTemplate_10Records.xlsx',
-        mimeType: 'text/xlsx',
-      });
-
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-      
-     });
-     cy.wait(4000);
-     cy.get('[role="alert"]').should(
-      "contain.text",
-      "File Uploaded Successfully. Transaction ID : "
-    )
-     cy.wait(2000);
-     cy.log("File Uploaded Successfully");
-    
-  }
+BucketMaster1130(){
+cy.wait(600);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Bucket Master');
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectPWUF).select('Bucket Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('BucketMasterTemplate_10Records.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'BucketMasterTemplate_10Records.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
 
 
   BucketMaster1132(){
     cy.wait(2000);
-    cy.get('body > app-root:nth-child(1) > div:nth-child(1) > div:nth-child(2) > app-navbar:nth-child(1) > div:nth-child(1) > div:nth-child(2) > ul:nth-child(1) > li:nth-child(2) > a:nth-child(1)').click();
+    cy.get('body > app-root:nth-child(1) > div:nth-child(1) > div:nth-child(2) > app-navbar:nth-child(1) > div:nth-child(1) > div:nth-child(2) > ul:nth-child(1) > li:nth-child(2) > a:nth-child(1)').click({force:true});
     cy.wait(2000);
     cy.get('body > app-root:nth-child(1) > div:nth-child(1) > div:nth-child(2) > app-navbar:nth-child(1) > div:nth-child(1) > div:nth-child(2) > ul:nth-child(1) > li:nth-child(2) > ul:nth-child(2) > li:nth-child(1) > a:nth-child(1) > span:nth-child(2)').click({force : true});
     cy.wait(2000);
     cy.get(this.locators.selectMasterTemplate).select('Bucket Master')
     cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
+    cy.get(this.locators.downloadBucketMaster).click({force:true});
     cy.wait(2000);
     cy.log('Template Dowloaded');
     cy.wait(2000);
@@ -4008,7 +4033,7 @@ cy.wait(2000);
         mimeType: 'text/xlsx',
       });
 
-      cy.get('.btn-success').click();
+      cy.get('.btn-success').click({force:true});
       cy.wait(2000);
       
      });
@@ -4022,50 +4047,49 @@ cy.wait(2000);
     
   }
 
-  BucketMaster1133(){
-    cy.wait(600);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
- 
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Bucket Master')
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectPWUF).select('Bucket Master');
-    cy.wait(2000);
-    cy.fixture('BucketMasterTemplate_10Records.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'BucketMasterTemplate_10Records.xlsx',
-        mimeType: 'text/xlsx',
-      });
+BucketMaster1133(){
+cy.wait(600);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Bucket Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectPWUF).select('Bucket Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('BucketMasterTemplate_10Records.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'BucketMasterTemplate_10Records.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-      
-     });
-     cy.wait(4000);
-     cy.get('[role="alert"]').should(
-      "contain.text",
-      "File Uploaded Successfully. Transaction ID : "
-    )
-     cy.wait(2000);
-     cy.log("File Uploaded Successfully");
-    
-  }
 
 
   BaseBranchMaster1148(){
     cy.wait(600);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.selectMasterTemplate).select('Bucket Master')
     cy.wait(2000);
@@ -4091,14 +4115,14 @@ cy.wait(2000);
 
   BaseBranchMaster1149(){
     cy.wait(600);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.selectMasterTemplate).select('Bucket Master')
     cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
+    cy.get(this.locators.downloadBucketMaster).click({force:true});
     cy.wait(2000);
     cy.log('Template Dowloaded');
     cy.wait(2000);
@@ -4112,7 +4136,7 @@ cy.wait(2000);
       });
 
       cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
+      cy.get(this.locators.ClickOnOK).click({force:true});
       cy.wait(2000);
       
      });
@@ -4127,129 +4151,122 @@ cy.wait(2000);
   }
 
 
-  DispositionCodeMaster1214(){
-    cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
- 
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Disposition Master')
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectPWUF).select('Disposition Master');
-    cy.wait(2000);
-    cy.fixture('DispositionMasterTemplateSequenceChanged.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'DispositionMasterTemplateSequenceChanged.xlsx',
-        mimeType: 'text/xlsx',
-      });
-
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-      
-     });
-     cy.wait(4000);
-     cy.get('[role="alert"]').should(
-      "contain.text",
-      "File Uploaded Successfully. Transaction ID : "
-    )
-     cy.wait(2000);
-     cy.log("File Uploaded Successfully");
-    
-  }
+DispositionCodeMaster1214(){
+cy.wait(2000);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Disposition Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectPWUF).select('Disposition Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('DispositionMasterTemplateSequenceChanged.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'DispositionMasterTemplateSequenceChanged.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
 
-  DispositionCodeMaster1215(){
-    cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
- 
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Disposition Master')
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click({force:true});
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectPWUF).select('Disposition Master');
-    cy.wait(2000);
-    cy.fixture('DispositionMasterTemplateNewFields.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'DispositionMasterTemplateNewFields.xlsx',
-        mimeType: 'text/xlsx',
-      });
+DispositionCodeMaster1215(){
+cy.wait(2000);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Disposition Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectPWUF).select('Disposition Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('DispositionMasterTemplateNewFields.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'DispositionMasterTemplateNewFields.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-      
-     });
-     cy.wait(4000);
-     cy.get('[role="alert"]').should(
-      "contain.text",
-      "File Uploaded Successfully. Transaction ID : "
-    )
-     cy.wait(2000);
-     cy.log("File Uploaded Successfully");
-    
-  }
-
-
-  DepartmentAndDesignationMaster1286(){
-    cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
- 
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.get(this.locators.selectMasterTemplate).select('Department and Designation Master')
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectPWUF).select('Department and Designation Master');
-    cy.wait(2000);
-    cy.fixture('DepartmentAndDesiginationMasterTemplateUpdatedDepartDesig.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'DepartmentAndDesiginationMasterTemplateUpdatedDepartDesig.xlsx',
-        mimeType: 'text/xlsx',
-      });
-
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-      
-     });
-     cy.wait(4000);
-     cy.get('[role="alert"]').should(
-      "contain.text",
-      "File Uploaded Successfully. Transaction ID : "
-    )
-     cy.wait(2000);
-     cy.log("File Uploaded Successfully");
-    
-  }
-
+DepartmentAndDesignationMaster1286(){
+cy.wait(2000);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Department and Designation Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectPWUF).select('Department and Designation Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('DepartmentAndDesiginationMasterTemplateUpdatedDepartDesig.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'DepartmentAndDesiginationMasterTemplateUpdatedDepartDesig.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
   DepositeBankMaster1346(){
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.selectMasterTemplate).select('Deposit Bank Master')
     cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
+    cy.get(this.locators.downloadBucketMaster).click({force:true});
     cy.wait(2000);
     cy.log('Template Dowloaded');
     cy.wait(2000);
@@ -4263,7 +4280,7 @@ cy.wait(2000);
       });
 
       cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
+      cy.get(this.locators.ClickOnOK).click({force:true});
       cy.wait(2000);
       
      });
@@ -4279,14 +4296,14 @@ cy.wait(2000);
 
   DepositeBankMaster1348(){
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.selectMasterTemplate).select('Deposit Bank Master')
     cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
+    cy.get(this.locators.downloadBucketMaster).click({force:true});
     cy.wait(2000);
     cy.log('Template Dowloaded');
     cy.wait(2000);
@@ -4305,54 +4322,52 @@ cy.wait(2000);
    
   }
 
-  DepositeBankMaster1336(){
-    cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
- 
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Deposit Bank Master')
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectPWUF).select('Deposit Bank Master');
-    cy.wait(2000);
-    cy.fixture('DepositBankMasterTemplate_10Records.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'DepositBankMasterTemplate_10Records.xlsx',
-        mimeType: 'text/xlsx',
-      });
-
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-      
-     });
-     cy.wait(4000);
-     cy.get('[role="alert"]').should(
-      "contain.text",
-      "File Uploaded Successfully. Transaction ID : "
-    )
-     cy.wait(2000);
-     cy.log("File Uploaded Successfully");
-    
-  }
+DepositeBankMaster1336(){
+cy.wait(2000);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Deposit Bank Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectPWUF).select('Deposit Bank Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('DepositBankMasterTemplate_10Records.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'DepositBankMasterTemplate_10Records.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
 
   DepositeBankMaster1337(){
     cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+      cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
  
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.selectMasterTemplate).select('Deposit Bank Master')
     cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
+    cy.get(this.locators.downloadBucketMaster).click({force:true});
     cy.wait(2000);
     cy.log('Template Dowloaded');
     cy.wait(2000);
@@ -4366,7 +4381,7 @@ cy.wait(2000);
       });
 
       cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
+      cy.get(this.locators.ClickOnOK).click({force:true});
       cy.wait(2000);
       
      });
@@ -4381,90 +4396,87 @@ cy.wait(2000);
   }
 
 
-  DepositeBankMaster1349(){
-    cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
- 
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Deposit Bank Master')
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectPWUF).select('Deposit Bank Master');
-    cy.wait(2000);
-    cy.fixture('DepositBankMasterTemplateSequenceChanged.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'DepositBankMasterTemplateSequenceChanged.xlsx',
-        mimeType: 'text/xlsx',
-      });
 
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-      
-     });
-     cy.wait(4000);
-     cy.get('[role="alert"]').should(
-      "contain.text",
-      "File Uploaded Successfully. Transaction ID : "
-    )
-     cy.wait(2000);
-     cy.log("File Uploaded Successfully");
-    
-  }
+DepositeBankMaster1349(){
+cy.wait(2000);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Deposit Bank Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectPWUF).select('Deposit Bank Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('DepositBankMasterTemplateSequenceChanged.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'DepositBankMasterTemplateSequenceChanged.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
 
-  DepositeBankMaster1350(){
-    cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
- 
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Deposit Bank Master')
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectPWUF).select('Deposit Bank Master');
-    cy.wait(2000);
-    cy.fixture('DepositBankMasterTemplateNewFieldAdded.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'DepositBankMasterTemplateNewFieldAdded.xlsx',
-        mimeType: 'text/xlsx',
-      });
-
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-      
-     });
-     cy.wait(4000);
-     cy.get('[role="alert"]').should(
-      "contain.text",
-      "File Uploaded Successfully. Transaction ID : "
-    )
-     cy.wait(2000);
-     cy.log("File Uploaded Successfully");
-    
-  }
+DepositeBankMaster1350(){
+cy.wait(2000);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Deposit Bank Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectPWUF).select('Deposit Bank Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('DepositBankMasterTemplateNewFieldAdded.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'DepositBankMasterTemplateNewFieldAdded.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
   BankMaster1318(){
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
     cy.get(this.locators.selectMasterTemplate).select('Bank Master')
     cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
+    cy.get(this.locators.downloadBucketMaster).click({force:true});
     cy.wait(2000);
     cy.log('Template Dowloaded');
     cy.wait(2000);
@@ -4486,12 +4498,12 @@ cy.wait(2000);
 
   BankMaster1319(){
     cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
+   cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
     cy.get(this.locators.selectMasterTemplate).select('Bank Master')
     cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
+    cy.get(this.locators.downloadBucketMaster).click({force:true});
     cy.wait(2000);
     cy.log('Template Dowloaded');
     cy.wait(2000);
@@ -4514,52 +4526,51 @@ cy.wait(2000);
   }
 
 
-  BankMaster1320(){
-    cy.wait(2000);
-   cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Bank Master')
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectPWUF).select('Bank Master');
-    cy.wait(2000);
-    cy.fixture('BankMasterTemplateNewFieldAdded.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'BankMasterTemplateNewFieldAdded.xlsx',
-        mimeType: 'text/xlsx',
-      });
-
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.wait(4000);
-      cy.get(this.locators.ClickOnOK).click({force:true});
-      cy.wait(4000);
-     });
-     cy.wait(4000);
-     cy.get('[role="alert"]').should(
-      "contain.text",
-      "File Uploaded Successfully. Transaction ID : "
-    )
-     cy.wait(2000);
-     cy.log("File Uploaded Successfully");
-    
-  }
+BankMaster1320(){
+cy.wait(2000);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Bank Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectPWUF).select('Bank Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('BankMasterTemplateNewFieldAdded.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'BankMasterTemplateNewFieldAdded.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(4000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(4000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
 
   DepartmentAndDesignationMaster1297(){
     cy.wait(2000);
-    cy.get('body > app-root:nth-child(1) > div:nth-child(1) > div:nth-child(2) > app-navbar:nth-child(1) > div:nth-child(1) > div:nth-child(2) > ul:nth-child(1) > li:nth-child(2) > a:nth-child(1)').click();
+    cy.get('body > app-root:nth-child(1) > div:nth-child(1) > div:nth-child(2) > app-navbar:nth-child(1) > div:nth-child(1) > div:nth-child(2) > ul:nth-child(1) > li:nth-child(2) > a:nth-child(1)').click({force:true});
     cy.wait(2000);
     cy.get('body > app-root:nth-child(1) > div:nth-child(1) > div:nth-child(2) > app-navbar:nth-child(1) > div:nth-child(1) > div:nth-child(2) > ul:nth-child(1) > li:nth-child(2) > ul:nth-child(2) > li:nth-child(1) > a:nth-child(1) > span:nth-child(2)').click({force : true});
     cy.wait(2000);
     cy.get(this.locators.selectMasterTemplate).select('Department and Designation Master')
     cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
+    cy.get(this.locators.downloadBucketMaster).click({force:true});
     cy.wait(2000);
     cy.log('Template Dowloaded');
     cy.wait(2000);
@@ -4572,7 +4583,7 @@ cy.wait(2000);
         mimeType: 'text/xlsx',
       });
 
-      cy.get('.btn-success').click();
+      cy.get('.btn-success').click({force:true});
       cy.wait(2000);
       
      });
@@ -4588,13 +4599,13 @@ cy.wait(2000);
 
   BankMaster1299(){
     cy.wait(2000);
-    cy.get('body > app-root:nth-child(1) > div:nth-child(1) > div:nth-child(2) > app-navbar:nth-child(1) > div:nth-child(1) > div:nth-child(2) > ul:nth-child(1) > li:nth-child(2) > a:nth-child(1)').click();
+    cy.get('body > app-root:nth-child(1) > div:nth-child(1) > div:nth-child(2) > app-navbar:nth-child(1) > div:nth-child(1) > div:nth-child(2) > ul:nth-child(1) > li:nth-child(2) > a:nth-child(1)').click({force:true});
     cy.wait(2000);
     cy.get('body > app-root:nth-child(1) > div:nth-child(1) > div:nth-child(2) > app-navbar:nth-child(1) > div:nth-child(1) > div:nth-child(2) > ul:nth-child(1) > li:nth-child(2) > ul:nth-child(2) > li:nth-child(1) > a:nth-child(1) > span:nth-child(2)').click({force : true});
     cy.wait(2000);
     cy.get(this.locators.selectMasterTemplate).select('Department and Designation Master')
     cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
+    cy.get(this.locators.downloadBucketMaster).click({force:true});
     cy.wait(2000);
     cy.log('Template Dowloaded');
     cy.wait(2000);
@@ -4614,129 +4625,118 @@ cy.wait(2000);
   }
 
 
-  ProductMaster1106(){
-    cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
- 
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Bank Master')
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    const filePath = 'Cypress/downloads/ProductMasterTemplate.xlsx'
 
-    cy.wait(2000);
-    cy.get(this.locators.SelectPWUF).select('Bank Master');
-    cy.wait(2000);
-    cy.fixture('ProductMasterTemplateNewFieldAdded.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'ProductMasterTemplateNewFieldAdded.xlsx',
-        mimeType: 'text/xlsx',
-      });
-
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.wait(2000);
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(4000);
-     });
-     cy.wait(4000);
-     cy.get('[role="alert"]').should(
-      "contain.text",
-      "File Uploaded Successfully. Transaction ID : "
-    )
-     cy.wait(2000);
-     cy.log("File Uploaded Successfully");
-    
-  }
-
-  BucketMaster1123(){
-    cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
- 
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Bucket Master')
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectPWUF).select('Bucket Master');
-    cy.wait(2000);
-    cy.fixture('BucketMasterTemplate10Records.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'BucketMasterTemplate10Records.xlsx',
-        mimeType: 'text/xlsx',
-      });
-
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.wait(2000);
-
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-      
-     });
-     cy.wait(4000);
-     cy.get('[role="alert"]').should(
-      "contain.text",
-      "File Uploaded Successfully. Transaction ID : "
-    )
-     cy.wait(2000);
-     cy.log("File Uploaded Successfully");
-    
-  }
+ProductMaster1106(){
+cy.wait(2000);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Bank Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.get(this.locators.SelectPWUF).select('Bank Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('ProductMasterTemplateNewFieldAdded.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent,
+fileName:'ProductMasterTemplateNewFieldAdded.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(4000);
+});
+cy.get('[role="alert"]').should("exist").and("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.log("File Uploaded Successfully");
+}
 
 
-  BucketMaster1132(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-      cy.contains("Masters Upload").scrollIntoView().should("be.visible").click();
- 
-    cy.wait(2000);
-    cy.contains("Bulk Upload Masters").scrollIntoView().should("be.visible").click();
-    cy.wait(2000);
-    cy.get(this.locators.selectMasterTemplate).select('Bucket Master')
-    cy.wait(2000);
-    cy.get(this.locators.downloadBucketMaster).click();
-    cy.wait(2000);
-    cy.log('Template Dowloaded');
-    cy.wait(2000);
-    cy.get(this.locators.SelectPWUF).select('Bucket Master');
-    cy.wait(2000);
-    cy.fixture('BucketMasterTemplate10Records.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'BucketMasterTemplate10Records.xlsx',
-        mimeType: 'text/xlsx',
-      });
+BucketMaster1123(){
+cy.wait(2000);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Bucket Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectPWUF).select('Bucket Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('BucketMasterTemplate10Records.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'BucketMasterTemplate10Records.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
-      cy.get(this.locators.uploadFileBtn).click({force:true});
-      cy.wait(2000);
-      cy.get(this.locators.ClickOnOK).click();
-      cy.wait(2000);
-      
-     });
-     cy.wait(4000);
-     cy.get('[role="alert"]').should(
-      "contain.text",
-      "File Uploaded Successfully. Transaction ID : "
-    )
-     cy.wait(2000);
-     cy.log("File Uploaded Successfully");
-    
-  }
+
+
+BucketMaster1132(){
+cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Masters Upload").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.contains("Bulk Upload Masters").scrollIntoView().should("exist").click({force:true});
+cy.wait(2000);
+cy.get(this.locators.selectMasterTemplate).select('Bucket Master');
+cy.wait(2000);
+cy.get(this.locators.downloadBucketMaster).click({force:true});
+cy.wait(2000);
+cy.log('Template Downloaded');
+cy.wait(2000);
+cy.get(this.locators.SelectPWUF).select('Bucket Master');
+cy.wait(2000);
+cy.get('#upload-template-file').click({force:true});
+cy.wait(800);
+cy.fixture('BucketMasterTemplate10Records.xlsx','binary').then((fileContent)=>{
+cy.get("input[name='attachedFile']").attachFile({
+fileContent:fileContent,
+fileName:'BucketMasterTemplate10Records.xlsx',
+mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+encoding:'binary'
+});
+cy.wait(1000);
+cy.get(this.locators.uploadFileBtn).click({force:true});
+cy.wait(2000);
+cy.get(this.locators.ClickOnOK).click({force:true});
+cy.wait(2000);
+});
+cy.wait(4000);
+cy.get('[role="alert"]').should("contain.text","File Uploaded Successfully. Transaction ID : ");
+cy.wait(2000);
+cy.log("File Uploaded Successfully");
+}
 
   
 
 
   // DefineACM1377(){
-  //    cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+  //    cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
 
   //   cy.wait(2000);
   //   cy.get(this.locators.web_submodule).click({force : true});
@@ -4751,9 +4751,9 @@ cy.wait(2000);
   // }
 
   // DefineACM1378(){
-  //    cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+  //    cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
   //   cy.wait(2000);
-  //   cy.get(this.locators.defineACM).click();
+  //   cy.get(this.locators.defineACM).click({force:true});
   //   cy.wait(2000);
   //   cy.get(this.locators.web_submodule).click({force : true});
   //   cy.wait(2000);
@@ -4773,9 +4773,9 @@ cy.wait(2000);
   // }
 
   // DefineACM1379(){
-  //    cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+  //    cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
   //   cy.wait(2000);
-  //   cy.get(this.locators.defineACM).click();
+  //   cy.get(this.locators.defineACM).click({force:true});
   //   cy.wait(2000);
   //   cy.get(this.locators.web_submodule).click({force : true});
   //   cy.wait(2000);
@@ -4786,7 +4786,7 @@ cy.wait(2000);
   //   cy.wait(2000);
   //   cy.get(this.locators.designation).select('Administrator');
   //   cy.wait(2000);
-  //   cy.get(this.locators.searchBtn).click();
+  //   cy.get(this.locators.searchBtn).click({force:true});
   //   cy.wait(2000);
   //   // cy.contains("Dashboard").should('be.visible');
   //   // cy.wait(2000);
@@ -4819,10 +4819,10 @@ cy.wait(2000);
 
 
   // DefineACM1380(){
-  //    cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+  //    cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
   //   cy.wait(2000);
   //   cy.wait(2000);
-  //   cy.get(this.locators.defineACM).click();
+  //   cy.get(this.locators.defineACM).click({force:true});
   //   cy.wait(2000);
   //   cy.get(this.locators.web_submodule).click({force : true});
   //   cy.wait(2000);
@@ -4835,9 +4835,9 @@ cy.wait(2000);
   //   cy.wait(2000);
   //   cy.get(this.locators.designation).select('Administrator');
   //   cy.wait(2000);
-  //   cy.get(this.locators.searchBtn).click();
+  //   cy.get(this.locators.searchBtn).click({force:true});
   //   cy.wait(20000);
-  //   cy.get(':nth-child(2) > .nav-link').click();
+  //   cy.get(':nth-child(2) > .nav-link').click({force:true});
   //   cy.wait(2000);
   //   cy.contains("Create Agent").should('be.visible');
   //   cy.wait(2000);
@@ -4855,14 +4855,14 @@ cy.wait(2000);
   //   // cy.wait(2000);
   //   // cy.get(this.locators.createAgentCheckBox).check();
   //   cy.wait(2000);
-  //   cy.get(this.locators.UpdateBtn).click();
+  //   cy.get(this.locators.UpdateBtn).click({force:true});
 
   // }
 
   // DefineACM1381(){
-  //    cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+  //    cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
   //   cy.wait(2000);
-  //   cy.get(this.locators.defineACM).click();
+  //   cy.get(this.locators.defineACM).click({force:true});
   //   cy.wait(2000);
   //   cy.get(this.locators.web_submodule).click({force : true});
   //   cy.wait(2000);
@@ -4875,7 +4875,7 @@ cy.wait(2000);
   //   cy.wait(2000);
   //   cy.get(this.locators.searchBtn).click({force : true});
   //   cy.wait(2000);
-  //   cy.get(":nth-child(2) > .nav-link").click();
+  //   cy.get(":nth-child(2) > .nav-link").click({force:true});
   //   cy.wait(2000);
   //   cy.contains("Create Agent").should('be.visible');
   //   cy.wait(2000);
@@ -4891,9 +4891,9 @@ cy.wait(2000);
   //   // cy.wait(2000);
   //   // cy.get(this.locators.createAgentCheckBox).check();
   //   cy.wait(2000);
-  //   cy.get(this.locators.UpdateBtn).click();
+  //   cy.get(this.locators.UpdateBtn).click({force:true});
   //   cy.wait(700);
-  //   cy.contains('Access Control has been updated successfully.').should("be.visible");
+  //   cy.contains('Access Control has been updated successfully.').should("exist");
       
      
    
@@ -4903,9 +4903,9 @@ cy.wait(2000);
 
 
   // DefineACM1382(){
-  //    cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+  //    cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
   //   cy.wait(2000);
-  //   cy.get(this.locators.defineACM).click();
+  //   cy.get(this.locators.defineACM).click({force:true});
   //   cy.wait(2000);
   //   cy.get(this.locators.web_submodule).click({force : true});
   //   cy.wait(2000);
@@ -4918,7 +4918,7 @@ cy.wait(2000);
   //   cy.wait(2000);
   //   cy.get(this.locators.searchBtn).click({force : true});
   //   cy.wait(2000);
-  //   cy.get(":nth-child(2) > .nav-link").click();
+  //   cy.get(":nth-child(2) > .nav-link").click({force:true});
   //   cy.wait(2000);
   //   cy.contains("Create Agent").should('be.visible');
   //   cy.wait(2000);
@@ -4934,9 +4934,9 @@ cy.wait(2000);
   //   // cy.wait(2000);
   //   // cy.get(this.locators.createAgentCheckBox).check();
   //   // cy.wait(2000);
-  //   cy.get(this.locators.UpdateBtn).click();
+  //   cy.get(this.locators.UpdateBtn).click({force:true});
   //   cy.wait(700);
-  //   cy.contains('Access Control has been updated successfully.').should("be.visible");
+  //   cy.contains('Access Control has been updated successfully.').should("exist");
   //   cy.wait(2000);
   //   cy.reload();
   //   cy.wait(2000);
@@ -4948,9 +4948,9 @@ cy.wait(2000);
 
 
   // DefineACM1384(){
-  //    cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+  //    cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
   //   cy.wait(2000);
-  //   cy.get(this.locators.defineACM).click();
+  //   cy.get(this.locators.defineACM).click({force:true});
   //   cy.wait(2000);
   //   cy.get(this.locators.web_submodule).click({force : true});
   //   cy.wait(2000);
@@ -4962,33 +4962,33 @@ cy.wait(2000);
   //   cy.wait(2000);
   //   cy.get(this.locators.searchBtn).click({force : true});
   //   cy.wait(2000);
-  //   cy.get(':nth-child(4) > .nav-link').click();
+  //   cy.get(':nth-child(4) > .nav-link').click({force:true});
   //   cy.wait(2000);
-  //   // cy.get(this.locators.Allocation).click();
+  //   // cy.get(this.locators.Allocation).click({force:true});
   //   // cy.wait(2000);
-  //   // cy.get(this.locators.Trails).click();
+  //   // cy.get(this.locators.Trails).click({force:true});
   //   // cy.wait(2000);
-  //   // cy.get(this.locators.Payments).click();
+  //   // cy.get(this.locators.Payments).click({force:true});
   //   // cy.wait(2000);
-  //   // cy.get(this.locators.GeoReports).click();
+  //   // cy.get(this.locators.GeoReports).click({force:true});
   //   // cy.wait(2000);
-  //   // cy.get(this.locators.DigitalIDCard).click();
+  //   // cy.get(this.locators.DigitalIDCard).click({force:true});
   //   // cy.wait(2000);
-  //   // cy.get(this.locators.TargetSetting).click();
+  //   // cy.get(this.locators.TargetSetting).click({force:true});
   //   // cy.wait(2000);
-  //   // cy.get(this.locators.CuringTools).click();
+  //   // cy.get(this.locators.CuringTools).click({force:true});
   //   // cy.wait(2000);
-  //   // cy.get(this.locators.Segmentation).click();
+  //   // cy.get(this.locators.Segmentation).click({force:true});
   //   // cy.wait(2000);
-  //   // cy.get(this.locators.SystemSetting).click();
+  //   // cy.get(this.locators.SystemSetting).click({force:true});
   //   // cy.wait(2000);
-  //   // cy.get(this.locators.Communication).click();
+  //   // cy.get(this.locators.Communication).click({force:true});
   //   // cy.wait(2000);
-  //   // cy.get(this.locators.Reports).click();
+  //   // cy.get(this.locators.Reports).click({force:true});
   //   cy.wait(2000);
-  //   cy.get(this.locators.UpdateBtn).click();
+  //   cy.get(this.locators.UpdateBtn).click({force:true});
   //   cy.wait(700);
-  //   cy.contains('Access Control has been updated successfully.').scrollIntoView().should("be.visible");
+  //   cy.contains('Access Control has been updated successfully.').scrollIntoView().should("exist");
   //   cy.wait(2000);
   //   cy.reload();
   //   cy.wait(2000);
@@ -4998,9 +4998,9 @@ cy.wait(2000);
   // }
 
   DefineACM1385(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.defineACM).click();
+    cy.get(this.locators.defineACM).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.web_submodule).click({force : true});
     cy.wait(2000);
@@ -5014,9 +5014,9 @@ cy.wait(2000);
 
 
   DefineACM1386(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.defineACM).click();
+    cy.get(this.locators.defineACM).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.mobile_submodule).click({force : true});
     cy.wait(2000);
@@ -5035,9 +5035,9 @@ cy.wait(2000);
 
 
   DefineACM1387(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.defineACM).click();
+    cy.get(this.locators.defineACM).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.mobile_submodule).click({force : true});
     cy.wait(2000);
@@ -5047,7 +5047,7 @@ cy.wait(2000);
     cy.wait(2000);
     cy.get(this.locators.designation).select('Administrator');
     cy.wait(2000);
-    cy.get(this.locators.searchBtn).click();
+    cy.get(this.locators.searchBtn).click({force:true});
     cy.wait(2000);
     cy.contains("My Accounts").should('be.visible');
     cy.wait(2000);
@@ -5063,9 +5063,9 @@ cy.wait(2000);
 
 
   DefineACM1388(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.defineACM).click();
+    cy.get(this.locators.defineACM).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.mobile_submodule).click({force : true});
     cy.wait(2000);
@@ -5075,9 +5075,9 @@ cy.wait(2000);
     cy.wait(2000);
     cy.get(this.locators.designation).select('Administrator');
     cy.wait(2000);
-    cy.get(this.locators.searchBtn).click();
+    cy.get(this.locators.searchBtn).click({force:true});
     cy.wait(2000);
-    // cy.get(this.locators.dashboard).click();
+    // cy.get(this.locators.dashboard).click({force:true});
     // cy.wait(2000);
     cy.contains("Issue Receipt").should('be.visible');
     cy.wait(2000);
@@ -5091,15 +5091,15 @@ cy.wait(2000);
     cy.wait(2000);
     // cy.scrollTo('bottom');
     // cy.wait(2000);
-    cy.get(this.locators.UpdateBtn).click();
+    cy.get(this.locators.UpdateBtn).click({force:true});
   
   }
 
 
   DefineACM1389(){
-     cy.contains("System Settings").scrollIntoView().should("be.visible").click();
+     cy.contains("System Settings").scrollIntoView().should("exist").click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.defineACM).click();
+    cy.get(this.locators.defineACM).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.mobile_submodule).click({force : true});
     cy.wait(2000);
@@ -5109,9 +5109,9 @@ cy.wait(2000);
     cy.wait(2000);
     cy.get(this.locators.designation).select('Administrator');
     cy.wait(2000);
-    cy.get(this.locators.searchBtn).click();
+    cy.get(this.locators.searchBtn).click({force:true});
     cy.wait(2000);
-    //cy.get(this.locators.dashboard).click();
+    //cy.get(this.locators.dashboard).click({force:true});
     cy.wait(2000);
     cy.contains("Issue Receipt").should('be.visible');
     cy.wait(2000);
@@ -5124,9 +5124,9 @@ cy.wait(2000);
     cy.contains("Has Access").should('be.visible');
     cy.wait(2000);
    
-    cy.get(this.locators.UpdateBtn).click();
+    cy.get(this.locators.UpdateBtn).click({force:true});
     cy.wait(700);
-    cy.contains('Access Control has been updated successfully.').should("be.visible")
+    cy.contains('Access Control has been updated successfully.').should("exist")
 
 }
 

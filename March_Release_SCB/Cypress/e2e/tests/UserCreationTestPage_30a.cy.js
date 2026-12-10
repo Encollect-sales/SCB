@@ -54,7 +54,7 @@ describe('UserManagement -If user enters Primary Owner First Name more than 40 c
                 'G2': 'Field Agents',
                 'H2': '12345321',
                 'I2':'PANCA9614B',
-                'J2':'hamadhamadhamadhamadhamadhamadhamadhamadhamadhamad',
+                'J2': 'a'.repeat(50),
                 'K2':'P',
                 'L2':'Pune',
                 'M2':'wiki field',

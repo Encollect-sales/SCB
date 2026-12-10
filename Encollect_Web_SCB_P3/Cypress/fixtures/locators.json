@@ -94,7 +94,7 @@
      "Click_Generate_Report_button":".btn-secondary",
      "Clickonradiobutton":"#agencyUserRadio",
      "Clickon_Productgroup":".row > :nth-child(1) > .form-control-group > .form-ng-select > .ng-select-container > .ng-value-container > .ng-input > input",
-    "ClickOn_Product":":nth-child(2) > :nth-child(2) > .form-control-group > .form-ng-select > .ng-select-container > .ng-value-container > .ng-input > input",
+    "ClickOn_Product":":nth-child(2) > .form-control-group > .form-ng-select > .ng-select-container > .ng-arrow-wrapper",
     
     "ClickOn_SubProduct":":nth-child(3) > .form-control-group > .form-ng-select > .ng-select-container > .ng-value-container > .ng-input > input",
     "ClickOn_Region":":nth-child(6) > .form-control-group > .form-ng-select > .ng-select-container > .ng-value-container > .ng-input > input",
@@ -455,9 +455,9 @@
     "myActionQueue": ".settlement > .sub-nav-list > :nth-child(4) > .ng-star-inserted",
     "clickOnUnderEvaluation": ":nth-child(1) > :nth-child(1) > .status-link",
     "clickOnUnderEvaluation1": ":nth-child(1) > :nth-child(1) > .status-link",
-    "clickOnUpdateButton": "#updateCaseStatusIcon",
+    "clickOnUpdateButton": "#updateStatusBtn",
     "action": ".form-field > .form-select",
-    "clickOnSubmit": ".btn-secondary",
+    "clickOnSubmit": ".button-container > .btn-secondary",
     "addRemark": ":nth-child(3) > .form-field > .form-control",
     "clickOnRequestLetterLink": "label > a.ng-star-inserted",
     "searchSettlement": ".settlement > .sub-nav-list > :nth-child(5) > .ng-star-inserted",
@@ -479,7 +479,17 @@
     "pendingCustomerAcceptance": ":nth-child(1) > .enc-card-content > .table > tbody > :nth-child(1) > .w-50 > .status-link",
     "nderNuegotiation": ":nth-child(1) > .enc-card-content > .table > tbody > :nth-child(3) > .w-50 > .status-link",
     "configureColumns": "#loan-grid-column-filter-button",
-    "selectNPAFlag": "ul[role='menu'] li"
+    "selectNPAFlag": "ul[role='menu'] li",
+       "Flagged_As_Eligible":"#IsEligibleForSettlement",
+    "searchbutton":"#search-submit-button",
+    "uploadbutton":"#fileInputChange-0",
+    "Action_Dropdown": ".form-field > .form-select",
+    "Remarks_Field": ":nth-child(3) > .form-field > .form-control",
+    "Update_Status_Button": ".button-container > .btn-secondary",
+     "closebutton":".btn-close",
+     "RenegotiateAmountfield":":nth-child(3) > .form-field > .form-control",
+     "Rejection_Reason":":nth-child(6) > .form-control",
+     "Remarks":":nth-child(7) > .form-control"
   },
 
   "NewDashboardPage": {

@@ -134,7 +134,7 @@ describe('Case Bulk Upload - Verify upload with existing and non-existing Loan A
 
             legalPage.UploadCaseTemplate(fileName);
 
-            legalPage.VerifyUploadFailed();
+            legalPage.BulkLegalUpload_PartiallyProcessedcase();
 
             //====================================================
             // Get Transaction ID

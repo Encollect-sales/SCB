@@ -55,7 +55,7 @@ describe('UserManagement -If user enters Primary Owner Last Name more than 40 ch
                 'H2': '12345321',
                 'I2':'PANCA9614B',
                 'J2':'hamad',
-                'K2':'PArunkumarPArunkumarPArunkumarPArunkumararun',
+                'K2':'singh'.repeat(50),
                 'L2':'Pune',
                 'M2':'wiki field',
                 'N2':phonenumber,

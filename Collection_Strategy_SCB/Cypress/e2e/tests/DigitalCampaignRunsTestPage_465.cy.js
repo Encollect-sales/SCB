@@ -27,7 +27,7 @@ describe("TC-465 Verify popup closes after successful cancellation", () => {
 
             cy.wait(2000);
 
-            collectionPage.DigitalCampaignTestPage_465();
+            collectionPage.DigitalCampaignRunsTestPage_465();
 
         });
 

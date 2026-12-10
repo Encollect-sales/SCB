@@ -4,6 +4,8 @@ import LoginPage from '../pages/LoginPage';
 import { getLocators } from '../utils/Locatorutils';
 import LegalBulkUploadPage from '../pages/LegalBulkUploadPage';
 
+const path = require('path');
+
 describe('Legal Bulk Upload - Missing Mandatory Column Validation', () => {
 
     let loginPage;
@@ -25,10 +27,7 @@ describe('Legal Bulk Upload - Missing Mandatory Column Validation', () => {
 
         getTestData('loginData', 'login').then(user => {
 
-            // ==========================================
             // Login
-            // ==========================================
-
             loginPage.login(
                 user.Companyname,
                 user.email,
@@ -37,30 +36,41 @@ describe('Legal Bulk Upload - Missing Mandatory Column Validation', () => {
 
             cy.wait(2000);
 
-            // ==========================================
-            // File already prepared
-            // Notice Reference No column is missing
-            // ==========================================
+            // Download original template
+            legalPage.DownloadLegalTemplate();
 
-            const fileName = 'BulkUploadOfSarfaesiDetailsMissingColumn.xlsx';
+            const fileName = 'BulkUploadOfSarfaesiDetails.xlsx';
 
-            // ==========================================
-            // Upload File
-            // ==========================================
+            const downloadsFolder = Cypress.config('downloadsFolder');
 
-            legalPage.uploadMissingColumnFile(fileName);
+            const filePath = path.join(
+                downloadsFolder,
+                fileName
+            );
 
-            // ==========================================
-            // Verify Upload Status = Failed
-            // ==========================================
+            // Remove Notice Reference No column
+            cy.task('buildLegalBulkFile', {
+                filePath: filePath,
+                sheetName: 'Sheet1',
+                dropColumns: ['Notice Reference No']
+            }).then(() => {
 
-            legalPage.BulkLegalUpload_Failed();
+                cy.log('Notice Reference No column removed successfully');
 
-            // ==========================================
-            // Verify Mandatory Column Error
-            // ==========================================
+            });
 
-           
+            // Move modified file to fixtures
+            cy.task('moveAllDownloadsToFixtures').then(result => {
+
+                cy.log(result);
+
+            });
+
+            // Upload modified file
+            legalPage.UploadLegalTemplate(fileName);
+
+            // Verify upload failed
+            legalPage.BulkLegalUpload_invalidfileformat();
 
         });
 

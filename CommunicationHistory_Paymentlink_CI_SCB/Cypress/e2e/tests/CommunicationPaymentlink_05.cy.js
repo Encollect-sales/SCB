@@ -26,7 +26,7 @@ describe('Communication Template - Verify Payment Link placement', () => {
             communicationTemplatePage.selectChannelType('SMS');
             communicationTemplatePage.enterTemplateName();
             communicationTemplatePage.SelectRecipientType();
-            communicationTemplatePage.selectEntryPoint('Collection');
+            communicationTemplatePage.selectEntryPoint('Account');
             communicationTemplatePage.selectTone('Soft');
             communicationTemplatePage.Header();
             communicationTemplatePage.enterTemplateBody('Payment Link: ');

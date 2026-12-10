@@ -6,14 +6,20 @@ class InsightsPage {
 PerformanceInsight_01(){
       cy.get('[title="Insights"]').click({force:true});
       cy.wait(2000);
-        cy.get(this.locators.performanceInsight).click({force:true});
-      cy.wait(2000);
-        // Visibility validation
-        cy.get(this.locators.cards).scrollIntoView()
-          .should('be.visible');
+       cy.get('#nav-item-2-performance-insights')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+         // Verify Overview cards
+  cy.get(this.locators.cards)
+  .first()
+  .scrollIntoView()
+  .should('be.visible');
 
-        cy.get(this.locators.table_charts).scrollIntoView()
-          .should('be.visible');
+  // Verify table/charts section
+  cy.get(this.locators.table_charts)
+    .scrollIntoView()
+    .should('be.visible');
 
 }
 
@@ -21,8 +27,10 @@ PerformanceInsight_02() {
         // Navigate to Performance Insight
        cy.get('[title="Insights"]').click({force:true});
        cy.wait(2000);
-      cy.get(this.locators.performanceInsight).click({force:true});
-      cy.wait(2000);
+      cy.get('#nav-item-2-performance-insights')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
         // Verify pie chart is visible (3D render check via class / svg)
         cy.get(this.locators.pieChart).scrollIntoView()
           .should('be.visible')
@@ -47,8 +55,10 @@ PerformanceInsight_03() {
         // Navigate to Performance Insight
          cy.get('[title="Insights"]').click({force:true});
        cy.wait(2000);
-      cy.get(this.locators.performanceInsight).click({force:true});
-      cy.wait(2000);
+      cy.get('#nav-item-2-performance-insights')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
         // Verify pie chart is visible (3D render check via class / svg)
         cy.get(this.locators.pieChart).scrollIntoView()
           .should('be.visible')
@@ -85,8 +95,10 @@ PerformanceInsight_03() {
         // Navigate to Performance Insight
       cy.get('[title="Insights"]').click({force:true});
       cy.wait(2000);
-      cy.get(this.locators.performanceInsight).click({force:true});
-      cy.wait(2000);
+      cy.get('#nav-item-2-performance-insights')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
       cy.get(this.locators.filter).click({force:true});
       cy.wait(2000);
       cy.get(this.locators.expand_all).click({force:true});
@@ -119,8 +131,10 @@ filterSections.forEach(section => {
   PerformanceInsight_05(){
       cy.get('[title="Insights"]').click({force:true});
       cy.wait(2000);
-      cy.get(this.locators.performanceInsight).click({force:true});
-      cy.wait(2000);
+      cy.get('#nav-item-2-performance-insights')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
       cy.get(this.locators.filter).click({force:true});
       cy.wait(2000);
       cy.get(this.locators.expand_all).click({force:true});
@@ -602,12 +616,14 @@ const columns = [
   'BOM Bucket',
   'Current Bucket'
 ];
-
-columns.forEach((column) => {
-  cy.contains('th', column)
-    .scrollIntoView()
-    .should('exist');
-});
+const column = [
+  'Account Number',
+  'ProductGroup',
+  'Product',
+  'SubProduct',
+  'Country',
+  'Region'
+];
 
 // Click settings (gear) button
 cy.get(this.locators.settings_button)

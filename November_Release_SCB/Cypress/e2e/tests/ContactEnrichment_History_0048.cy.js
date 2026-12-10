@@ -50,7 +50,7 @@ describe('Contact Enrichment Scenarios', () => {
       const sheetName = 'Sheet1';
 
       // Valid Agreement ID (should succeed)
-      const validAgreementId = '1667';
+      const validAgreementId = '2234';
       const validPhone = '';
       const validAddress = '';
       const validContactType = 'Residential';
@@ -124,8 +124,12 @@ describe('Contact Enrichment Scenarios', () => {
       cy.log('Step 3: Verifying that ONLY successful row appears in History');
       
       cy.wait(2000);
-      cy.get('.account-search > a.ng-star-inserted').click({force:true});
-      cy.wait(2000);
+cy.contains('a', 'Account Search')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
+cy.log('Opened Account Search');      cy.wait(2000);
       cy.log('Opened account search');
 
       // Search for Valid Agreement ID
@@ -138,8 +142,16 @@ describe('Contact Enrichment Scenarios', () => {
       });
       
       cy.log('Opening account details for valid Agreement ID');
-      cy.get("tbody tr[class='ng-star-inserted'] td:nth-child(4) a:nth-child(1)").click({force:true});
-      cy.wait(2000);
+
+cy.contains('tbody tr', 'X2234')
+  .should('exist')
+  .within(() => {
+    cy.contains('a', 'X2234')
+      .should('exist')
+      .click({ force: true });
+  });
+
+cy.wait(2000);
       
       cy.log('Navigating to Customer Contact Hub');
       cy.get('#toggleButton').click({force:true});
@@ -199,8 +211,13 @@ describe('Contact Enrichment Scenarios', () => {
       cy.log('===============================================================');
 
       // Go back to search
-      cy.get('.account-search > a.ng-star-inserted').click({force:true});
-      cy.wait(2000);
+      // Go back to Account Search
+cy.contains('a', 'Account Search')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
+cy.log('Returned to Account Search');
 
       // Check Invalid Agreement ID 1
       cy.get('@invalidAgreementId').then((invalidAgreementId) => {

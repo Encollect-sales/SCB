@@ -24,7 +24,7 @@ describe('Payment - Create batch of payments', () => {
         getTestData('loginData', 'login').then(user => {
             loginPage.login(user.Companyname, user.email, user.password);
                 cy.wait(2000);
-                paymentpage.PaymentTestPage_139();
+                paymentpage.PaymentTestPage_138();
                
                          
             });

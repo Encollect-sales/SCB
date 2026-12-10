@@ -28,7 +28,7 @@ describe('Communication Template - Payment Link for SMS', () => {
             communicationTemplatePage.selectChannelType('SMS');
             communicationTemplatePage.enterTemplateName();
             communicationTemplatePage.SelectRecipientType();
-            communicationTemplatePage.selectEntryPoint('Collection');
+            communicationTemplatePage.selectEntryPoint('Account');
             communicationTemplatePage.selectTone('Soft');
             communicationTemplatePage.Header();
             communicationTemplatePage.enterTemplateBody('Please complete your payment using ');

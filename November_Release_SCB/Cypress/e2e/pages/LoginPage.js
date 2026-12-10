@@ -75,11 +75,11 @@ Clikcompanyname() {
   // }
 
    enterotp(){
-
+cy.wait(3000);
     cy.get('#otp-input').type(560062);
-    cy.wait(2000);
+    cy.wait(3000);
     cy.get('.btn-success').click();
-    cy.wait(7000);
+    cy.wait(8000);
    cy.get('body', { timeout: 5000 }).then(($body) => {
   if ($body.find('button:contains("I Agree")').length > 0) {
     cy.contains('button', 'I Agree').click();

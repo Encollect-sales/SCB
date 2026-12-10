@@ -22,6 +22,7 @@ describe('Credit Card -Mail- Verify user can navigate to Send Duplicate Receipt 
                     return false;
                 }
             });
+            userCommunicationReportPage.Issuereceiptcreditcard();
             userCommunicationReportPage.NavigateToSendDuplicateReceipt();
             userCommunicationReportPage.enterAccountNumberAndCurrentDatecc();
             userCommunicationReportPage.Accountdetailscheckhistorymailcc();

@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-26T13:49:05.880Z",
+    "end": "2026-11-26T13:50:11.980Z",
+    "duration": 66100,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "2eea206b-d0ce-44a8-9c7c-0aeff93d4642",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\BulkPaymentUpload_04.cy.js",
+      "file": "cypress\\e2e\\tests\\BulkPaymentUpload_04.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "43acea56-93ce-43c2-b913-a8b9a0ff0145",
+          "title": "Bulk Payment Upload - Verify upload of file greater than 2MB",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Bulk Payment Upload - TC_ID_04",
+              "fullTitle": "Bulk Payment Upload - Verify upload of file greater than 2MB Bulk Payment Upload - TC_ID_04",
+              "timedOut": null,
+              "duration": 49539,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(7000);\n  paymentPage.BulkPaymentUpload_04();\n});",
+              "err": {},
+              "uuid": "b2a8f944-40b7-43cc-bf11-709abfe8abfa",
+              "parentUUID": "43acea56-93ce-43c2-b913-a8b9a0ff0145",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "b2a8f944-40b7-43cc-bf11-709abfe8abfa"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 49539,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -66,7 +66,7 @@ describe('Notice Bulk Upload - Enter value exceeding 50 characters', () => {
                 J2: '2026-07-21',
                 K2: 'Delivered',
                 L2: '2026-07-21',
-                M2: 'D'.repeat(51),
+                M2: 'D'.repeat(60),
                 N2: '2026-07-22',
                 O2: 'TRK20260722001',
             };

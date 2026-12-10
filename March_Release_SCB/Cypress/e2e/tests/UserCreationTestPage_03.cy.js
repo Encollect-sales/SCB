@@ -46,7 +46,7 @@ describe('UserManagement -If entered email is incorrect then system will throw a
                 'A2': 'FOS',
                 'B2': firstName,
                 'C2': lastName,
-                'D2': '13911',
+                'D2': '99991',
                 'E2': 'zebraart@yopmail.com',
                 'F2': '435454',
                 'G2': '',
@@ -91,6 +91,34 @@ describe('UserManagement -If entered email is incorrect then system will throw a
                 
                 // Upload the file from `fixtures/`
                 usercreationpage.UserCreationAgentTemplate_upload_01();
+
+                cy.wait(2000);
+
+                cy.task('readAgentTemplateFirstName', {
+                    filePath: destFilePath,
+                    sheetName: sheetName
+                }).then(processedFirstName => {
+
+                    cy.log(`First Name from processed file: ${processedFirstName}`);
+                    cy.contains("User Management").scrollIntoView().click({force:true});
+                    cy.wait(2000);
+                    cy.contains("Agent Empanelment").scrollIntoView().click({force:true});
+                    cy.wait(2000);
+                    cy.contains("Search Agent").scrollIntoView().click({force:true});
+                    cy.wait(2000);
+                    cy.get('#agentName').clear().type(processedFirstName);
+                    cy.wait(2000);
+                    cy.get('#empStatus').select('Saved As Draft');
+
+                    cy.get('#btn-search')
+                        .click({ force: true });
+
+                    cy.wait(2000);
+                    cy.get('tbody > tr > :nth-child(1)').scrollIntoView().should('be.visible').and('contain.text', processedFirstName);
+                    cy.wait(2000);
+                    cy.get('tbody > tr > :nth-child(8)').scrollIntoView().should('exist').and('contain.text', 'SavedAsDraft');
+
+                });
             });
         });
     });

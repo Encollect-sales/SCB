@@ -1,37 +1,37 @@
 {
   "login": {
     "Companyname": "ENCollect",
-    "email": "testinginsight@yopmail.com",
-      "password": "123@aaAA"
+    "email": "staffautomationsix@yopmail.com",
+      "password": "123@qwQW"
   },
 
   "login1": {
     "Companyname": "ENCollect",
-     "email": "staffautomationseven@yopmail.com",
-      "password": "123@qsQS"
+     "email": "staffautomationsix@yopmail.com",
+      "password": "123@qwQW"
   },
 
   "login2": {
     "Companyname": "ENCollect",
-    "email": "staffautomationseven@yopmail.com",
-      "password": "123@qsQS"
+    "email": "staffautomationsix@yopmail.com",
+      "password": "123@qwQW"
   },
 
   "Repologin1": {
     "Companyname": "ENCollect",
-    "email": "recoveryofficer@yopmail.com",
-    "password": "123@mdMD"
+    "email": "staffautomationsix@yopmail.com",
+    "password": "123@qwQW"
   },
 
   "Repologin2": {
     "Companyname": "ENCollect",
-    "email": "rahmat07@yopmail.com",
-    "password": "123@mdMD"
+    "email": "staffautomationsix@yopmail.com",
+    "password": "123@qwQW"
   },
 
   "Repologin3": {
     "Companyname": "ENCollect",
-    "email": "staffautomationtwelve@yopmail.com",
-    "password": "123@mdMD"
+    "email": "staffautomationsix@yopmail.com",
+    "password": "123@qwQW"
   }
 }

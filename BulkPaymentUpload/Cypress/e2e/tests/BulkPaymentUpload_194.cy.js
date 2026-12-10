@@ -130,7 +130,7 @@ describe('Bulk Payment Upload - No Email Notification Verification', () => {
 
             cy.task('moveAllDownloadsToFixtures');
 
-            paymentPage.BulkPaymentUpload_Success();
+            paymentPage.BulkPaymentUpload_Processed();
             paymentPage.verifyNoEmailNotification(receiptNo2);
         });
 

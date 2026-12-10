@@ -3,7 +3,7 @@ import LoginPage from '../pages/LoginPage.js';
 import { getLocators } from '../utils/Locatorutils.js';
 import PerformanceReportPage from '../pages/PerformanceReportPage.js';
 
-describe('Performance Page - Navigate to Performance Report → Click Agency button → Generate report → Validate values in specific table columns. Expected value 100 should appear.', () => {
+describe('Performance Page - Navigate to Performance Report → Click Agency button → Generate report → Scroll results. Headers Total Accounts, No. of Accounts, BOM POS, % Count, % BOM POS should be present.', () => {
 
     let loginPage;
     let performanceReportPage;
@@ -19,9 +19,9 @@ describe('Performance Page - Navigate to Performance Report → Click Agency but
         });
     });
 
-    it('Navigate to Performance Report → Click Agency button → Generate report → Validate values in specific table columns. Expected value 100 should appear.', () => {
+    it('Navigate to Performance Report → Click Agency button → Generate report → Scroll results. Headers Total Accounts, No. of Accounts, BOM POS, % Count, % BOM POS should be present.', () => {
 
-        getTestData('loginData', 'login1').then(user => {
+        getTestData('loginData', 'login').then(user => {
 
             loginPage.login(
                 user.Companyname,

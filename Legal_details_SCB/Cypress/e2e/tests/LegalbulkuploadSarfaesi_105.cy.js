@@ -4,35 +4,17 @@ import LoginPage from '../pages/LoginPage';
 import { getLocators } from '../utils/Locatorutils';
 import LegalBulkUploadPage from '../pages/LegalBulkUploadPage';
 import { faker } from '@faker-js/faker';
+
 const path = require('path');
-
-// Formats an ISO date string (e.g. '2026-07-17') the way the UI displays it,
-// e.g. '17-Jul-2026'. The Excel upload template expects ISO format, but the
-// frontend renders dates differently, so this is used only for UI assertions.
-const toUiDate = (isoDate) => {
-
-    const d = new Date(isoDate);
-    const day = String(d.getDate()).padStart(2, '0');
-    const month = d.toLocaleString('en-US', { month: 'short' });
-    const year = d.getFullYear();
-
-    return `${day}-${month}-${year}`;
-
-};
 
 describe('Legal Bulk Upload - Create And Update In Same File', () => {
 
     let loginPage;
     let legalPage;
 
-    // Shared across both tests (Create -> Update)
     const fileName = 'BulkUploadOfSarfaesiDetails.xlsx';
     const sheetName = 'Sheet1';
     const loanAccountNumber = '68210000005802';
-
-    let sourceFilePath;
-    let noticeReferenceNo;
-    let partyName;
 
     before(() => {
 
@@ -50,7 +32,11 @@ describe('Legal Bulk Upload - Create And Update In Same File', () => {
 
         Cypress.on('uncaught:exception', (err) => {
 
-            if (err.message.includes('ResizeObserver loop completed with undelivered notifications.')) {
+            if (
+                err.message.includes(
+                    'ResizeObserver loop completed with undelivered notifications.'
+                )
+            ) {
                 return false;
             }
 
@@ -58,9 +44,14 @@ describe('Legal Bulk Upload - Create And Update In Same File', () => {
 
     });
 
-    it('TC_CF_012 - Create Record', () => {
+
+    it('TC_CF_012 & TC_CF_013 - Create And Update Same Record', () => {
 
         getTestData('loginData', 'login').then(user => {
+
+            // =========================================
+            // LOGIN
+            // =========================================
 
             loginPage.login(
                 user.Companyname,
@@ -70,20 +61,32 @@ describe('Legal Bulk Upload - Create And Update In Same File', () => {
 
             cy.wait(2000);
 
+
+            // =========================================
+            // DOWNLOAD TEMPLATE
+            // =========================================
+
             legalPage.DownloadLegalTemplate();
 
-            //==============================
-            // Test Data
-            //==============================
 
-            noticeReferenceNo = `NRN${faker.string.numeric(8)}`;
-            partyName = faker.person.fullName();
-            const trackingId = `TRK${faker.string.numeric(10)}`;
+            // =========================================
+            // CREATE DATA
+            // =========================================
 
-            // ISO date for the Excel upload template
-            const noticeDateIso = '2026-07-17';
+            const noticeReferenceNo =
+                `NRN${faker.string.numeric(8)}`;
 
-            const data = {
+            const partyName =
+                faker.person.fullName();
+
+            const trackingId =
+                `TRK${faker.string.numeric(10)}`;
+
+            const noticeDateIso =
+                '2026-07-17';
+
+
+            const createData = {
 
                 'A2': '210000001692',
                 'B2': loanAccountNumber,
@@ -104,163 +107,250 @@ describe('Legal Bulk Upload - Create And Update In Same File', () => {
 
             };
 
-            const downloadsFolder = Cypress.config('downloadsFolder');
 
-            sourceFilePath = path.join(
-                downloadsFolder,
-                fileName
-            );
+            const downloadsFolder =
+                Cypress.config('downloadsFolder');
+
+            const sourceFilePath =
+                path.join(
+                    downloadsFolder,
+                    fileName
+                );
+
+
+            // =========================================
+            // UPDATE EXCEL FOR CREATE
+            // =========================================
 
             cy.task('updateLegalBulkCell', {
 
                 filePath: sourceFilePath,
-                sheetName,
-                data
+                sheetName: sheetName,
+                data: createData
 
             });
 
-            cy.task('moveAllDownloadsToFixtures');
 
-            //=========================================
-            // Upload File
-            //=========================================
+            cy.task(
+                'moveAllDownloadsToFixtures'
+            );
 
-            legalPage.UploadLegalTemplate(fileName);
+         
+            // =========================================
+            // UPLOAD CREATE FILE
+            // =========================================
 
-            //=========================================
-            // Verify Upload Success
-            //=========================================
+            legalPage.UploadLegalTemplate(
+                fileName
+            );
+
+
+            // =========================================
+            // VERIFY CREATE UPLOAD
+            // =========================================
 
             legalPage.BulkLegalUpload_Processed();
 
-            //=========================================
-            // Verify Record in Legal Details
-            //=========================================
+
+            // =========================================
+            // VERIFY CREATED RECORD
+            // =========================================
 
             legalPage.OpenAccountDetailsScreen();
 
-            legalPage.EnterLoanAccountNumber(loanAccountNumber);
+            legalPage.EnterLoanAccountNumber(
+                loanAccountNumber
+            );
 
             legalPage.OpenCustomerAccount();
 
             legalPage.ClickLegalDetailsTab();
 
+
             legalPage.VerifyLegalDetails({
 
-                noticeReferenceNo: noticeReferenceNo,
-                partyName: partyName,
-                sarfaesiStage: 'Demand Notice Issued',
-                sarfaesiStatus: 'In Progress',
-                noticeDate: toUiDate(noticeDateIso),
-                whatsappStatus: 'Delivered',
-                whatsappDate: toUiDate(noticeDateIso),
-                smsStatus: 'Delivered',
-                smsDate: toUiDate(noticeDateIso),
-                physicalStatus: 'Delivered',
-                physicalDate: toUiDate(noticeDateIso),
-                trackingId: trackingId
+                noticeReferenceNo:
+                    noticeReferenceNo,
+
+                partyName:
+                    partyName,
+
+                sarfaesiStage:
+                    'Demand Notice Issued',
+
+                sarfaesiStatus:
+                    'In Progress',
+
+                noticeDate:
+                    noticeDateIso,
+
+                whatsappStatus:
+                    'Delivered',
+
+                whatsappDate:
+                    noticeDateIso,
+
+                smsStatus:
+                    'Delivered',
+
+                smsDate:
+                    noticeDateIso,
+
+                physicalStatus:
+                    'Delivered',
+
+                physicalDate:
+                    noticeDateIso,
+
+                trackingId:
+                    trackingId
 
             });
 
-        });
 
-    });
+            // =========================================
+            // UPDATE DATA
+            // =========================================
 
-    it('TC_CF_013 - Update Same Record', () => {
+            const updatedTrackingId =
+                `TRK${faker.string.numeric(10)}`;
 
-        //=========================================
-        // Update The Same Record
-        //=========================================
+            const updatedDateIso =
+                '2026-08-01';
 
-        const updatedTrackingId = `TRK${faker.string.numeric(10)}`;
 
-        // ISO date for the Excel upload template
-        const updatedDateIso = '2026-08-01';
+            const updateData = {
 
-        const updateData = {
+                // Same Customer ID
+                'A2': '210000001692',
 
-            // Keep the same Customer ID
-            'A2': '210000001692',
+                // Same Loan Account
+                'B2': loanAccountNumber,
 
-            // Keep the same Loan Account Number
-            'B2': loanAccountNumber,
+                // Same Party Name
+                'C2': partyName,
 
-            // Keep the same Party Name
-            'C2': partyName,
+                'D2': 'Father',
 
-            'D2': 'Father',
+                // UPDATE
+                'E2': 'Update',
 
-            // Change only Upload Type
-            'E2': 'Update',
+                // Updated values
+                'F2': 'Possession Notice',
 
-            // Updated values
-            'F2': 'Possession Notice',
-            'G2': 'Completed',
+                'G2': 'Completed',
 
-            // Same Reference Number
-            'H2': noticeReferenceNo,
+                // Same Reference Number
+                'H2': noticeReferenceNo,
 
-            'I2': updatedDateIso,
-            'J2': 'Delivered',
-            'K2': updatedDateIso,
-            'L2': 'Delivered',
-            'M2': updatedDateIso,
-            'N2': 'Delivered',
-            'O2': updatedDateIso,
+                'I2': updatedDateIso,
 
-            // Updated Tracking Id
-            'P2': updatedTrackingId
+                'J2': 'Delivered',
 
-        };
+                'K2': updatedDateIso,
 
-        cy.task('updateLegalBulkCell', {
+                'L2': 'Delivered',
 
-            filePath: sourceFilePath,
-            sheetName,
-            data: updateData
+                'M2': updatedDateIso,
 
-        });
+                'N2': 'Delivered',
 
-        cy.task('moveAllDownloadsToFixtures');
+                'O2': updatedDateIso,
 
-        //=========================================
-        // Upload Updated File
-        //=========================================
+                // New Tracking ID
+                'P2': updatedTrackingId
 
-        legalPage.UploadLegalTemplate(fileName);
+            };
 
-        //=========================================
-        // Verify Upload Success
-        //=========================================
 
-        legalPage.BulkLegalUpload_Processed();
+            // =========================================
+            // UPDATE SAME EXCEL FILE
+            // =========================================
 
-        //=========================================
-        // Verify Updated Record
-        //=========================================
+            cy.task('updateLegalBulkCell', {
 
-        legalPage.OpenAccountDetailsScreen();
+                filePath: sourceFilePath,
+                sheetName: sheetName,
+                data: updateData
 
-        legalPage.EnterLoanAccountNumber(loanAccountNumber);
+            });
 
-        legalPage.OpenCustomerAccount();
 
-        legalPage.ClickLegalDetailsTab();
+            cy.task(
+                'moveAllDownloadsToFixtures'
+            );
 
-        legalPage.VerifyLegalDetails({
 
-            noticeReferenceNo: noticeReferenceNo,
-            partyName: partyName,
-            sarfaesiStage: 'Possession Notice',
-            sarfaesiStatus: 'Completed',
-            noticeDate: toUiDate(updatedDateIso),
-            whatsappStatus: 'Delivered',
-            whatsappDate: toUiDate(updatedDateIso),
-            smsStatus: 'Delivered',
-            smsDate: toUiDate(updatedDateIso),
-            physicalStatus: 'Delivered',
-            physicalDate: toUiDate(updatedDateIso),
-            trackingId: updatedTrackingId
+            // =========================================
+            // UPLOAD UPDATED FILE
+            // =========================================
+               legalPage.navigatetolegaluploads();
+            legalPage.UploadLegalTemplate(
+                fileName
+            );
+
+
+            // =========================================
+            // VERIFY UPDATE UPLOAD
+            // =========================================
+
+            legalPage.BulkLegalUpload_Processed();
+
+
+            // =========================================
+            // VERIFY UPDATED RECORD
+            // =========================================
+
+            legalPage.OpenAccountDetailsScreen();
+
+            legalPage.EnterLoanAccountNumber(
+                loanAccountNumber
+            );
+
+            legalPage.OpenCustomerAccount();
+
+            legalPage.ClickLegalDetailsTab();
+
+
+            legalPage.VerifyLegalDetails({
+
+                noticeReferenceNo:
+                    noticeReferenceNo,
+
+                partyName:
+                    partyName,
+
+                sarfaesiStage:
+                    'Possession Notice',
+
+                sarfaesiStatus:
+                    'Completed',
+
+                noticeDate:
+                    updatedDateIso,
+
+                whatsappStatus:
+                    'Delivered',
+
+                whatsappDate:
+                    updatedDateIso,
+
+                smsStatus:
+                    'Delivered',
+
+                smsDate:
+                    updatedDateIso,
+
+                physicalStatus:
+                    'Delivered',
+
+                physicalDate:
+                    updatedDateIso,
+
+                trackingId:
+                    updatedTrackingId
+
+            });
 
         });
 

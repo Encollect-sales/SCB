@@ -27,7 +27,7 @@ describe("TC-462 Verify campaign status updates after cancellation", () => {
 
             cy.wait(2000);
 
-            collectionPage.DigitalCampaignTestPage_462();
+            collectionPage.DigitalCampaignRunsTestPage_462();
 
         });
 

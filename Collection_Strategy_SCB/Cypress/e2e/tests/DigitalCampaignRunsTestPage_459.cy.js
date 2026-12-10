@@ -27,7 +27,7 @@ describe("TC-459 Verify Go Back button visibility", () => {
 
             cy.wait(2000);
 
-            collectionPage.SetUpDigitalCampaignTestPage_459();
+            collectionPage.DigitalCampaignRunsTestPage_459();
 
         });
 

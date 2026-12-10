@@ -27,7 +27,7 @@ describe('Allocation - Upload Agency Allocation Batch - User should update valid
 
            allocationPage.Clickonallocation();
            allocationPage.filltemplate2();
-           allocationPage.clickondownloadTemplate();
+           allocationPage.clickondownloadTemplatetwo();
            
 
         });

@@ -89,6 +89,8 @@ describe('Notice Bulk Upload - Upload a file with columns reordered (all present
             //====================================================
 
             legalPage.UploadLegalNoticeTemplate(fileName);
+            legalPage.VerifyUploadNoticeFailed();
+
 
             // Expectation: Confirm whether system maps fields by header name (should still work) or by column position (would misread data).
             // TODO: replace with a concrete VerifyNoticeUploadStatus(...) call

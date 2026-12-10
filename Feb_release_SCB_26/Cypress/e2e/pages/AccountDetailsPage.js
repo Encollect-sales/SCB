@@ -159,8 +159,10 @@ cy.get('.panel-open > .panel > .panel-collapse > .panel-body')
     cy.wait(2000);
     cy.get(this.locators.Contact_Hub_Cust).click({force:true});
     cy.wait(2000);
-   cy.get("accordion-group[heading='History'] button[type='button']").scrollIntoView().click();
-    cy.wait(2000);
+   cy.get("accordion-group[heading='History'] button[type='button']")
+  .first()
+  .scrollIntoView()
+  .click({ force: true });
    cy.get('table tbody tr td:nth-child(1)')
   .each(($el) => {
     const value = $el.text().trim();
@@ -188,8 +190,10 @@ cy.get('.panel-open > .panel > .panel-collapse > .panel-body')
     cy.wait(2000);
     cy.get(this.locators.Contact_Hub_Cust).click({force:true});
     cy.wait(2000);
-   cy.get("accordion-group[heading='History'] button[type='button']").scrollIntoView().click();
-    cy.wait(2000);
+   cy.get("accordion-group[heading='History'] button[type='button']")
+  .first()
+  .scrollIntoView()
+  .click({ force: true });
   cy.get(':nth-child(2) > .enc-card > .card-content')
   .find('.scrollable-table .table tbody tr td:nth-child(1)')
   .each(($el) => {

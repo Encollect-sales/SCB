@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-26T15:10:06.110Z",
+    "end": "2026-11-26T15:11:41.049Z",
+    "duration": 94939,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "e4eb64ca-07cf-41d7-9f23-2b8df63ff662",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\BulkPaymentUpload_132.cy.js",
+      "file": "cypress\\e2e\\tests\\BulkPaymentUpload_132.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "c2550ce3-ed33-4a02-983b-05dddeb08550",
+          "title": "Bulk Payment Upload - Mode of Payment Blank with Bank and Branch Name Populated",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Verify upload fails when Mode of Payment is blank but Bank Name and Branch Name are populated",
+              "fullTitle": "Bulk Payment Upload - Mode of Payment Blank with Bank and Branch Name Populated Verify upload fails when Mode of Payment is blank but Bank Name and Branch Name are populated",
+              "timedOut": null,
+              "duration": 79673,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": "{\n  \"title\": \"cypress-mochawesome-reporter-screenshots\",\n  \"value\": [\n    [\n      \"\\\\BulkPaymentUpload_132.cy.js\\\\Bulk Payment Upload - Mode of Payment Blank with Bank and Branch Name Populated -- Verify upload fails when Mode of Payment is blank but Bank Name and Branch Name are populated (failed).png\"\n    ]\n  ]\n}",
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login2').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(1000);\n  paymentPage.DownloadPaymentTemplate();\n  const sheetName = 'Sheet1';\n  Cypress.on('uncaught:exception', err => {\n    if (err.message.includes('ResizeObserver loop completed with undelivered notifications.')) {\n      return false;\n    }\n  });\n  const transactionId = _faker.faker.string.numeric(10);\n  const receiptNo = _faker.faker.string.numeric(8);\n  const data = {\n    'A2': transactionId,\n    'B2': '1667',\n    'C2': '2025-09-23',\n    'D2': '500',\n    // Mode of Payment Blank\n    'E2': '',\n    // Bank & Branch populated\n    'F2': 'HDFC Bank',\n    'G2': 'MG Road Branch',\n    'H2': '',\n    'I2': '',\n    'J2': '',\n    'K2': '10:30:15',\n    'L2': receiptNo,\n    'M2': '',\n    'N2': '',\n    'O2': 'Father',\n    'P2': 'ABCDE1234F',\n    'Q2': '500',\n    'R2': '0',\n    'S2': '0',\n    'T2': '0',\n    'U2': '0',\n    'V2': '0',\n    'W2': '0',\n    'X2': '0',\n    'Y2': '0',\n    'Z2': '0',\n    'AA2': '0',\n    'AB2': '0',\n    'AC2': '',\n    'AD2': '',\n    'AE2': '',\n    'AF2': '',\n    'AG2': ''\n  };\n  const downloadsFolder = Cypress.config('downloadsFolder');\n  const excelFileName = 'BulkPaymentTemplate.xlsx';\n  const sourceFilePath = path.join(downloadsFolder, excelFileName);\n  cy.task('updateBulkPaymentCell', {\n    filePath: sourceFilePath,\n    sheetName,\n    data\n  });\n  cy.task('moveAllDownloadsToFixtures');\n  paymentPage.BulkPaymentUpload_Failed();\n});",
+              "err": {
+                "message": "AssertionError: expected [ 'Failed', 'Error' ] to include 'Invalid File Format'",
+                "estack": "AssertionError: expected [ 'Failed', 'Error' ] to include 'Invalid File Format'\n    at Context.eval (webpack:///./cypress/e2e/pages/PaymentbulkuploadPage.js:228:33)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)",
+                "diff": null
+              },
+              "uuid": "f696faa7-7ec4-4ef6-92cc-b6a698b0053d",
+              "parentUUID": "c2550ce3-ed33-4a02-983b-05dddeb08550",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "f696faa7-7ec4-4ef6-92cc-b6a698b0053d"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 79673,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-26T15:59:08.279Z",
+    "end": "2026-11-26T16:00:07.785Z",
+    "duration": 59506,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "a0472870-c697-48c1-be56-f465410418ed",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AllocationPage_0187.cy.js",
+      "file": "cypress\\e2e\\tests\\AllocationPage_0187.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "35dd293c-4b9a-4f8c-bff6-44007d540ed1",
+          "title": "Agent Bulk Allocation | Customer Level | Loan | Telecaller | Staff | 0187",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "0187 | Empty file upload | Should fail in allocation status",
+              "fullTitle": "Agent Bulk Allocation | Customer Level | Loan | Telecaller | Staff | 0187 0187 | Empty file upload | Should fail in allocation status",
+              "timedOut": null,
+              "duration": 53137,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": "{\n  \"title\": \"cypress-mochawesome-reporter-screenshots\",\n  \"value\": [\n    [\n      \"\\\\AllocationPage_0187.cy.js\\\\Agent Bulk Allocation  Customer Level  Loan  Telecaller  Staff  0187 -- 0187  Empty file upload  Should fail in allocation status (failed).png\"\n    ]\n  ]\n}",
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login2').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  allocationPage.Agent_Bulk_allocation_customer_Level_loan_account_telecaller_staff_0187();\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `tbody > .ng-star-inserted > :nth-child(4)`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `tbody > .ng-star-inserted > :nth-child(4)`, but never found it.\n    at AllocationPage.Agent_Bulk_allocation_customer_Level_loan_account_telecaller_staff_0187 (webpack:///./cypress/e2e/pages/AllocationPage.js:5100:4)\n    at Context.eval (webpack:///./cypress/e2e/tests/AllocationPage_0187.cy.js:25:13)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "b39e1e9e-f06e-4605-90df-184bff77e5f2",
+              "parentUUID": "35dd293c-4b9a-4f8c-bff6-44007d540ed1",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "b39e1e9e-f06e-4605-90df-184bff77e5f2"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 53137,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

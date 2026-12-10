@@ -3,6 +3,7 @@ import { getTestData } from '../utils/TestDataUtils';
 import LoginPage from '../pages/LoginPage';
 import { getLocators } from '../utils/Locatorutils';
 import UserCreationPage from '../pages/UserCreationPage';
+import { faker } from '@faker-js/faker';
 const path = require('path');
 
 describe('UserManagement -If user enters Is Pareent Agency name more than 3 characters then system will throw an error as Is parent Agency cannot be more than 3 characters.', () => {

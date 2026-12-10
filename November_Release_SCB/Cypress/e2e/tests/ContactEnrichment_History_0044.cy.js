@@ -48,7 +48,7 @@ describe('Contact Enrichment Scenarios', () => {
       contactenrichmentpage.CE_BCU_002();
 
       const sheetName = 'Sheet1';
-      const agreementId = '1667';
+      const agreementId = '2234';
 
       // Generate INVALID test data that will fail validation
       const invalidPhone = `${faker.number.int({ min: 10, max: 99 })}${faker.string.alpha(2)}${faker.number.int({ min: 10, max: 99 })}@${faker.number.int({ min: 100, max: 999 })}`;
@@ -97,7 +97,9 @@ describe('Contact Enrichment Scenarios', () => {
       cy.log('Step 2: Navigating to Customer Contact Hub for failed Agreement ID');
       
       cy.wait(2000);
-      cy.get('.account-search > a.ng-star-inserted').click({force:true});
+cy.contains('a', 'Account Search')
+  .should('be.visible')
+  .click({ force: true });
       cy.wait(2000);
       cy.log('Opened account search');
 
@@ -112,8 +114,16 @@ describe('Contact Enrichment Scenarios', () => {
       });
       
       cy.log('Opening account details');
-      cy.get("tbody tr[class='ng-star-inserted'] td:nth-child(4) a:nth-child(1)").click({force:true});
-      cy.wait(2000);
+cy.get('tbody tr')
+  .should('have.length.greaterThan', 0)
+  .first()
+  .find('td')
+  .eq(3)
+  .should('be.visible')
+  .find('a')
+  .first()
+  .click({ force: true });
+   cy.wait(2000);
       
       cy.log('Opening Customer Contact Hub');
       cy.get('#toggleButton').click({force:true});
@@ -132,36 +142,39 @@ describe('Contact Enrichment Scenarios', () => {
 
   cy.log(`Checking masked phone pattern: ${firstTwo}******${lastTwo}`);
 
-  cy.get('#flip-scroll > .scrollable-table > .table > tbody')
-    .invoke('text')
-    .then((tableText) => {
+  cy.get('#flip-scroll .scrollable-table .table tbody')
+  .should('exist')
+  .invoke('text')
+  .then((tableText) => {
+    const normalize = (value) =>
+      value.replace(/\s+/g, '').replace(/[^0-9]/g, '');
 
-      const regex = new RegExp(`${firstTwo}.*${lastTwo}`);
+    const expectedPhone = normalize(invalidPhone);
+    const historyText = normalize(tableText);
 
-      if (regex.test(tableText)) {
-        cy.log('FAIL: Masked invalid phone found in History');
-        expect(tableText).to.not.match(regex);
-      } else {
-        cy.log('PASS: Invalid phone (even masked) NOT found in History');
-      }
+    cy.log(`Invalid phone: ${expectedPhone}`);
 
-    });
+    expect(historyText).not.to.include(expectedPhone);
+  });
 
 });
 
 
-          // Verify Invalid Address does NOT appear in History
-          cy.log(`Verifying Invalid Address does NOT appear: ${invalidAddress}`);
-          cy.get(':nth-child(2) > .col-md-6 > .enc-card > .card-content > .scrollable-table > .table > tbody').then(($tbody) => {
-            const addressTableText = $tbody.text();
-            
-            if (addressTableText.includes(invalidAddress)) {
-              cy.log('FAIL: Invalid address found in History (should NOT be there)');
-              expect(addressTableText).to.not.include(invalidAddress);
-            } else {
-              cy.log('PASS: Invalid address NOT found in History (as expected)');
-            }
-          });
+          cy.get('#flip-scroll .scrollable-table .table tbody')
+  .should('exist')
+  .invoke('text')
+  .then((addressTableText) => {
+    const normalize = (value) =>
+      value.replace(/\s+/g, ' ').trim().toLowerCase();
+
+    const actualText = normalize(addressTableText);
+    const expectedAddress = normalize(invalidAddress);
+
+    cy.log(`Invalid address: ${expectedAddress}`);
+    cy.log(`History address data: ${actualText}`);
+
+    expect(actualText).not.to.include(expectedAddress);
+  });
           cy.wait(2000);
 
           // Optional: Verify History is either empty or contains only old valid records

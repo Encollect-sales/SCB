@@ -188,7 +188,7 @@ verifyCommunicationDateTime() {
 Issuereceipt(){
 
 const randomReceiptNo=Math.floor(1000+Math.random()*90000).toString();
-cy.get(this.locators.accountnumber).clear().type('1667');
+cy.get(this.locators.accountnumber).clear().type('1668');
 cy.wait(2000);
 cy.get(this.locators.searchbutton).click({force:true});
 cy.wait(2000);
@@ -231,7 +231,7 @@ cy.contains("Success!").should("be.visible");
 Accountdetailscheckhistory(){
     cy.get(this.locators.accountdetails).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.accountnumber).clear().type('1667');
+    cy.get(this.locators.accountnumber).clear().type('1668');
     cy.wait(2000);
     cy.get(this.locators.searchbutton).click({force:true});
     cy.wait(2000);
@@ -245,7 +245,7 @@ Accountdetailscheckhistory(){
 expect(value.trim()).to.match(/^\d{2}X{6}\d{2}$/);
 });
     cy.wait(2000);
-cy.get('tbody > :nth-child(3) > :nth-child(2)').invoke('text').then(value=>{
+cy.get('tbody > :nth-child(2) > :nth-child(2)').invoke('text').then(value=>{
 expect(value.trim()).to.match(/^[A-Za-z]{2}X+@[A-Za-z]X+\.com$/);
 });
   const today=new Date();
@@ -318,7 +318,7 @@ Accountdetailscheckhistory(){
 expect(value.trim()).to.match(/^\d{2}X{6}\d{2}$/);
 });
     cy.wait(2000);
-cy.get('tbody > :nth-child(3) > :nth-child(2)').invoke('text').then(value=>{
+cy.get('tbody > :nth-child(2) > :nth-child(2)').invoke('text').then(value=>{
 expect(value.trim()).to.match(/^[A-Za-z]{2}X+@[A-Za-z]X+\.com$/);
 });
   const today=new Date();
@@ -398,7 +398,7 @@ Accountdetailscheckhistorycreditcard(){
 expect(value.trim()).to.match(/^\d{2}X{6}\d{2}$/);
 });
     cy.wait(2000);
-cy.get('tbody > :nth-child(3) > :nth-child(2)').invoke('text').then(value=>{
+cy.get('tbody > :nth-child(2) > :nth-child(2)').invoke('text').then(value=>{
 expect(value.trim()).to.match(/^[A-Za-z]{2}X+@[A-Za-z]X+\.com$/);
 });
   const today=new Date();
@@ -432,7 +432,7 @@ cy.get('.ng-option').should('have.length.greaterThan',0).then($options=>{
 const randomIndex=Math.floor(Math.random()*$options.length);
 cy.wrap($options[randomIndex]).click({force:true});
 });
-cy.get(this.locators.account_no).type('4726428046987990')
+cy.get(this.locators.account_no).type('4726428046987990');
 cy.wait(2000);
 cy.get(this.locators.RelationshipWithCustomer).select('Brother');
 cy.wait(2000);
@@ -465,26 +465,40 @@ cy.wait(2000);
 }
 
 enterAccountNumberAndCurrentDate(){
-const today=new Date();
-const fromDate=new Date(today.getFullYear(),today.getMonth()-1,1);
+const today = new Date();
 
-const formatDate=date=>{
-const day=String(date.getDate()).padStart(2,'0');
-const monthNames=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const month=monthNames[date.getMonth()];
-const year=String(date.getFullYear()).slice(-2);
-return `${day}-${month}-${year}`;
+const fromDate = new Date(
+    today.getFullYear(),
+    today.getMonth() - 5,
+    today.getDate()
+);
+
+const formatDate = date => {
+    const day = String(date.getDate()).padStart(2, '0');
+
+    const monthNames = [
+        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+
+    const month = monthNames[date.getMonth()];
+    const year = String(date.getFullYear()).slice(-2);
+
+    return `${day}-${month}-${year}`;
 };
 
-const fromDateValue=formatDate(fromDate);
-const toDateValue=formatDate(today);
+const fromDateFormatted = formatDate(fromDate);
+const toDateFormatted = formatDate(today);
+
+console.log('From Date:', fromDateFormatted);
+console.log('To Date:', toDateFormatted);
 
 
-cy.get(this.locators.CustomerAccountNumber).clear().type('1667');
+cy.get(this.locators.CustomerAccountNumber).clear().type('1668');
 cy.wait(2000);
-cy.get(this.locators.fromdate).clear().type(fromDateValue);
+cy.get(this.locators.fromdate).clear().type(fromDateFormatted);
 cy.wait(2000);
-cy.get(this.locators.todate).clear().type(toDateValue);
+cy.get(this.locators.todate).clear().type(toDateFormatted);
 cy.wait(2000);
 cy.get(this.locators.button).click({force:true});
 cy.wait(2000);
@@ -498,7 +512,7 @@ cy.wait(2000);
 Accountdetailscheckhistorymail(){
     cy.get(this.locators.accountdetails).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.accountnumber).clear().type('1667');
+    cy.get(this.locators.accountnumber).clear().type('1668');
     cy.wait(2000);
     cy.get(this.locators.searchbutton).click({force:true});
     cy.wait(2000);
@@ -526,7 +540,7 @@ cy.get('tbody > :nth-child(1) > :nth-child(1)').should('contain.text',currentDat
 AccountdetailscheckhistorySMS(){
      cy.get(this.locators.accountdetails).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.accountnumber).clear().type('1667');
+    cy.get(this.locators.accountnumber).clear().type('1668');
     cy.wait(2000);
     cy.get(this.locators.searchbutton).click({force:true});
     cy.wait(2000);
@@ -568,7 +582,7 @@ const fromDateValue=formatDate(fromDate);
 const toDateValue=formatDate(today);
 
 
-cy.get(this.locators.CustomerAccountNumber).clear().type('1667');
+cy.get(this.locators.CustomerAccountNumber).clear().type('1668');
 cy.wait(2000);
 cy.get(this.locators.fromdate).clear().type(fromDateValue);
 cy.wait(2000);
@@ -598,8 +612,7 @@ return `${day}-${month}-${year}`;
 const fromDateValue=formatDate(fromDate);
 const toDateValue=formatDate(today);
 
-
-cy.get(this.locators.CustomerAccountNumber).clear().type('4726428046987995');
+cy.get(this.locators.CustomerAccountNumber).clear().type('4726428046987990');
 cy.wait(2000);
 cy.get(this.locators.fromdate).clear().type(fromDateValue);
 cy.wait(2000);
@@ -620,7 +633,7 @@ Accountdetailscheckhistorymailcc(){
     cy.wait(2000);
     cy.get(this.locators.creditcard).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.accountnumber).clear().type('4726428046987995');
+    cy.get(this.locators.accountnumber).clear().type('4726428046987990');
     cy.wait(2000);
     cy.get(this.locators.searchbutton).click({force:true});
     cy.wait(2000);
@@ -661,7 +674,7 @@ const fromDateValue=formatDate(fromDate);
 const toDateValue=formatDate(today);
 
 
-cy.get(this.locators.CustomerAccountNumber).clear().type('4726428046987995');
+cy.get(this.locators.CustomerAccountNumber).clear().type('4726428046987990');
 cy.wait(2000);
 cy.get(this.locators.fromdate).clear().type(fromDateValue);
 cy.wait(2000);
@@ -680,7 +693,7 @@ AccountdetailscheckhistorySMScc(){
     cy.wait(2000);
     cy.get(this.locators.creditcard).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.accountnumber).clear().type('4726428046987995');
+    cy.get(this.locators.accountnumber).clear().type('4726428046987990');
     cy.wait(2000);
     cy.get(this.locators.searchbutton).click({force:true});
     cy.wait(2000);
@@ -710,7 +723,7 @@ cy.get('tbody > :nth-child(1) > :nth-child(1)').should('contain.text',currentDat
 Accountdetailscheckhistorysendpy(){
    cy.get(this.locators.accountdetails).click({force:true});
 cy.wait(2000);
-cy.get(this.locators.accountnumber).clear().type('1667');
+cy.get(this.locators.accountnumber).clear().type('1668');
 cy.wait(2000);
 cy.get(this.locators.searchbutton).click({force:true});
 cy.wait(2000);
@@ -741,7 +754,7 @@ cy.log(`Payment Link Reference Number: ${referenceNumber}`);
 });
 }
 accountdetailspy(){
-cy.get(this.locators.accountnumber).clear().type('1667');
+cy.get(this.locators.accountnumber).clear().type('1668');
 cy.wait(2000);
 cy.get(this.locators.searchbutton).click({force:true});
 cy.wait(2000);    
@@ -762,7 +775,7 @@ cy.get('tbody > :nth-child(1) > :nth-child(1)').should('contain.text',currentDat
 cy.get('tbody > :nth-child(1) > :nth-child(2)').invoke('text').then(value=>{
 expect(value.trim()).to.match(/^\d{2}X+\d{2}$/);
 });
-cy.get('tbody > :nth-child(3) > :nth-child(2)').invoke('text').then(value=>{
+cy.get('tbody > :nth-child(2) > :nth-child(2)').invoke('text').then(value=>{
 expect(value.trim()).to.match(/^[A-Za-z]{2}X+@[A-Za-z]X+\.com$/);
 });
 cy.get('tbody').should('contain.text','SMS');
@@ -772,7 +785,7 @@ cy.get('tbody').should('contain.text','Email');
 
 
 Acnumbersendpayment(){
-    cy.get(this.locators.accountnumber).type('1667');
+    cy.get(this.locators.accountnumber).type('1668');
     cy.wait(2000);
     cy.get(this.locators.searchbutton).click({force:true});
     cy.wait(2000);
@@ -809,7 +822,7 @@ cy.log(`Payment Link Reference Number: ${referenceNumber}`);
 accountdetailspyac(){
 cy.get(this.locators.accountdetails).click({force:true});
 cy.wait(2000);    
-cy.get(this.locators.accountnumber).clear().type('1667');
+cy.get(this.locators.accountnumber).clear().type('1668');
 cy.wait(2000);
 cy.get(this.locators.searchbutton).click({force:true});
 cy.wait(2000);    
@@ -830,7 +843,7 @@ cy.get('tbody > :nth-child(1) > :nth-child(1)').should('contain.text',currentDat
 cy.get('tbody > :nth-child(1) > :nth-child(2)').invoke('text').then(value=>{
 expect(value.trim()).to.match(/^\d{2}X+\d{2}$/);
 });
-cy.get('tbody > :nth-child(3) > :nth-child(2)').invoke('text').then(value=>{
+cy.get('tbody > :nth-child(2) > :nth-child(2)').invoke('text').then(value=>{
 expect(value.trim()).to.match(/^[A-Za-z]{2}X+@[A-Za-z]X+\.com$/);
 });
 cy.get('tbody').should('contain.text','SMS');
@@ -898,7 +911,7 @@ cy.get('tbody > :nth-child(1) > :nth-child(1)').should('contain.text',currentDat
 cy.get('tbody > :nth-child(1) > :nth-child(2)').invoke('text').then(value=>{
 expect(value.trim()).to.match(/^\d{2}X+\d{2}$/);
 });
-cy.get('tbody > :nth-child(3) > :nth-child(2)').invoke('text').then(value=>{
+cy.get('tbody > :nth-child(2) > :nth-child(2)').invoke('text').then(value=>{
 expect(value.trim()).to.match(/^[A-Za-z]{2}X+@[A-Za-z]X+\.com$/);
 });
 cy.get('tbody').should('contain.text','SMS');
@@ -972,7 +985,7 @@ cy.get('tbody > :nth-child(1) > :nth-child(1)').should('contain.text',currentDat
 cy.get('tbody > :nth-child(1) > :nth-child(2)').invoke('text').then(value=>{
 expect(value.trim()).to.match(/^\d{2}X+\d{2}$/);
 });
-cy.get('tbody > :nth-child(3) > :nth-child(2)').invoke('text').then(value=>{
+cy.get('tbody > :nth-child(2) > :nth-child(2)').invoke('text').then(value=>{
 expect(value.trim()).to.match(/^[A-Za-z]{2}X+@[A-Za-z]X+\.com$/);
 });
 cy.get('tbody').should('contain.text','SMS');
@@ -984,7 +997,7 @@ cy.get('tbody').should('contain.text','Email');
 Accountdetails(){
 cy.get(this.locators.accountdetails).click({force:true});
 cy.wait(2000);    
-cy.get(this.locators.accountnumber).clear().type('1667');
+cy.get(this.locators.accountnumber).clear().type('1668');
 cy.wait(2000);
 cy.get(this.locators.searchbutton).click({force:true});
 cy.wait(2000);    

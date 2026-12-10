@@ -27,7 +27,7 @@ describe("TC-460 Verify popup close on Go Back click", () => {
 
             cy.wait(2000);
 
-            collectionPage.DigitalCampaignTestPage_460();
+            collectionPage.DigitalCampaignRunsTestPage_460();
 
         });
 

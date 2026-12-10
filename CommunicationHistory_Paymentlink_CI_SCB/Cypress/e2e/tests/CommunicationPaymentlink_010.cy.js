@@ -29,7 +29,7 @@ describe('Payment Link Generation - Generate account-specific payment URL', () =
             communicationTemplatePage.selectChannelType('SMS');
             communicationTemplatePage.enterTemplateName();
             communicationTemplatePage.SelectRecipientType();
-            communicationTemplatePage.selectEntryPoint('Collection');
+            communicationTemplatePage.selectEntryPoint('Account');
             communicationTemplatePage.selectTone('Soft');
             communicationTemplatePage.enterHeader();
             communicationTemplatePage.enterTemplateBody('Please complete your payment using ');

@@ -35,7 +35,7 @@ describe('Contact Enrichment Scenarios', () => {
       loginPage.login(user.Companyname, user.email, user.password);
       cy.wait(2000);
 
-      contactenrichmentpage.CE_CUS_008();
+      contactenrichmentpage.CE_CUS_007();
 
     });
 

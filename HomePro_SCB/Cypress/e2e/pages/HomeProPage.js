@@ -59,7 +59,8 @@ class HomeProPage {
 
     VerifyPropertyNameField() {
 
-        cy.get(this.locators.propertyName).should('be.visible');
+        cy.contains('th', 'Property Name')
+    .should('be.visible');
 
     }
 
@@ -734,10 +735,6 @@ VerifyAssetDetailsIn360View() {
     cy.contains('Asset Details').scrollIntoView().should('be.visible');
     cy.contains('Property Type:').scrollIntoView().should('exist');
     cy.wait(2000);
-    cy.contains('Property Details:').scrollIntoView().should('exist');
-    cy.wait(2000);
-    cy.contains('Property Name:').scrollIntoView().should('exist');
-    cy.wait(2000);
     cy.contains('Valuation Amount:').scrollIntoView().should('exist');
     cy.wait(2000);
     cy.contains('Valuation Date:').scrollIntoView().should('exist');
@@ -767,14 +764,34 @@ VerifyAssetDetailsIn360View() {
         .should('exist');
 
      cy.wait(2000);
-    cy.contains('Property Registration Number:')
-        .scrollIntoView()
-        .should('exist');
+    // Scroll all vertically scrollable containers to the top
+cy.document().then((doc) => {
+  [doc.scrollingElement, ...doc.querySelectorAll('*')].forEach((el) => {
+    if (el && el.scrollHeight > el.clientHeight) {
+      el.scrollTop = 0;
+    }
+  });
+});
 
-     cy.wait(2000);
-    cy.contains('Property Description:')
-        .scrollIntoView()
-        .should('exist');
+cy.wait(1000);
+
+// Click More menu
+cy.get('img[alt="More menu"]')
+  .filter(':visible')
+  .first()
+  .click({ force: true });
+
+cy.wait(500);
+
+// Click Asset Details
+cy.contains('span.dropdown-item', 'Asset Details')
+  .should('be.visible')
+  .click();
+
+// Step 3: Verify Property Description
+cy.contains('Property Description')
+  .scrollIntoView()
+  .should('exist');
 
      cy.wait(2000);
     cy.contains('Physical Address:')

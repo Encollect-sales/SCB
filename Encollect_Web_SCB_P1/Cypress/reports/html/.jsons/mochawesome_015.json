@@ -5,9 +5,9 @@
     "passes": 0,
     "pending": 0,
     "failures": 1,
-    "start": "2026-09-09T19:46:35.173Z",
-    "end": "2026-09-09T19:47:45.062Z",
-    "duration": 69889,
+    "start": "2026-11-26T14:14:03.927Z",
+    "end": "2026-11-26T14:15:48.105Z",
+    "duration": 104178,
     "testsRegistered": 1,
     "passPercent": 0,
     "pendingPercent": 0,
@@ -18,41 +18,41 @@
   },
   "results": [
     {
-      "uuid": "6b06a4c4-6ff1-4439-8ed0-49c2c8a43503",
+      "uuid": "c11bff6b-f807-4996-b057-e02ae1ef4af5",
       "title": "",
-      "fullFile": "cypress\\e2e\\tests\\AgentEmpanelmentRequestPageTest_639.cy.js",
-      "file": "cypress\\e2e\\tests\\AgentEmpanelmentRequestPageTest_639.cy.js",
+      "fullFile": "cypress\\e2e\\tests\\AddStaffPageTest_662.cy.js",
+      "file": "cypress\\e2e\\tests\\AddStaffPageTest_662.cy.js",
       "beforeHooks": [],
       "afterHooks": [],
       "tests": [],
       "suites": [
         {
-          "uuid": "d3205f30-84ea-46d6-b8b3-503a0ab0151a",
-          "title": "Agent Empanelment Request - Create Agent - User will click on save agent profile button only when all mandatory details are not entered then the status will be saved as draft",
+          "uuid": "66ddf853-6c37-450c-8ff2-fad733b465e9",
+          "title": "Add Staff - Department and Designations - User should be able to add department & designations by selecting department as \"Collections staff backend\" and designation as \"collections backend manager\"",
           "fullFile": "",
           "file": "",
           "beforeHooks": [],
           "afterHooks": [],
           "tests": [
             {
-              "title": "Agent Empanelment Request - TC_ID_639",
-              "fullTitle": "Agent Empanelment Request - Create Agent - User will click on save agent profile button only when all mandatory details are not entered then the status will be saved as draft Agent Empanelment Request - TC_ID_639",
+              "title": "Add Staff - TC_ID_662",
+              "fullTitle": "Add Staff - Department and Designations - User should be able to add department & designations by selecting department as \"Collections staff backend\" and designation as \"collections backend manager\" Add Staff - TC_ID_662",
               "timedOut": null,
-              "duration": 51518,
+              "duration": 59749,
               "state": "failed",
               "speed": null,
               "pass": false,
               "fail": true,
               "pending": false,
               "context": null,
-              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  agentemplimentationRequest.AgentEnpalmentRequest639();\n});",
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  cy.task('getExcelData', '../fixtures/userManagementData.xlsx').then(excelData => {\n    const firstRow = excelData['Sheet1'][0];\n    cy.wait(2000);\n    addStaffPage.Clikonusermanagement();\n    addStaffPage.Clikonaddstaff();\n    const employeeId = addStaffPage.fillemployeeID();\n    //addStaffPage.fillemployeeID(firstRow.EmployeeID); \n    addStaffPage.fillfirstname(firstRow.FirstName);\n    addStaffPage.filllastname(firstRow.LastName);\n    addStaffPage.fillemailid(firstRow.EmailID);\n    addStaffPage.fillmobilenumber(firstRow.MobileNumber);\n    cy.wait(2000);\n    addStaffPage.clickondandd();\n    cy.wait(2000);\n    addStaffPage.seleDD62();\n  });\n});",
               "err": {
-                "message": "CypressError: Timed out retrying after 4000ms: `cy.select()` failed because it could not find a single `<option>` with value, index, or text matching: `Arun`\n\nhttps://on.cypress.io/select",
-                "estack": "CypressError: Timed out retrying after 4000ms: `cy.select()` failed because it could not find a single `<option>` with value, index, or text matching: `Arun`\n\nhttps://on.cypress.io/select\n    at getOptions (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114180:72)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1830:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4338:29)\n    at retryOptions (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114212:70)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1830:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4338:29)\n    at whenStable (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:143744:68)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:143685:14)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1830:23)\n    at Promise._settlePromiseFromHandler (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1542:31)\n    at Promise._settlePromise (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1599:18)\n    at Promise._settlePromise0 (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1644:10)\n    at Promise._settlePromises (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1724:18)\n    at Promise._fulfill (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1668:18)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:5473:46)\nFrom Your Spec Code:\n    at AgentEmpanelmentRequestPage.AgentEnpalmentRequest639 (webpack:///./cypress/e2e/pages/AgentEmpanelmentRequestPage.js:1487:35)\n    at Context.eval (webpack:///./cypress/e2e/tests/AgentEmpanelmentRequestPageTest_639.cy.js:27:43)",
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#domainId`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#domainId`, but never found it.\n    at AddStaffPage.fillemployeeID (webpack:///./cypress/e2e/pages/AddStaffPage.js:174:7)\n    at Context.eval (webpack:///./cypress/e2e/tests/AddStaffPageTest_662.cy.js:31:52)",
                 "diff": null
               },
-              "uuid": "0656c873-35dd-4726-a1d2-49b83d2fb9c0",
-              "parentUUID": "d3205f30-84ea-46d6-b8b3-503a0ab0151a",
+              "uuid": "7921aab7-8630-4166-b653-70973757ca98",
+              "parentUUID": "66ddf853-6c37-450c-8ff2-fad733b465e9",
               "isHook": false,
               "skipped": false
             }
@@ -60,11 +60,11 @@
           "suites": [],
           "passes": [],
           "failures": [
-            "0656c873-35dd-4726-a1d2-49b83d2fb9c0"
+            "7921aab7-8630-4166-b653-70973757ca98"
           ],
           "pending": [],
           "skipped": [],
-          "duration": 51518,
+          "duration": 59749,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000

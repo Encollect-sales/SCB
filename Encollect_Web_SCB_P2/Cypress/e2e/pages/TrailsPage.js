@@ -82,10 +82,47 @@ class TrailsPage {
     cy.wait(2000);
     //cy.scrollTo('bottom');
     cy.wait(2000);
-    cy.get(this.locators.nextbtn).click();
-    cy.wait(2000);
-    cy.get(this.locators.previousbtn).click();
     
+// Scroll the Search Result table to the bottom
+cy.contains('h5, h4, h3, div', 'Search Result')
+  .should('exist');
+
+cy.get('body').then(($body) => {
+  const scrollable = [...$body.find('*')].filter((el) => {
+    return el.scrollHeight > el.clientHeight &&
+           el.clientHeight > 0 &&
+           getComputedStyle(el).overflowY.match(/auto|scroll/);
+  });
+
+  cy.log(`Scrollable containers found: ${scrollable.length}`);
+
+  if (scrollable.length > 0) {
+    cy.wrap(scrollable[scrollable.length - 1])
+      .scrollTo('bottom', { duration: 500 });
+  }
+});
+
+cy.wait(1000);
+
+
+
+// Click the Last pagination link
+cy.contains('a.page-link', 'Last')
+  .should('exist')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
+
+// Click the Previous page button
+cy.contains('a.page-link', 'Previous')
+  .should('exist')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
   }
 
   BulkTrailsUploadStatus936(){

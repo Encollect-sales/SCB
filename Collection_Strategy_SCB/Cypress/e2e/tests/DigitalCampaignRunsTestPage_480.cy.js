@@ -27,7 +27,7 @@ describe("TC-480 Verify no duplicate toast messages appear", () => {
 
             cy.wait(2000);
 
-            collectionPage.DigitalCampaignTestPage_480();
+            collectionPage.DigitalCampaignRunsTestPage_480();
 
         });
 

@@ -5,9 +5,9 @@
     "passes": 0,
     "pending": 0,
     "failures": 1,
-    "start": "2026-09-09T19:35:04.631Z",
-    "end": "2026-09-09T19:36:54.876Z",
-    "duration": 110245,
+    "start": "2026-11-26T14:03:15.962Z",
+    "end": "2026-11-26T14:04:24.537Z",
+    "duration": 68575,
     "testsRegistered": 1,
     "passPercent": 0,
     "pendingPercent": 0,
@@ -18,41 +18,41 @@
   },
   "results": [
     {
-      "uuid": "525ca499-fd3b-4184-8c62-84c1adc2134d",
+      "uuid": "b79fd1d9-14ce-481d-81dd-a9389e0ca107",
       "title": "",
-      "fullFile": "cypress\\e2e\\tests\\AgentEmpanelmentRequestPageTest_633.cy.js",
-      "file": "cypress\\e2e\\tests\\AgentEmpanelmentRequestPageTest_633.cy.js",
+      "fullFile": "cypress\\e2e\\tests\\AddStaffPageTest_656.cy.js",
+      "file": "cypress\\e2e\\tests\\AddStaffPageTest_656.cy.js",
       "beforeHooks": [],
       "afterHooks": [],
       "tests": [],
       "suites": [
         {
-          "uuid": "3c24ab76-3322-4fbb-93e4-9f03905633d8",
-          "title": "Agent Empanelment Request - Create Agent - .User should be able to select all mandatory fields in place of work2.The dropdown values of all these fields coming from BE using Product, bucket and geography masters.3.User can click on \"Add\" button to add multiple product, bucket and geography at the same time.",
+          "uuid": "6c7e8bb2-f134-4223-af98-4f0b755b7b9d",
+          "title": "Add Staff - Department and Designations - User should be able to add department & designations by selecting department as \"Branch Frontend\" and designation as \"Branch Collection Officer",
           "fullFile": "",
           "file": "",
           "beforeHooks": [],
           "afterHooks": [],
           "tests": [
             {
-              "title": "Agent Empanelment Request - TC_ID_633",
-              "fullTitle": "Agent Empanelment Request - Create Agent - .User should be able to select all mandatory fields in place of work2.The dropdown values of all these fields coming from BE using Product, bucket and geography masters.3.User can click on \"Add\" button to add multiple product, bucket and geography at the same time. Agent Empanelment Request - TC_ID_633",
+              "title": "Add Staff - TC_ID_656",
+              "fullTitle": "Add Staff - Department and Designations - User should be able to add department & designations by selecting department as \"Branch Frontend\" and designation as \"Branch Collection Officer Add Staff - TC_ID_656",
               "timedOut": null,
-              "duration": 66119,
+              "duration": 49171,
               "state": "failed",
               "speed": null,
               "pass": false,
               "fail": true,
               "pending": false,
               "context": null,
-              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  agentemplimentationRequest.AgentEnpalmentRequest633();\n});",
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  cy.task('getExcelData', '../fixtures/userManagementData.xlsx').then(excelData => {\n    const firstRow = excelData['Sheet1'][0];\n    cy.wait(2000);\n    addStaffPage.Clikonusermanagement();\n    addStaffPage.Clikonaddstaff();\n    const employeeId = addStaffPage.fillemployeeID();\n    //addStaffPage.fillemployeeID(firstRow.EmployeeID); \n    addStaffPage.fillfirstname(firstRow.FirstName);\n    addStaffPage.filllastname(firstRow.LastName);\n    addStaffPage.fillemailid(firstRow.EmailID);\n    addStaffPage.fillmobilenumber(firstRow.MobileNumber);\n    cy.wait(2000);\n    addStaffPage.clickondandd();\n    cy.wait(2000);\n    addStaffPage.seleDD56();\n  });\n});",
               "err": {
-                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `ng-select[placeholder='Search and select your Bucket(s)'] input[role='combobox']`, but never found it.",
-                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `ng-select[placeholder='Search and select your Bucket(s)'] input[role='combobox']`, but never found it.\n    at AgentEmpanelmentRequestPage.AgentEnpalmentRequest633 (webpack:///./cypress/e2e/pages/AgentEmpanelmentRequestPage.js:1336:6)\n    at Context.eval (webpack:///./cypress/e2e/tests/AgentEmpanelmentRequestPageTest_633.cy.js:27:43)",
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#nav-item-1-user-management > span`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#nav-item-1-user-management > span`, but never found it.\n    at AddStaffPage.Clikonusermanagement (webpack:///./cypress/e2e/pages/AddStaffPage.js:67:7)\n    at Context.eval (webpack:///./cypress/e2e/tests/AddStaffPageTest_656.cy.js:29:33)",
                 "diff": null
               },
-              "uuid": "08fcb898-cb18-4ee2-b8c1-f2a8554587ef",
-              "parentUUID": "3c24ab76-3322-4fbb-93e4-9f03905633d8",
+              "uuid": "1fdf324a-d4fe-4896-970c-69aaf5955990",
+              "parentUUID": "6c7e8bb2-f134-4223-af98-4f0b755b7b9d",
               "isHook": false,
               "skipped": false
             }
@@ -60,11 +60,11 @@
           "suites": [],
           "passes": [],
           "failures": [
-            "08fcb898-cb18-4ee2-b8c1-f2a8554587ef"
+            "1fdf324a-d4fe-4896-970c-69aaf5955990"
           ],
           "pending": [],
           "skipped": [],
-          "duration": 66119,
+          "duration": 49171,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000

@@ -434,7 +434,7 @@ UpdateCaseStatusWithRecommend() {
     cy.wait(2000);
     cy.get(this.locators.Update_Status_Button).scrollIntoView() .should('exist') .click({ force: true });
     cy.wait(2000);
-cy.contains('Successs! Status updated').should('be.visible');    
+cy.contains('Success! Status updated').should('be.visible');    
 cy.wait(2000);
 }
 

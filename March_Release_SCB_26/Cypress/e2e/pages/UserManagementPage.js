@@ -17,11 +17,20 @@ UserManagementPage_01(){
     cy.get(this.locators.search_button).click({force:true});
     cy.wait(2000);
      cy.get(this.locators.pagecount).type('50');
-    cy.wait(2000);
-    cy.get('tbody > tr > :nth-child(10) > .form-control-group > .form-check-group > label > input')
+    // Select a random checkbox from the search results
+cy.get('input.grid-select-checkbox:visible')
   .then(($checkboxes) => {
-    const randomIndex = Cypress._.random(0, $checkboxes.length - 1);
-    cy.wrap($checkboxes.eq(randomIndex)).click({ force: true });
+    const count = $checkboxes.length;
+
+    if (count === 0) {
+      throw new Error('No staff checkboxes found in the search results');
+    }
+
+    const randomIndex = Cypress._.random(0, count - 1);
+
+    cy.wrap($checkboxes)
+      .eq(randomIndex)
+      .check({ force: true });
   });
     cy.get(this.locators.edit_agent).click({force:true});
     cy.wait(2000);
@@ -46,13 +55,20 @@ cy.wait(2000);
 cy.get(this.locators.pagecount).type('50');
 cy.wait(2000);
 
-// Select random checkbox from the list
-cy.get('tbody > tr > :nth-child(10) > .form-control-group > .form-check-group > label > input')
+// Select a random checkbox from the search results
+cy.get('input.grid-select-checkbox:visible')
   .then(($checkboxes) => {
-    const randomIndex = Cypress._.random(0, $checkboxes.length - 1);
-    cy.get('tbody > tr > :nth-child(10) > .form-control-group > .form-check-group > label > input')
+    const count = $checkboxes.length;
+
+    if (count === 0) {
+      throw new Error('No staff checkboxes found in the search results');
+    }
+
+    const randomIndex = Cypress._.random(0, count - 1);
+
+    cy.wrap($checkboxes)
       .eq(randomIndex)
-      .click({ force: true });
+      .check({ force: true });
   });
 cy.wait(2000);
 cy.get(this.locators.edit_agent).click({force:true});
@@ -90,13 +106,20 @@ cy.wait(2000);
 cy.get(this.locators.search_button).click({force:true});
 cy.wait(2000);
 
-// Select random checkbox
-cy.get(':nth-child(1) > :nth-child(9) > .form-control-group > .form-check-group > label > input')
+// Select a random checkbox from the search results
+cy.get('input.grid-select-checkbox:visible')
   .then(($checkboxes) => {
-    const randomIndex = Cypress._.random(0, $checkboxes.length - 1);
-    cy.get(':nth-child(1) > :nth-child(9) > .form-control-group > .form-check-group > label > input')
+    const count = $checkboxes.length;
+
+    if (count === 0) {
+      throw new Error('No staff checkboxes found in the search results');
+    }
+
+    const randomIndex = Cypress._.random(0, count - 1);
+
+    cy.wrap($checkboxes)
       .eq(randomIndex)
-      .click({ force: true });
+      .check({ force: true });
   });
 
 cy.get(this.locators.edit_agent).click({force:true});
@@ -121,13 +144,20 @@ cy.wait(2000);
 cy.get(this.locators.search_button).click({force:true});
 cy.wait(2000);
 
-// Select random checkbox
-cy.get(':nth-child(1) > :nth-child(9) > .form-control-group > .form-check-group > label > input')
+// Select a random checkbox from the search results
+cy.get('input.grid-select-checkbox:visible')
   .then(($checkboxes) => {
-    const randomIndex = Cypress._.random(0, $checkboxes.length - 1);
-    cy.get(':nth-child(1) > :nth-child(9) > .form-control-group > .form-check-group > label > input')
+    const count = $checkboxes.length;
+
+    if (count === 0) {
+      throw new Error('No staff checkboxes found in the search results');
+    }
+
+    const randomIndex = Cypress._.random(0, count - 1);
+
+    cy.wrap($checkboxes)
       .eq(randomIndex)
-      .click({ force: true });
+      .check({ force: true });
   });
 
 cy.get(this.locators.edit_agent).click({force:true});

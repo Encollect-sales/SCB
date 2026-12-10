@@ -128,7 +128,7 @@ describe('Case Bulk Upload - Verify upload with mix of valid and invalid rows', 
             // Verify Upload Completed
             //====================================================
 
-            legalPage.VerifyUploadFailed();
+            legalPage.BulkLegalUpload_PartiallyProcessedcase();
 
             //====================================================
             // Get Transaction ID

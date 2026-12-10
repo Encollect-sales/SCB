@@ -38,75 +38,100 @@ describe('Notice Bulk Upload - Upload a file where every row has all mandatory f
 
     it('TC_E2E_01 - Upload a file where every row has all mandatory fields correctly filled', () => {
 
-        getTestData('loginData', 'login').then(user => {
+       
 
-            loginPage.login(
-                user.Companyname,
-                user.email,
-                user.password
-            );
-
-            cy.wait(3000);
-
-            legalPage.DownloadLegalNoticeTemplate();
-
-            const fileName = 'BulkUploadOfNoticeDetails.xlsx';
-            const sheetName = 'Sheet1';
-
-            Cypress.on('uncaught:exception', (err) => {
-
-                if (err.message.includes('ResizeObserver loop completed with undelivered notifications.')) {
-                    return false;
-                }
-
-            });
-
-            const downloadsFolder = Cypress.config('downloadsFolder');
-
-            const sourceFilePath = path.join(
-                downloadsFolder,
-                fileName
-            );
-
-            //====================================================
-            // Build the file for this scenario
-            // Rows/structure: all data rows fully valid
-            //====================================================
-
-            cy.task('buildLegalBulkFile', {
-
-                filePath: sourceFilePath,
-                sheetName,
-                scenario: 'TC_E2E_01',
-                description: 'all data rows fully valid'
-
-            });
-
-            cy.task('moveAllDownloadsToFixtures');
-
-            //====================================================
-            // Upload File
-            //====================================================
-
-            legalPage.UploadLegalNoticeTemplate(fileName);
-
-            // Expectation: All records are expected to process successfully with no errors (overall status Passed).
-            // TODO: replace with a concrete VerifyNoticeUploadStatus(...) call
-            // and status-report assertions once the exact expected behavior
-            // is confirmed with the business/dev team (see note above).
-
-            legalPage.getTransactionId().then((txnIdRaw) => {
-
-                const txnId = txnIdRaw.trim();
-
-                cy.log('Transaction ID : ' + txnId);
-
-                legalPage.downloadStatusFile(txnId);
-
-                cy.wait(8000);
-
-                cy.task('findLatestFile', {
-
+             getTestData('loginData', 'login').then(user => {
+            
+                        loginPage.login(
+                            user.Companyname,
+                            user.email,
+                            user.password
+                        );
+            
+                        cy.wait(3000);
+            
+                        legalPage.DownloadLegalNoticeTemplate();
+            
+                        const fileName = 'BulkUploadOfNoticeDetails.xlsx';
+                        const sheetName = 'Sheet1';
+            
+                        Cypress.on('uncaught:exception', (err) => {
+            
+                            if (err.message.includes('ResizeObserver loop completed with undelivered notifications.')) {
+                                return false;
+                            }
+            
+                        });
+            
+                        //====================================================
+                        // Build row data for: Customer Id
+                        // Scenario: Enter a Customer Id that exists in Encollect DB
+                        // Automation note: Master Customer Id CUST10023 must pre-exist in DB.
+                        //====================================================
+            
+                        const data = {
+                            A2: '41174',
+                            B2: '1667',
+                            C2: 'Create',
+                            D2: 'Rajesh Kumar',
+                            E2: 'Self',
+                            F2: 'Demand Notice',
+                            G2: `NREF${Date.now()}`,
+                            H2: '2026-07-20',
+                            I2: 'Delivered',
+                            J2: '2026-07-21',
+                            K2: 'Delivered',
+                            L2: '2026-07-21',
+                            M2: 'Delivered',
+                            N2: '2026-07-22',
+                            O2: 'TRK20260722001',
+                        };
+            
+                        //====================================================
+                        // Update Excel
+                        //====================================================
+            
+                        const downloadsFolder = Cypress.config('downloadsFolder');
+            
+                        const sourceFilePath = path.join(
+                            downloadsFolder,
+                            fileName
+                        );
+            
+                        cy.task('updateLegalBulkCell', {
+            
+                            filePath: sourceFilePath,
+                            sheetName,
+                            data
+            
+                        });
+            
+                        cy.task('moveAllDownloadsToFixtures');
+            
+                        //====================================================
+                        // Upload File
+                        //====================================================
+            
+                        legalPage.UploadLegalNoticeTemplate(fileName);
+            
+                        legalPage.VerifyUploadNoticeSuccess();
+            
+                        //====================================================
+                        // Verify Status Report
+                        //====================================================
+            
+                        legalPage.getTransactionId().then((txnIdRaw) => {
+            
+                            const txnId = txnIdRaw.trim();
+            
+                            cy.log('Transaction ID : ' + txnId);
+            
+                            legalPage.downloadStatusFile(txnId);
+            
+                            cy.wait(8000);
+            
+                            cy.task('findLatestFile', {
+        
                     folder: downloadsFolder,
                     pattern: `BulkUploadOfNoticeDetails_${txnId}`
 
@@ -125,12 +150,18 @@ describe('Notice Bulk Upload - Upload a file where every row has all mandatory f
 
                     });
 
-                });
+         
 
             });
 
         });
 
-    });
+                        });
+                    });
+                });
+            
+      
+    
 
-});
+
+

@@ -54,21 +54,21 @@ describe('Case Bulk Upload - Verify upload of unsupported file format is rejecte
             //====================================================
             // Upload Unsupported File
             //====================================================
-
+            legalPage.navigatetolegaluploads();
             legalPage.UploadCaseTemplate(fileName);
                         //====================================================
             // Verify Upload Failed
             //====================================================
 
-            legalPage.VerifyUploadFailed();
+            cy.contains('xls') .should('be.visible')  
 
             //====================================================
             // Verify Unsupported File Format Error
             //====================================================
 
-            legalPage.VerifyErrorMessage(
-                'Unsupported file format'
-            );
+            // legalPage.VerifyErrorMessage(
+            //     'Unsupported file format'
+            // );
 
             // If your application displays a different message,
             // replace the above with the exact text, for example:

@@ -118,7 +118,7 @@ describe('Case Bulk Upload - Verify duplicate File Number is rejected', () => {
             //====================================================
             // Second Upload of SAME File
             //====================================================
-
+            legalPage.navigatetolegaluploads();
             legalPage.UploadCaseTemplate(fileName);
                         //====================================================
             // Verify Second Upload Failed

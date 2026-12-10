@@ -24,7 +24,7 @@ describe('Allocation - Upload Agency Allocation Batch - Once after uploading the
             loginPage.login(user.Companyname, user.email, user.password);
 
            allocationPage.Clickonallocation701();
-           allocationPage.clickondownloadTemplate();
+           allocationPage.clickondownloadTemplate1();
            //allocationPage.clickonRadioBtnAO();
            allocationPage.uploadDocxExtensionFile701();
          

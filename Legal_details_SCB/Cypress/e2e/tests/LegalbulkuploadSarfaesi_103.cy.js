@@ -56,7 +56,7 @@ describe('Legal Bulk Upload - Update Existing Record Validation', () => {
 
             });
 
-            const existingNoticeReferenceNo = 'NRN10000001';
+            const existingNoticeReferenceNo = 'NRN5549964178';
 
             const updatedTrackingId = `TRK${faker.string.numeric(10)}`;
 

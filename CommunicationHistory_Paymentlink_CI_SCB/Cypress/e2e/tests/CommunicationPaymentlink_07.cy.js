@@ -32,8 +32,11 @@ describe('Communication Template - Add and Remove Payment Link', () => {
             // communicationTemplatePage.saveTemplate();
             communicationTemplatePage.verifyTemplateSaved();
             communicationTemplatePage.NavigateToSearchCommunicationTemplate();
-            // communicationTemplatePage.searchTemplate();
-            communicationTemplatePage.openTemplate();
+            cy.get(':nth-child(1) > .actions > .d-flex > .action-icon-button').click({force:true});
+            cy.wait(2000);
+            cy.get(':nth-child(2) > .dropdown-item').click({force:true});
+            cy.wait(2000);
+            // communicationTemplatePage.openTemplate();
             communicationTemplatePage.removePaymentLinkFromBody();
             communicationTemplatePage.verifyPaymentLinkRemoved();
             // communicationTemplatePage.saveTemplate();

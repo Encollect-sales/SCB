@@ -27,7 +27,7 @@ describe("TC-458 Verify Cancel Run button visibility", () => {
 
             cy.wait(2000);
 
-            collectionPage.DigitalCampaignTestPage_458();
+            collectionPage.DigitalCampaignRunsTestPage_458();
 
         });
 

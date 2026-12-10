@@ -132,7 +132,7 @@ describe('Bulk Payment Upload - Online Payment with Breakup Amount Equal to Rece
 
             cy.task('moveAllDownloadsToFixtures');
 
-            paymentPage.BulkPaymentUpload_Success();
+            paymentPage.BulkPaymentUpload_Processed();
 
         });
 

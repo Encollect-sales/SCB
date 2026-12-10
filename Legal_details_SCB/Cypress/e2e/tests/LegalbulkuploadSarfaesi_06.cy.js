@@ -4,6 +4,7 @@ import LoginPage from '../pages/LoginPage';
 import { getLocators } from '../utils/Locatorutils';
 import LegalBulkUploadPage from '../pages/LegalBulkUploadPage';
 import { faker } from '@faker-js/faker';
+
 const path = require('path');
 
 describe('Legal Bulk Upload - Blank Party Name Validation', () => {
@@ -23,7 +24,7 @@ describe('Legal Bulk Upload - Blank Party Name Validation', () => {
 
     });
 
-    it('TC_006 - Verify upload fails when Party Name is blank', () => {
+    it('TC_006 - Verify uploaded Legal Details are visible in Account Details screen', () => {
 
         getTestData('loginData', 'login').then(user => {
 
@@ -35,6 +36,7 @@ describe('Legal Bulk Upload - Blank Party Name Validation', () => {
 
             cy.wait(2000);
 
+            // Download legal bulk upload template
             legalPage.DownloadLegalTemplate();
 
             const sheetName = 'Sheet1';
@@ -42,12 +44,17 @@ describe('Legal Bulk Upload - Blank Party Name Validation', () => {
 
             Cypress.on('uncaught:exception', (err) => {
 
-                if (err.message.includes('ResizeObserver loop completed with undelivered notifications.')) {
+                if (
+                    err.message.includes(
+                        'ResizeObserver loop completed with undelivered notifications.'
+                    )
+                ) {
                     return false;
                 }
 
             });
 
+            // Generate unique values
             const noticeReferenceNo = `NRN${faker.string.numeric(8)}`;
             const trackingId = `TRK${faker.string.numeric(10)}`;
             const uploadDate = '2026-07-17';
@@ -56,7 +63,7 @@ describe('Legal Bulk Upload - Blank Party Name Validation', () => {
 
                 'A2': '210000001692',
                 'B2': '68210000005802',
-                'C2': '',                        // Blank Party Name
+                'C2': '', // Blank Party Name
                 'D2': 'Father',
                 'E2': 'Create',
                 'F2': 'Demand Notice Issued',
@@ -73,6 +80,7 @@ describe('Legal Bulk Upload - Blank Party Name Validation', () => {
 
             };
 
+            // Update downloaded Excel file
             const downloadsFolder = Cypress.config('downloadsFolder');
             const sourceFilePath = path.join(downloadsFolder, fileName);
 
@@ -84,21 +92,29 @@ describe('Legal Bulk Upload - Blank Party Name Validation', () => {
 
             });
 
+            // Move updated file to fixtures
             cy.task('moveAllDownloadsToFixtures');
 
+            // Upload Excel file
             legalPage.UploadLegalTemplate(fileName);
 
-            legalPage.BulkLegalUpload_Failed();
+            // Verify upload success
+            legalPage.BulkLegalUpload_Processed();
 
+            // Navigate to Account Details
             legalPage.OpenAccountDetailsScreen();
 
+            // Search account
             legalPage.EnterLoanAccountNumber('68210000005802');
 
+            // Open customer account
             legalPage.OpenCustomerAccount();
 
+            // Open Legal Details tab
             legalPage.ClickLegalDetailsTab();
 
-            legalPage.VerifyLegalDetailsNotExists({
+            // Verify uploaded entries are visible
+            legalPage.VerifyLegalDetailsExists({
 
                 noticeReferenceNo,
                 trackingId

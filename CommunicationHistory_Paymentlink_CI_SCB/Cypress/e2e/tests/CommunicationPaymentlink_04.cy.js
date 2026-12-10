@@ -27,7 +27,7 @@ describe('Communication Template - Payment Link for WhatsApp', () => {
             communicationTemplatePage.NavigateToCreateCommunicationTemplate();
             communicationTemplatePage.selectChannelType('WhatsApp');
             communicationTemplatePage.enterTemplateName();
-            communicationTemplatePage.selectEntryPoint('Collection');
+            communicationTemplatePage.selectEntryPoint('Account');
             communicationTemplatePage.selectTone('Soft');
             communicationTemplatePage.SelectRecipientType();
             communicationTemplatePage.enterHeader('PaymentLinkWhatsApp');

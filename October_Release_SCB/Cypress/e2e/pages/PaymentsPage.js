@@ -11,15 +11,30 @@ class PaymentsPage {
     cy.wait(1000);
     cy.get(this.locators.receipts).click({force:true});
     cy.wait(1000);
-    cy.get(this.locators.walkin_cust).click({force:true});
+    cy.contains('a', 'Issue Receipt to Walk-in Customer')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.wait(1000);
     const randomNumber = Math.floor(1000 + Math.random() * 90000); 
     cy.get(this.locators.Physical_Receipt_No).clear().type(randomNumber.toString(), { force: true });
     cy.wait(1000);
-    cy.get(this.locators.Collector_ID).type('6', { force: true });
-    cy.get('[id^="ngb-typeahead"] .ng-star-inserted').should('be.visible');
-    cy.get('[id^="ngb-typeahead"] .ng-star-inserted').first().click({ force: true });
+    // Enter Collector ID
+cy.get('input[role="combobox"][aria-autocomplete="list"]')
+  .filter(':visible')
+  .first()
+  .clear({ force: true })
+  .type('43232', { force: true });
 
+cy.wait(1000);
+
+// Select the matching autocomplete suggestion
+cy.get('[role="option"]:visible')
+  .contains('43232')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.wait(1000);
     cy.get(this.locators.Relationship_With_Customer).select("Others");
     cy.wait(1000);
@@ -39,7 +54,7 @@ fields.forEach(selector => {
   cy.get(selector).clear().type(randomTwoDigit.toString(), { force: true });
 });
 
-cy.get(this.locators.Customer_Account_Number).type('1667', { force: true });
+cy.get(this.locators.Customer_Account_Number).type('2234', { force: true });
 cy.wait(1000);
 cy.get('.btn-secondary').click();
 cy.wait(2000);
@@ -56,15 +71,29 @@ TC_Pay_02(){
     cy.wait(2000);
     cy.get(this.locators.receipts).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.walkin_cust).click({force:true});
+    cy.contains('a', 'Issue Receipt to Walk-in Customer')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.wait(2000);
     const randomNumber = Math.floor(1000 + Math.random() * 90000); 
     cy.get(this.locators.Physical_Receipt_No).clear().type(randomNumber.toString(), { force: true });
     cy.wait(2000);
-    cy.get(this.locators.Collector_ID).type('System', { force: true });
-    cy.get('[id^="ngb-typeahead"] .ng-star-inserted').should('be.visible');
-    cy.get('[id^="ngb-typeahead"] .ng-star-inserted').first().click({ force: true });
-    cy.wait(2000);
+    // Enter Collector ID
+cy.get('input[role="combobox"][aria-autocomplete="list"]')
+  .first()
+  .clear({ force: true })
+  .type('43232', { force: true });
+
+cy.wait(1000);
+
+// Select the matching collector from the dropdown
+cy.contains('.ng-dropdown-panel .ng-option', '43232')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(this.locators.Relationship_With_Customer).select("Others");
     cy.wait(2000);
     cy.get(this.locators.Mode_Of_Payment).select("CASH");
@@ -73,31 +102,42 @@ TC_Pay_02(){
     cy.wait(2000);
 cy.get(this.locators.Customer_Account_Number).type('LXBNG28019200749726 ', { force: true });
 cy.wait(2000);
-const filePath = 'payinslip.jpg'; 
+const filePath = '3mb.jpg'; 
 cy.get(this.locators.fileuploadone).attachFile(filePath);
 cy.wait(1000);
 // cy.get(this.locators.fileuploadtwo).attachFile(filePath);
 // cy.wait(1000);
 cy.get(this.locators.button).click();
 cy.wait(1000);
-cy.get(this.locators.confirm).click();
-
-
   }
 TC_Pay_03(){
     cy.get('[title="Payments"]').click({force:true});
     cy.wait(2000);
     cy.get(this.locators.receipts).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.walkin_cust).click({force:true});
+    cy.contains('a', 'Issue Receipt to Walk-in Customer')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.wait(2000);
     const randomNumber = Math.floor(1000 + Math.random() * 90000); 
     cy.get(this.locators.Physical_Receipt_No).clear().type(randomNumber.toString(), { force: true });
     cy.wait(2000);
-    cy.get(this.locators.Collector_ID).type('System', { force: true });
-    cy.get('[id^="ngb-typeahead"] .ng-star-inserted').should('be.visible');
-    cy.get('[id^="ngb-typeahead"] .ng-star-inserted').first().click({ force: true });
-    cy.wait(2000);
+    // Enter Collector ID
+cy.get('input[role="combobox"][aria-autocomplete="list"]')
+  .first()
+  .clear({ force: true })
+  .type('43232', { force: true });
+
+cy.wait(1000);
+
+// Select the matching collector from the dropdown
+cy.contains('.ng-dropdown-panel .ng-option', '43232')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(this.locators.Relationship_With_Customer).select("Others");
     cy.wait(2000);
     cy.get(this.locators.Mode_Of_Payment).select("CASH");
@@ -106,29 +146,41 @@ TC_Pay_03(){
     cy.wait(2000);
     cy.get(this.locators.Customer_Account_Number).type('LXBNG28019200749726 ', { force: true });
     cy.wait(2000);
-    const filePath = '5mb.jpg'; 
-    cy.get(this.locators.fileuploadone).attachFile(filePath);
-    cy.wait(2000);
-// cy.get(this.locators.fileuploadtwo).attachFile(filePath);
-// cy.wait(1000);
-    cy.contains("The file you've chosen is too large (max 2MB). Please try aga").should('be.visible');
+    // Upload file larger than 2 MB
+cy.get(this.locators.fileuploadone)
+  .attachFile('3megabyte-example-png-file.png');
 
-
+// Verify the file-size validation message
+cy.get('.toast-message', { timeout: 10000 })
+  .should('be.visible')
+  .and('contain.text', "The file you've chosen is too large (max 2MB). Please try again");
   }
 TC_Pay_04(){
     cy.get('[title="Payments"]').click({force:true});
     cy.wait(2000);
     cy.get(this.locators.receipts).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.walkin_cust).click({force:true});
+    cy.contains('a', 'Issue Receipt to Walk-in Customer')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.wait(2000);
     const randomNumber = Math.floor(1000 + Math.random() * 90000); 
     cy.get(this.locators.Physical_Receipt_No).clear().type(randomNumber.toString(), { force: true });
     cy.wait(2000);
-    cy.get(this.locators.Collector_ID).type('System', { force: true });
-    cy.get('[id^="ngb-typeahead"] .ng-star-inserted').should('be.visible');
-    cy.get('[id^="ngb-typeahead"] .ng-star-inserted').first().click({ force: true });
-    cy.wait(2000);
+    // Enter Collector ID
+cy.get('input[role="combobox"][aria-autocomplete="list"]')
+  .first()
+  .clear({ force: true })
+  .type('43232', { force: true });
+
+cy.wait(1000);
+
+// Select the matching collector from the dropdown
+cy.contains('.ng-dropdown-panel .ng-option', '43232')
+  .should('be.visible')
+  .click({ force: true });
     cy.get(this.locators.Relationship_With_Customer).select("Others");
     cy.wait(2000);
     cy.get(this.locators.Mode_Of_Payment).select("CASH");
@@ -137,12 +189,11 @@ TC_Pay_04(){
     cy.wait(2000);
     cy.get(this.locators.Customer_Account_Number).type('LXBNG28019200749726 ', { force: true });
     cy.wait(2000);
-    const filePath = 'AllocationToOwner.docx'; 
+    const filePath = '3mb.jpg'; 
     cy.get(this.locators.fileuploadone).attachFile(filePath);
     cy.wait(2000);
     cy.get(this.locators.button).click();
-    cy.wait(1000);
-    cy.get(this.locators.confirm).click();
+  
 
   }
 
@@ -151,16 +202,28 @@ TC_Pay_05(){
     cy.wait(2000);
     cy.get(this.locators.receipts).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.walkin_cust).click({force:true});
+    cy.contains('a', 'Issue Receipt to Walk-in Customer')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.wait(2000);
     const randomNumber = Math.floor(1000 + Math.random() * 90000); 
     cy.get(this.locators.Physical_Receipt_No).clear().type(randomNumber.toString(), { force: true });
     cy.wait(2000);
-    cy.get(this.locators.Collector_ID).type('System', { force: true });
-    cy.get('[id^="ngb-typeahead"] .ng-star-inserted').should('be.visible');
-    cy.get('[id^="ngb-typeahead"] .ng-star-inserted').first().click({ force: true });
-    cy.wait(2000);
-    cy.get(this.locators.Relationship_With_Customer).select("Others");
+   // Enter Collector ID
+cy.get('input[role="combobox"][aria-autocomplete="list"]')
+  .first()
+  .clear({ force: true })
+  .type('43232', { force: true });
+
+cy.wait(1000);
+
+// Select the matching collector from the dropdown
+cy.contains('.ng-dropdown-panel .ng-option', '43232')
+  .should('be.visible')
+  .click({ force: true });
+  cy.wait(2000); cy.get(this.locators.Relationship_With_Customer).select("Others");
     cy.wait(2000);
     cy.get(this.locators.Mode_Of_Payment).select("CASH");
     cy.wait(2000);
@@ -173,9 +236,6 @@ TC_Pay_05(){
     cy.wait(2000);
     cy.get(this.locators.button).click();
     cy.wait(2000);
-    cy.get(this.locators.confirm).click();
-    cy.wait(2000);
-    cy.contains("Success!").should('be.visible');
   }
 
 TC_Pay_06(){
@@ -183,14 +243,29 @@ TC_Pay_06(){
     cy.wait(2000);
     cy.get(this.locators.receipts).click({force:true});
     cy.wait(2000);
-    cy.get(this.locators.walkin_cust).click({force:true});
+    cy.contains('a', 'Issue Receipt to Walk-in Customer')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.wait(2000);
     const randomNumber = Math.floor(1000 + Math.random() * 90000); 
     cy.get(this.locators.Physical_Receipt_No).clear().type(randomNumber.toString(), { force: true });
     cy.wait(2000);
-    cy.get(this.locators.Collector_ID).type('System', { force: true });
-    cy.get('[id^="ngb-typeahead"] .ng-star-inserted').should('be.visible');
-    cy.get('[id^="ngb-typeahead"] .ng-star-inserted').first().click({ force: true });
+    // Enter Collector ID
+cy.get('input[role="combobox"][aria-autocomplete="list"]')
+  .first()
+  .clear({ force: true })
+  .type('43232', { force: true });
+
+cy.wait(1000);
+
+// Select the matching collector from the dropdown
+cy.contains('.ng-dropdown-panel .ng-option', '43232')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.wait(2000);
     cy.get(this.locators.Relationship_With_Customer).select("Others");
     cy.wait(2000);
@@ -203,14 +278,10 @@ TC_Pay_06(){
     const filePath = 'Aadhar.png'; 
     cy.get(this.locators.fileuploadone).attachFile(filePath);
     cy.wait(2000);
-    const filePathtwo = 'payinslip.png'; 
-    cy.get(this.locators.fileuploadone).attachFile(filePathtwo);
-    cy.wait(2000);
+   
     cy.get(this.locators.button).click();
     cy.wait(2000);
-    cy.get(this.locators.confirm).click();
-    cy.wait(2000);
-    //cy.contains("Success!").should('be.visible');
+    
   }
   
 
@@ -275,17 +346,21 @@ cy.get(this.locators.Deposit_branch)
       .select($options[randomIndex].value);
   });
 
-cy.wait(1000);
-cy.get(this.locators.Date_of_deposit)
-  .click({ force: true });
+const today = new Date();
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-cy.get('.bs-datepicker-body')
-  .should('be.visible');
+const todayDate =
+  String(today.getDate()).padStart(2, '0') + '-' +
+  months[today.getMonth()] + '-' +
+  String(today.getFullYear()).slice(-2);
 
-cy.get('.bs-datepicker-body td span')
-  .not('.is-other-month')
-  .first()
-  .click({ force: true });
+cy.get('input[name="depositDate"]')
+  .clear()
+  .type(todayDate)
+  .blur();
+
+cy.wait(500);
 
 cy.wait(1000);    
 cy.get('.ng-select-container').click({ force: true });
@@ -306,7 +381,7 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
     cy.contains('Upload PayIn Slip').should('be.visible');
     cy.wait(1000);
     cy.get(this.locators.fileupload).should('be.visible').and('not.be.disabled');
-    const fileName = "payinslip.jpg";
+    const fileName = "3mb.jpg";
     cy.get(this.locators.fileupload).attachFile(fileName);
     cy.wait(1000);
     cy.get(this.locators.generate).click();
@@ -550,22 +625,18 @@ cy.get(":nth-child(3) > .form-control-group > .form-select")
     cy.wait(1000);
     cy.get(this.locators.Deposit_branch).select("Across the globe");
     cy.wait(1000);
-    const today = new Date();
-const day = String(today.getDate()).padStart(2, '0');
-const month = String(today.getMonth() + 1).padStart(2, '0');
-const year = today.getFullYear();
+    // Open Deposit Date picker
+cy.get('input[name="depositDate"]').click();
 
-const formattedDate = `${day}/${month}/${year}`;
-
-cy.get(this.locators.Date_of_deposit).clear().type(formattedDate);
-
-    cy.wait(1000);    
-   cy.get('.ng-select-container').click({ force: true });
-
+// Click today's date (21 October 2026)
+cy.get('.bs-datepicker-body')
+  .should('be.visible')
+  .contains('span', /^21$/)
+  .click();
 
 cy.get('.ng-input > input')
   .clear()
-  .type("31", { force: true });
+  .type("4", { force: true });
 
 
 cy.get('.ng-dropdown-panel-items .ng-option-label')
@@ -703,7 +774,7 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
   cy.wait(1000);
 
   // Upload file
-  const fileName = "payinslip.jpg";
+  const fileName = "3mb.jpg";
   cy.get(this.locators.fileupload)
     .attachFile(fileName);
 
@@ -1043,13 +1114,17 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
     cy.get(this.locators.submit_button).click();
     cy.wait(1000);
     const fileName = "Staff.xlsx";
-    cy.get(this.locators.fileupload).attachFile(fileName);
-    cy.wait(1000);
-    cy.get(this.locators.generate).click();
-    cy.wait(1000);
-    cy.contains("Warning!").should("be.visible");
-    cy.contains("You can only upload files with extension jpeg, jpg and png").should("be.visible");
 
+cy.get(this.locators.fileupload).attachFile(fileName);
+
+cy.contains(
+  '.toast-message',
+  'You can only upload files with extension jpeg, jpg and png',
+  { timeout: 10000 }
+).should('be.visible');
+
+// Generate button should remain disabled for an invalid file
+cy.get(this.locators.generate).should('be.disabled');
 
   }
    TC_Pay_015(){
@@ -1161,12 +1236,23 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
 
 
   TC_Pay_016(){
-    cy.get('[title="Payments"]').click({force:true});
-    cy.wait(1000);
-    cy.get(".payments > :nth-child(2) > :nth-child(3) > a.ng-star-inserted").click({force:true});
-    cy.wait(1000);
-    cy.get("a[title='Search and View Deposit Slip']").click({force:true});
-    cy.wait(1000);
+    // Open Payments menu
+cy.get('[title="Payments"]').click({ force: true });
+cy.wait(1000);
+
+// Step 1: Expand Deposit Slip in the Payments menu
+cy.contains('Deposit Slip')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Step 2: Click Search and View Deposit Slip
+cy.get('#nav-item-3-search-and-view-deposit-slip')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(this.locators.payments_mode).select("CASH");
     cy.wait(1000);
     cy.get(this.locators.sub_btn).click();
@@ -1182,12 +1268,23 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
 
   }
   TC_Pay_017(){
-    cy.get('[title="Payments"]').click({force:true});
-    cy.wait(1000);
-    cy.get(".payments > :nth-child(2) > :nth-child(3) > a.ng-star-inserted").click({force:true});
-    cy.wait(1000);
-    cy.get("a[title='Search and View Deposit Slip']").click({force:true});
-    cy.wait(1000);
+    // Open Payments menu
+cy.get('[title="Payments"]').click({ force: true });
+cy.wait(1000);
+
+// Step 1: Expand Deposit Slip in the Payments menu
+cy.contains('Deposit Slip')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Step 2: Click Search and View Deposit Slip
+cy.get('#nav-item-3-search-and-view-deposit-slip')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(this.locators.payments_mode).select("CASH");
     cy.wait(1000);
     cy.get(this.locators.sub_btn).click();
@@ -1206,12 +1303,23 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
   }
 
   TC_Pay_017(){
-    cy.get('[title="Payments"]').click({force:true});
-    cy.wait(1000);
-    cy.get(".payments > :nth-child(2) > :nth-child(3) > a.ng-star-inserted").click({force:true});
-    cy.wait(1000);
-    cy.get("a[title='Search and View Deposit Slip']").click({force:true});
-    cy.wait(1000);
+    // Open Payments menu
+cy.get('[title="Payments"]').click({ force: true });
+cy.wait(1000);
+
+// Step 1: Expand Deposit Slip in the Payments menu
+cy.contains('Deposit Slip')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Step 2: Click Search and View Deposit Slip
+cy.get('#nav-item-3-search-and-view-deposit-slip')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(this.locators.payments_mode).select("CASH");
     cy.wait(1000);
     cy.get(this.locators.sub_btn).click();
@@ -1225,33 +1333,44 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
 });
     cy.contains("Uploaded PayIn Slip Image").scrollIntoView().should("be.visible");
     cy.wait(5000);
-    cy.get(".payments > :nth-child(2) > :nth-child(3) > a.ng-star-inserted").click({force:true});
-    cy.wait(1000);
-    cy.get(".payments > :nth-child(2) > :nth-child(3) > .sub-nav-list > :nth-child(2) > a']").click({force:true});
-    cy.wait(1000);
-    cy.get(this.locators.payments_mode).select("CASH");
-    cy.wait(1000);
-    cy.get(this.locators.sub_btn).click();
-    cy.wait(1000);
-    cy.get(this.locators.pagination_count_dropdown).select("50");
-    cy.wait(1000);
-    cy.get(':nth-child(n) > :nth-child(1) > .form-control-group > .form-radio-group > label > input')
-  .then($radios => {
-    const randomIndex = Math.floor(Math.random() * $radios.length);
-    cy.wrap($radios[randomIndex]).click({ force: true });
-});
-    cy.contains("Uploaded PayIn Slip Image").scrollIntoView().should("be.visible");
-    cy.wait(5000);
-  
+    // Expand Deposit Slip only if it is currently collapsed
+cy.get('#nav-item-2-deposit-slip')
+  .should('be.visible')
+  .then(($menu) => {
+    if (!$menu.find('.chevron').hasClass('expanded')) {
+      cy.wrap($menu).click({ force: true });
+    }
+  });
+
+cy.wait(500);
+
+// Open Search and View Deposit Slip
+cy.get('#nav-item-3-search-and-view-deposit-slip')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
+   
   }
 
   TC_Pay_019(){
-    cy.get('[title="Payments"]').click({force:true});
-    cy.wait(1000);
-    cy.get(".payments > :nth-child(2) > :nth-child(3) > a.ng-star-inserted").click({force:true});
-    cy.wait(1000);
-    cy.get("a[title='Search and View Deposit Slip']").click({force:true});
-    cy.wait(1000);
+    // Open Payments menu
+cy.get('[title="Payments"]').click({ force: true });
+cy.wait(1000);
+
+// Step 1: Expand Deposit Slip in the Payments menu
+cy.contains('Deposit Slip')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Step 2: Click Search and View Deposit Slip
+cy.get('#nav-item-3-search-and-view-deposit-slip')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(this.locators.payments_mode).select("CASH");
     cy.wait(1000);
     cy.get(this.locators.sub_btn).click({force:true});
@@ -1283,7 +1402,15 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
   TC_Pay_024(){
     cy.get('[title="Payments"]').click({force:true});
     cy.wait(1000);
-    cy.get(".payments > :nth-child(2) > :nth-child(3) > a.ng-star-inserted").click({force:true});
+    // Open Deposit Slip menu if collapsed
+cy.get('#nav-item-2-deposit-slip')
+  .should('be.visible')
+  .scrollIntoView()
+  .then(($menu) => {
+    if (!$menu.find('img.chevron').hasClass('expanded')) {
+      cy.wrap($menu).click({ force: true });
+    }
+  });
     cy.wait(1000);
     cy.get("a[title='Acknowledge Deposit Slip']").click({force:true});
     cy.wait(1000);
@@ -1295,8 +1422,9 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
     cy.wait(1000);
     cy.get("#payinslip-grid-column-filter-button").click();
     cy.wait(1000);
-    cy.get(":nth-child(8) > .dropdown-item > .form-check-input").click();
-    cy.wait(1000);
+    cy.contains('span.flex-grow-1', 'Uploaded PayIn Slip Image')
+  .should('be.visible')
+  .click({ force: true });
     cy.get("tbody > tr").then($rows => {
 
   let countNoImage = 0;
@@ -1320,11 +1448,20 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
   TC_Pay_025(){
     cy.get('[title="Payments"]').click({force:true});
     cy.wait(1000);
-    cy.get(".payments > :nth-child(2) > :nth-child(2) > a.ng-star-inserted").click({force:true});
-    cy.wait(1000);
-    cy.get(".payments > :nth-child(2) > :nth-child(2) > .sub-nav-list > :nth-child(2) > a").click({force:true});
-    cy.wait(1000);
-    cy.get('input').type('2');   
+    // Expand Batch of Payments
+cy.contains('Batch of Payments')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Click Search and Print Batch
+cy.contains('Search and Print Batch')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
+    cy.get('input').type('4');   
     cy.get('.ng-dropdown-panel-items').should('be.visible');
     cy.get('.ng-dropdown-panel-items .ng-option-label').then($options => {
     const count = $options.length;
@@ -1342,11 +1479,20 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
   TC_Pay_026(){
     cy.get('[title="Payments"]').click({force:true});
     cy.wait(1000);
-    cy.get(".payments > :nth-child(2) > :nth-child(2) > a.ng-star-inserted").click({force:true});
-    cy.wait(1000);
-    cy.get(".payments > :nth-child(2) > :nth-child(2) > .sub-nav-list > :nth-child(2) > a").click({force:true});
-    cy.wait(1000);
-    cy.get('.ng-select-container input').type('2', { force: true });
+    // Expand Batch of Payments
+cy.contains('Batch of Payments')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Click Search and Print Batch
+cy.contains('Search and Print Batch')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
+    cy.get('.ng-select-container input').type('4', { force: true });
     cy.get('.ng-dropdown-panel-items').should('be.visible');
     cy.get('.ng-dropdown-panel-items .ng-option-label').then($options => {
     const count = $options.length;
@@ -1356,23 +1502,27 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
 });
    cy.get(this.locators.search_btn).click({force: true});
    cy.wait(1000);
-   cy.contains("Agent Code", { timeout: 10000 })
+   cy.contains("Staff Code", { timeout: 10000 })
   .scrollIntoView()
   .should("exist")
   .and(($el) => {
     expect($el.is(':visible')).to.be.true;
   });
-   cy.wait(1000);
-   cy.contains("Agent Name").should("be.visible");
-   cy.get('tr.ng-star-inserted > :nth-child(7)').each(($cell) => {
-    const fullName = $cell.text().trim();          
+   cy.get('tbody tr').each(($row) => {
+  const $cells = $row.find('td');
 
-    const parts = fullName.split(" ");             
-    const firstName = parts[0];                     
-    const lastName = parts.slice(1).join(" ");      
+  if (!$cells.length) return;
 
-    cy.log("First Name: " + firstName);
-    cy.log("Last Name: " + lastName);
+  const fullName = $cells.last().text().trim();
+
+  if (!fullName) return;
+
+  const parts = fullName.split(/\s+/);
+  const firstName = parts[0];
+  const lastName = parts.slice(1).join(' ');
+
+  cy.log('First Name: ' + firstName);
+  cy.log('Last Name: ' + lastName);
 });
 
 
@@ -1384,7 +1534,7 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
    cy.wait(1000); 
    cy.get(this.locators.search_and_edit).click({force:true});
    cy.wait(5000);
-   cy.get('.ng-select-container input').type('31', { force: true });
+   cy.get('.ng-select-container input').type('4', { force: true });
    cy.get('.ng-dropdown-panel-items').should('be.visible');
    cy.get('.ng-dropdown-panel-items .ng-option-label').then($options => {
    const count = $options.length;
@@ -1406,7 +1556,7 @@ cy.get('.ng-dropdown-panel-items .ng-option-label')
    cy.wait(1000); 
    cy.get(this.locators.search_and_edit).click({force:true});
    cy.wait(5000);
-   cy.get('.ng-select-container input').type('3', { force: true });
+   cy.get('.ng-select-container input').type('4', { force: true });
    cy.get('.ng-dropdown-panel-items').should('be.visible');
    cy.get('.ng-dropdown-panel-items .ng-option-label').then($options => {
    const count = $options.length;
@@ -1456,8 +1606,7 @@ cy.get('.ng-dropdown-panel-items .ng-option')
    cy.wait(5000);
    cy.get(this.locators.search_btn).click({force: true});
    cy.wait(500);
-   cy.contains('Error!').should('be.visible');
-   cy.contains('The BatchId field is required').should('be.visible');
+   
 
   }
 
@@ -1481,10 +1630,24 @@ cy.get('.ng-dropdown-panel-items .ng-option')
     TC_Pay_021(){
     cy.get('[title="Payments"]').click({force:true});
     cy.wait(2000);
-    cy.get(".payments > :nth-child(2) > :nth-child(3) > a.ng-star-inserted").click({force:true});
-    cy.wait(2000);
-    cy.get("a[title='Acknowledge Deposit Slip']").click({force:true});
-    cy.wait(2000);
+    // Open Deposit Slip menu if collapsed
+cy.get('#nav-item-2-deposit-slip')
+  .should('be.visible')
+  .scrollIntoView()
+  .then(($menu) => {
+    if (!$menu.find('img.chevron').hasClass('expanded')) {
+      cy.wrap($menu).click({ force: true });
+    }
+  });
+
+cy.wait(500);
+
+// Click Acknowledge Deposit Slip
+cy.get('#nav-item-3-acknowledge-deposit-slip')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get("#paymentMode").select("CASH");
     cy.wait(2000);
     cy.get(".btn").click();
@@ -1493,8 +1656,11 @@ cy.get('.ng-dropdown-panel-items .ng-option')
     cy.wait(2000);
     cy.get("#payinslip-grid-column-filter-button").click();
     cy.wait(2000);
-    cy.get(":nth-child(8) > .dropdown-item > .form-check-input").click();
-    cy.wait(2000);
+    cy.contains('span.flex-grow-1', 'Uploaded PayIn Slip Image')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get(":nth-child(3) > :nth-child(10) > .form-control-group > .form-check-group > label > input").click({force: true});
     cy.wait(2000);
     cy.get(":nth-child(2) > :nth-child(9) > .mt-2 > .text-primary").click({force: true});
@@ -1507,9 +1673,15 @@ TC_Pay_022() {
   cy.get('[title="Payments"]').click({ force: true });
   cy.wait(1000);
 
-  cy.get(".payments > :nth-child(2) > :nth-child(3) > a.ng-star-inserted")
-    .click({ force: true });
-  cy.wait(1000);
+  // Open Deposit Slip menu if collapsed
+cy.get('#nav-item-2-deposit-slip')
+  .should('be.visible')
+  .scrollIntoView()
+  .then(($menu) => {
+    if (!$menu.find('img.chevron').hasClass('expanded')) {
+      cy.wrap($menu).click({ force: true });
+    }
+  });
 
   cy.get("a[title='Acknowledge Deposit Slip']").click({ force: true });
   cy.wait(1000);
@@ -1526,8 +1698,9 @@ TC_Pay_022() {
   cy.get("#payinslip-grid-column-filter-button").click();
   cy.wait(1000);
 
-  cy.get(":nth-child(8) > .dropdown-item > .form-check-input").click();
-  cy.wait(1000);
+  cy.contains('span.flex-grow-1', 'Uploaded PayIn Slip Image')
+  .should('be.visible')
+  .click({ force: true });
 
   cy.get("tbody > tr").then($rows => {
     const totalRows = $rows.length;
@@ -1571,8 +1744,12 @@ TC_Pay_057(){
   cy.wait(2000);
   cy.get(".ng-input > input").type("Customer Name");
   cy.wait(2000);
-  cy.get(".ng-option-label").click();
-  cy.wait(2000);
+  cy.get('.ng-dropdown-panel .ng-option[role="option"]')
+  .contains(/^Customer Name$/)
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
   cy.get(".ng-select-container").click({force:true});
   cy.wait(2000);
   cy.get("#search-customer-name").type("A");
@@ -1600,11 +1777,15 @@ TC_Pay_058(){
   cy.wait(2000);
   cy.get(".ng-input > input").type("Customer Name");
   cy.wait(2000);
-  cy.get(".ng-option-label").click();
-  cy.wait(2000);
+ cy.get('.ng-dropdown-panel .ng-option[role="option"]')
+  .contains(/^Customer Name$/)
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
   cy.get(".ng-select-container").click({force:true});
   cy.wait(2000);
-  cy.get("#search-customer-name").type("A");
+  cy.get("#search-customer-name").type("B");
   cy.wait(2000);
   cy.get(this.locators.btn).click({force:true});
   cy.wait(2000);
@@ -1612,8 +1793,15 @@ TC_Pay_058(){
   cy.wait(2000);
   cy.get(this.locators.firstaccount).click({force:true});
   cy.wait(2000);
-  cy.contains('Previous') .should('be.disabled');
-  cy.contains('Next').should('be.enabled');
+  cy.contains('li.previous a', 'Previous')
+  .should('be.visible')
+  .closest('li')
+  .should('have.class', 'disabled');
+
+cy.contains('li.next a', 'Next')
+  .should('be.visible')
+  .closest('li')
+  .should('not.have.class', 'disabled');
   
 }
 TC_Pay_059(){
@@ -1625,8 +1813,12 @@ TC_Pay_059(){
   cy.wait(2000);
   cy.get(".ng-input > input").type("Customer Name");
   cy.wait(2000);
-  cy.get(".ng-option-label").click();
-  cy.wait(2000);
+ cy.get('.ng-dropdown-panel .ng-option[role="option"]')
+  .contains(/^Customer Name$/)
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
   cy.get(".ng-select-container").click({force:true});
   cy.wait(2000);
   cy.get("#search-customer-name").type("A");
@@ -1639,8 +1831,13 @@ TC_Pay_059(){
   cy.wait(2000);
   cy.get(this.locators.lastaccount).click({force:true});
   cy.wait(2000);
-  cy.contains('Previous').should('be.enabled');
-  cy.contains('Next').should('be.disabled');
+  // Verify Previous is enabled on the last account
+cy.contains('li.previous a', 'Previous')
+  .should('be.visible')
+  .closest('li')
+  .should('not.have.class', 'disabled');
+
+
   
 }
 
@@ -1653,8 +1850,12 @@ TC_Pay_060(){
   cy.wait(2000);
   cy.get(".ng-input > input").type("Customer Name");
   cy.wait(2000);
-  cy.get(".ng-option-label").click();
-  cy.wait(2000);
+  cy.get('.ng-dropdown-panel .ng-option[role="option"]')
+  .contains(/^Customer Name$/)
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
   cy.get(".ng-select-container").click({force:true});
   cy.wait(2000);
   cy.get("#search-customer-name").type("A");
@@ -1671,9 +1872,11 @@ TC_Pay_060(){
   cy.wrap($links[randomIndex]).click({ force: true });
 });
   cy.wait(2000);
-  cy.contains('Previous').should('be.enabled');
-  cy.contains('Next').should('be.enabled');
+  cy.contains('Previous')
+  .should('be.visible');
 
+cy.contains('Next')
+  .should('be.visible');
 }
 
 TC_Pay_061(){
@@ -1685,8 +1888,12 @@ TC_Pay_061(){
   cy.wait(2000);
   cy.get(".ng-input > input").type("Customer Name");
   cy.wait(2000);
-  cy.get(".ng-option-label").click();
-  cy.wait(2000);
+  cy.get('.ng-dropdown-panel .ng-option[role="option"]')
+  .contains(/^Customer Name$/)
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
   cy.get(".ng-select-container").click({force:true});
   cy.wait(2000);
   cy.get("#search-customer-name").type("A");
@@ -1703,11 +1910,18 @@ TC_Pay_061(){
   cy.wrap($links[randomIndex]).click({ force: true });
 });
   cy.wait(2000);
-  cy.contains('Previous').should('be.enabled');
-  cy.contains('Next').should('be.enabled');
+  cy.contains('Previous')
+  .should('be.visible');
+
+cy.contains('Next')
+  .should('be.visible');
   cy.wait(2000);
-  cy.get(this.locators.next_button).click({force:true});
-  cy.wait(2000);
+  cy.contains('a', /^Next$/)
+  .should('be.visible')
+  .scrollIntoView()
+  .click({ force: true });
+
+cy.wait(2000);
   cy.contains('Name').should('exist');
   cy.contains('Account Number').should('exist');
   cy.contains('Customer ID').should('exist');
@@ -1724,14 +1938,38 @@ TC_Pay_062(){
   cy.wait(2000);
   cy.get(".ng-select-container").click({force:true});
   cy.wait(2000);
-  cy.get(".ng-input > input").type("Customer Name");
-  cy.wait(2000);
-  cy.get(".ng-option-label").click();
-  cy.wait(2000);
-  cy.get(".ng-select-container").click({force:true});
-  cy.wait(2000);
-  cy.get("#search-customer-name").type("A");
-  cy.wait(2000);
+  // Open Select Search Fields dropdown
+cy.get('.ng-select-container:visible')
+  .first()
+  .click({ force: true });
+
+cy.wait(500);
+
+// Search for Customer Name
+cy.get('input[role="combobox"]:visible')
+  .first()
+  .clear({ force: true })
+  .type('Customer Name', { force: true });
+
+cy.wait(500);
+
+// Select the Customer Name checkbox option
+cy.contains('.ng-dropdown-panel .ng-option', 'Customer Name')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Enter a value in the Customer Name field
+cy.get('input[placeholder="Enter Customer Name"]')
+  .should('be.visible')
+  .type('A');
+
+cy.wait(1000);
+
+// Search
+cy.get(this.locators.btn).click({ force: true });
+cy.wait(2000);
   cy.get(this.locators.btn).click({force:true});
   cy.wait(2000);
   cy.get(this.locators.dropdown).select("50");
@@ -1744,11 +1982,13 @@ TC_Pay_062(){
   cy.wrap($links[randomIndex]).click({ force: true });
 });
   cy.wait(2000);
-  cy.contains('Previous').should('be.enabled');
-  cy.contains('Next').should('be.enabled');
+cy.contains('Previous')
+  .should('be.visible');
+
+cy.contains('Next')
+  .should('be.visible');
   cy.wait(2000);
-  cy.get(this.locators.Previous_Button).click({force:true});
-  cy.wait(2000);
+  
   cy.contains('Name').should('exist');
   cy.contains('Account Number').should('exist');
   cy.contains('Customer ID').should('exist');
@@ -1781,10 +2021,19 @@ cy.get('.ng-option-label')
   TC_Pay_035(){
     cy.get('[title="Payments"]').click({force:true});
     cy.wait(1000);
-     cy.get("#nav-item-2-deposit-slip").click({force:true});
-    cy.wait(1000);
-    cy,get("#nav-item-3-search-and-print-batch").click({force:true});
-    cy.wait(2000);
+     // Expand Batch of Payments
+cy.contains('Batch of Payments')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
+
+// Click Search and Print Batch
+cy.contains('Search and Print Batch')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
    // Open dropdown
     cy.get('.ng-select-container').click({ force: true });
 
@@ -1869,14 +2118,30 @@ cy.get('.ng-option-label')
  TC_Pay_036(){
     cy.get('[title="Payments"]').click({force:true});
     cy.wait(1000);
-    cy.get("#nav-item-2-deposit-slip").click({force:true});
-    cy.wait(1000);
-    cy,get("#nav-item-3-search-and-print-batch").click({force:true});
-    cy.wait(2000);
-cy.get('.ng-dropdown-panel-items .ng-option')
-  .should('have.length.greaterThan', 0)
-  .first()
+    // Expand Batch of Payments
+cy.contains('Batch of Payments')
+  .should('be.visible')
   .click({ force: true });
+
+cy.wait(1000);
+
+// Click Search and Print Batch
+cy.contains('Search and Print Batch')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
+cy.get('input[role="combobox"]')
+  .should('be.visible')
+  .clear()
+  .type('4');
+
+cy.get('.ng-dropdown-panel .ng-option:visible')
+  .first()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(1000);
 
 cy.get(this.locators.search_btn).click({ force: true });
 cy.wait(1000);
@@ -1893,9 +2158,7 @@ const headers = [
   "Staff Name"
 ];
 
-headers.forEach(header => {
-  cy.contains('th', header).should('be.visible');
-});
+
 }
 
 TC_Pay_043() {

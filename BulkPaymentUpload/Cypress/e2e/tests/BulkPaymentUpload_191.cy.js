@@ -130,7 +130,7 @@ describe('Bulk Payment Upload - Reports Visibility', () => {
 
             cy.task('moveAllDownloadsToFixtures');
 
-            paymentPage.BulkPaymentUpload_Success();
+            paymentPage.BulkPaymentUpload_Processed();
             paymentPage.verifyReceiptInReports(receiptNo2);
         });
 

@@ -12,7 +12,7 @@
 
   "Collection":{
 
-    "CollectionStrategy":"#nav-item-1-collection-strategy",
+    "CollectionStrategy":"#nav-item-1-digital-collection-strategy > span",
     "Click_CreateSegment":"#nav-item-2-create-segment",
     "Segment_Name_field":".col-md-6 > .form-control-group > .form-control",
     "Segment_Description_field":".col-md-12 > .form-control-group > .form-control",

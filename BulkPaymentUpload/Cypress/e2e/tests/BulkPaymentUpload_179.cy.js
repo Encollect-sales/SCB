@@ -132,7 +132,7 @@ describe('Bulk Payment Upload - Transfers with Breakup Amount Equal to Receipt A
 
             cy.task('moveAllDownloadsToFixtures');
 
-            paymentPage.BulkPaymentUpload_Success();
+            paymentPage.BulkPaymentUpload_Processed();
 
         });
 

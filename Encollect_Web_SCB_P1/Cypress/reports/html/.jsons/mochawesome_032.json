@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-26T15:01:52.115Z",
+    "end": "2026-11-26T15:04:52.751Z",
+    "duration": 180636,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "286fa466-65fd-4f2f-9ce6-9af51ce80e9f",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AddStaffPageTest_679.cy.js",
+      "file": "cypress\\e2e\\tests\\AddStaffPageTest_679.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "ab946a02-28b0-44e2-a2ad-749eff544ec0",
+          "title": "Add Staff - Load - User should be able to enter maximum number of accounts that can be allocated in a month to staff user",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Add Staff - TC_ID_679",
+              "fullTitle": "Add Staff - Load - User should be able to enter maximum number of accounts that can be allocated in a month to staff user Add Staff - TC_ID_679",
+              "timedOut": null,
+              "duration": 147236,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.task('getExcelData', '../fixtures/userManagementData.xlsx').then(excelData => {\n    const firstRow = excelData['Sheet1'][0];\n    cy.wait(2000);\n    addStaffPage.Clikonusermanagement(); // Use the method without click\n    addStaffPage.Clikonaddstaff();\n    addStaffPage.fillemployeeID(firstRow.EmployeeID); // Correct method name and pass the argument\n    addStaffPage.fillfirstname(firstRow.FirstName);\n    addStaffPage.filllastname(firstRow.LastName);\n    addStaffPage.fillemailid(firstRow.EmailID);\n    addStaffPage.fillmobilenumber(firstRow.MobileNumber);\n    cy.get(':nth-child(2) > .nav-link').click();\n    cy.wait(2000);\n    addStaffPage.clickOnAdd();\n    cy.wait(2000);\n    addStaffPage.fillDepartment('Agency Backend', 0);\n    addStaffPage.fillDesignation('Agency Backend', 0);\n    addStaffPage.ClikonSOW();\n    cy.wait(2000);\n    addStaffPage.ScopeOfWorkTestPage_01();\n    cy.wait(2000);\n    cy.get(':nth-child(4) > .nav-link').click();\n    cy.wait(2000);\n    cy.get('#walletLimit').type(10000);\n    cy.wait(1000);\n    cy.wait(2000);\n    addStaffPage.clickonbbrm();\n    cy.wait(2000);\n    addStaffPage.fillbasebranch();\n    cy.wait(2000);\n    // addStaffPage.Clickonplaceofwork();\n    // cy.wait(2000);\n    // addStaffPage.fillareanpincode();\n    // cy.wait(2000);\n    // addStaffPage.clickonskill();\n    // cy.wait(2000);\n    // addStaffPage.fillnumberofaccountwithoutType();\n    // cy.wait(2000);\n  });\n});",
+              "err": {},
+              "uuid": "e0d84a1d-d14c-49b9-a497-e3f218825d6b",
+              "parentUUID": "ab946a02-28b0-44e2-a2ad-749eff544ec0",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "e0d84a1d-d14c-49b9-a497-e3f218825d6b"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 147236,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

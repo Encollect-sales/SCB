@@ -28,7 +28,7 @@ describe('Communication - Delete Selected Templates', () => {
         user.password
       );
 
-      communicationPage.CommunicationPage_44();
+      communicationPage.CommunicationPage_43();
 
     });
   });

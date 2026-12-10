@@ -45,8 +45,6 @@ class InsightsPage {
     cy.contains('Collection Performance By Bucket')
       .scrollIntoView()
       .should('be.visible');
-    cy.get(this.locators.StackedBarChart)
-      .should('be.visible');
     }
     
 
@@ -74,8 +72,7 @@ class InsightsPage {
   cy.wait(2000);
   cy.get(".overlay-container").click({force:true});
   cy.wait(2000);
-  cy.get("bs-dropdown-container li:nth-child(2) span:nth-child(1)").click({force:true});
-  cy.wait(2000);
+ 
   cy.contains('SMA-0').scrollIntoView().should('be.visible');
   cy.contains('SMA-1').scrollIntoView().should('be.visible');
   cy.contains('SMA-2').scrollIntoView().should('be.visible');

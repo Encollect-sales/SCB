@@ -5,9 +5,9 @@
     "passes": 0,
     "pending": 0,
     "failures": 1,
-    "start": "2026-09-09T19:44:59.470Z",
-    "end": "2026-09-09T19:46:06.083Z",
-    "duration": 66613,
+    "start": "2026-11-26T14:12:31.817Z",
+    "end": "2026-11-26T14:12:58.599Z",
+    "duration": 26782,
     "testsRegistered": 1,
     "passPercent": 0,
     "pendingPercent": 0,
@@ -18,41 +18,41 @@
   },
   "results": [
     {
-      "uuid": "fe18219f-5551-4696-aee5-95d882335aba",
+      "uuid": "965003ef-183b-4dc4-a7a0-fe4a6c25398b",
       "title": "",
-      "fullFile": "cypress\\e2e\\tests\\AgentEmpanelmentRequestPageTest_638.cy.js",
-      "file": "cypress\\e2e\\tests\\AgentEmpanelmentRequestPageTest_638.cy.js",
+      "fullFile": "cypress\\e2e\\tests\\AddStaffPageTest_661.cy.js",
+      "file": "cypress\\e2e\\tests\\AddStaffPageTest_661.cy.js",
       "beforeHooks": [],
       "afterHooks": [],
       "tests": [],
       "suites": [
         {
-          "uuid": "368f7ede-ac0e-4930-8564-d930828d1804",
-          "title": "Agent Empanelment Request - Create Agent - User will click on save agent profile button only when all mandatory details are not entered then the status will be saved as draft",
+          "uuid": "9bd847d1-531a-46b9-a15e-f3c14196a33b",
+          "title": "Add Staff - Department and Designations - User should be able to add department & designations by selecting department as \"Collections staff backend\" and designation as \"Bank collections backend\"",
           "fullFile": "",
           "file": "",
           "beforeHooks": [],
           "afterHooks": [],
           "tests": [
             {
-              "title": "Agent Empanelment Request - TC_ID_638",
-              "fullTitle": "Agent Empanelment Request - Create Agent - User will click on save agent profile button only when all mandatory details are not entered then the status will be saved as draft Agent Empanelment Request - TC_ID_638",
+              "title": "Add Staff - TC_ID_661",
+              "fullTitle": "Add Staff - Department and Designations - User should be able to add department & designations by selecting department as \"Collections staff backend\" and designation as \"Bank collections backend\" Add Staff - TC_ID_661",
               "timedOut": null,
-              "duration": 48395,
+              "duration": 8130,
               "state": "failed",
               "speed": null,
               "pass": false,
               "fail": true,
               "pending": false,
               "context": null,
-              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  agentemplimentationRequest.AgentEnpalmentRequest638();\n});",
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  cy.task('getExcelData', '../fixtures/userManagementData.xlsx').then(excelData => {\n    const firstRow = excelData['Sheet1'][0];\n    cy.wait(2000);\n    addStaffPage.Clikonusermanagement();\n    addStaffPage.Clikonaddstaff();\n    const employeeId = addStaffPage.fillemployeeID();\n    //addStaffPage.fillemployeeID(firstRow.EmployeeID); \n    addStaffPage.fillfirstname(firstRow.FirstName);\n    addStaffPage.filllastname(firstRow.LastName);\n    addStaffPage.fillemailid(firstRow.EmailID);\n    addStaffPage.fillmobilenumber(firstRow.MobileNumber);\n    cy.wait(2000);\n    addStaffPage.clickondandd();\n    cy.wait(2000);\n    addStaffPage.seleDD61();\n  });\n});",
               "err": {
-                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `button[class='current ng-star-inserted'] span`, but never found it.",
-                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `button[class='current ng-star-inserted'] span`, but never found it.\n    at AgentEmpanelmentRequestPage.AgentEnpalmentRequest638 (webpack:///./cypress/e2e/pages/AgentEmpanelmentRequestPage.js:1451:8)\n    at Context.eval (webpack:///./cypress/e2e/tests/AgentEmpanelmentRequestPageTest_638.cy.js:27:43)",
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#login-company-name`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#login-company-name`, but never found it.\n    at LoginPage.fillcompanyname (webpack:///./cypress/e2e/pages/LoginPage.js:38:5)\n    at LoginPage.login (webpack:///./cypress/e2e/pages/LoginPage.js:94:11)\n    at Context.eval (webpack:///./cypress/e2e/tests/AddStaffPageTest_661.cy.js:24:22)",
                 "diff": null
               },
-              "uuid": "40fd8f42-9472-4e0e-ab93-49912a5c13af",
-              "parentUUID": "368f7ede-ac0e-4930-8564-d930828d1804",
+              "uuid": "c9dc27dc-6c21-40f3-8144-1b1d788948c0",
+              "parentUUID": "9bd847d1-531a-46b9-a15e-f3c14196a33b",
               "isHook": false,
               "skipped": false
             }
@@ -60,11 +60,11 @@
           "suites": [],
           "passes": [],
           "failures": [
-            "40fd8f42-9472-4e0e-ab93-49912a5c13af"
+            "c9dc27dc-6c21-40f3-8144-1b1d788948c0"
           ],
           "pending": [],
           "skipped": [],
-          "duration": 48395,
+          "duration": 8130,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000

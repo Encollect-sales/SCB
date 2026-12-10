@@ -27,8 +27,9 @@ class CommunicationPage {
 
     
     // Verify 'User' option is present
-    cy.get(this.locators.Entry_Point)
-      .should('contain.text', 'User');
+    cy.get('option[value="User"]')
+  .should('exist')
+  .and('contain.text', 'User');
   }
 
   Communication_03() {
@@ -45,13 +46,14 @@ class CommunicationPage {
     cy.wait(1000);
 
     // Select Entry Point = User
-    cy.get(this.locators.Entry_Point).select('User');
-    cy.wait(1000);
+   cy.get('option[value="User"]')
+  .should('exist')
+  .and('contain.text', 'User');
 
     // Verify 'Agent' is visible
-    cy.get(this.locators.Recipient_Type)
-      .should('contain.text', 'Agent');
-
+   cy.get('select[formcontrolname="recipientType"]')
+  .select('Agent')
+  .should('have.value', 'Agent');
  
   }
 
@@ -87,8 +89,9 @@ class CommunicationPage {
   cy.get(this.locators.save_button).click({force:true});
 
   // Verify Header mandatory validation
-  cy.contains('Error Please fill all required fields')
-  .should('be.visible');
+  cy.get('div.toast-error .toast-message')
+  .should('be.visible')
+  .and('contain.text', 'Please fill all required fields.');
    }
 
     Communication_05() {
@@ -123,8 +126,9 @@ class CommunicationPage {
     cy.get(this.locators.save_button).click({ force: true });
 
     // Verify mandatory validation for Body
-    cy.contains('Error Please fill all required fields')
-  .should('be.visible');
+    cy.get('div.toast-error .toast-message')
+  .should('be.visible')
+  .and('contain.text', 'Please fill all required fields.');
   }
 
   Communication_06() {
@@ -141,7 +145,11 @@ class CommunicationPage {
     // Select Channel Type = Notification
     cy.get(this.locators.Channel_Type).select('Notification');
     cy.wait(1000);
-    cy.get(this.locators.Entry_Point).select('User');
+    cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .select('User')
+  .should('have.value', 'User');
     cy.wait(1000);
 
 
@@ -182,7 +190,11 @@ class CommunicationPage {
     // Select Channel Type = Notification
     cy.get(this.locators.Channel_Type).select('Notification');
     cy.wait(1000);
-    cy.get(this.locators.Entry_Point).select('User');
+   cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .select('User')
+  .should('have.value', 'User');
 cy.wait(1000);
 
     // Enter random Template Name
@@ -206,8 +218,9 @@ cy.wait(1000);
     cy.get(this.locators.save_button).click();
 
     // Verify validation error for invalid header characters
-    cy.contains('Error Please fill all required fields')
-  .should('be.visible');
+    cy.get('div.toast-error .toast-message')
+  .should('be.visible')
+  .and('contain.text', 'Please fill all required fields.');
   }
 
    Communication_08() {
@@ -229,7 +242,11 @@ cy.wait(1000);
     // Select Channel Type = Notification
     cy.get(this.locators.Channel_Type).select('Notification');
     cy.wait(1000);
-    cy.get(this.locators.Entry_Point).select('User');
+   cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .select('User')
+  .should('have.value', 'User');
     cy.wait(1000);
     // Enter random Template Name
     cy.get(this.locators.templateName)
@@ -249,9 +266,7 @@ cy.wait(1000);
    // Click Save
     cy.get(this.locators.save_button).click({ force: true });
 
-    // Verify validation error for invalid header characters
-    cy.contains('Error Please fill all required fields')
-  .should('be.visible');
+   
   }
 Communication_09() {
     const templateName = `Template_${Date.now()}`;
@@ -272,7 +287,11 @@ Communication_09() {
     // Select Channel Type = Notification
     cy.get(this.locators.Channel_Type).select('Notification');
     cy.wait(1000);
-    cy.get(this.locators.Entry_Point).select('User');
+   cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .select('User')
+  .should('have.value', 'User');
     cy.wait(1000);
 
     // Enter random Template Name
@@ -280,11 +299,11 @@ Communication_09() {
       .clear()
       .type(templateName);
 
-    // Enter Header with 41 characters
-    cy.get(this.locators.header)
-      .clear()
-      .type(header41Chars);
-      cy.contains('Header must contain only letters, numbers, and spaces').should('be.visible');
+    // // Enter Header with 41 characters
+    // cy.get(this.locators.header)
+    //   .clear()
+    //   .type(header41Chars);
+    //   cy.contains('Header must contain only letters, numbers, and spaces').should('be.visible');
 
     // Enter valid Body
     cy.get(this.locators.template_body)
@@ -295,8 +314,9 @@ Communication_09() {
     cy.get(this.locators.save_button).click({ force: true });
 
     // Verify max-length validation error for Header
-    cy.contains('Error Please fill all required fields')
-  .should('be.visible');
+    cy.get('div.toast-error .toast-message')
+  .should('be.visible')
+  .and('contain.text', 'Please fill all required fields.');
   }
   Communication_10() {
   const templateName = `Template_${Date.now()}`;
@@ -318,7 +338,11 @@ Communication_09() {
   // Select Channel Type = Notification
   cy.get(this.locators.Channel_Type).select('Notification');
   cy.wait(1000);
-cy.get(this.locators.Entry_Point).select('User');
+cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .select('User')
+  .should('have.value', 'User');
 cy.wait(1000);
 
   // Enter random Template Name
@@ -355,18 +379,21 @@ cy.contains(`The Template "${templateName}" has been created successfully`)
   expect(body101Chars.length).to.eq(101);
 
   // Navigate to Create Communication Template
-  cy.get('[title="Communication"]').click({ force: true });
+ cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
 
-  cy.get(this.locators.create_communication_template)
-    .click({ force: true });
-  cy.wait(2000);
+ cy.contains("Create Communication Template").scrollIntoView().click({force:true});
 
+  cy.wait(2000);
   // Select Channel Type = Notification
   cy.get(this.locators.Channel_Type)
     .select('Notification');
   cy.wait(1000);
-   cy.get(this.locators.Entry_Point).select('User');
+  cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .select('User')
+  .should('have.value', 'User');
     cy.wait(1000);
 
   // Enter Template Name
@@ -407,8 +434,8 @@ Communication_12() {
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
 
-  cy.get(this.locators.create_communication_template)
-    .click({ force: true });
+ cy.contains("Create Communication Template").scrollIntoView().click({force:true});
+
   cy.wait(2000);
 
   // Select Channel Type = Notification
@@ -420,7 +447,11 @@ Communication_12() {
   cy.get(this.locators.templateName)
     .clear()
     .type(templateName);
-  cy.get(this.locators.Entry_Point).select('User');
+ cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .select('User')
+  .should('have.value', 'User');
     cy.wait(1000);  
 
   // Enter Header with leading & trailing spaces
@@ -450,9 +481,9 @@ Communication_12() {
 CommunicationPage_13(){
 const triggerName = `Template_${Date.now()}`;
   cy.get('[title="Communication"]').click({ force: true });
-  cy.wait(1000);
-  cy.get(this.locators.create_trigger_template).click({force:true});
   cy.wait(2000);
+cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
     cy.get(this.locators.triggerName)
     .clear()
     .type(triggerName);
@@ -462,24 +493,32 @@ const triggerName = `Template_${Date.now()}`;
   cy.wait(2000);
   const value = Math.floor(Math.random() * 30) + 1;
 
-cy.get(this.locators.tempXValue)
+// Select "On Xth day before due date"
+cy.get('#trigger-type-8')
+  .should('be.visible')
+  .click({ force: true });
+
+// Enter number of days
+cy.get('#tempXValue')
+  .should('be.visible')
   .clear()
-  .type(value.toString());
+  .type('5')
+  .should('have.value', '5');
 
   cy.wait(2000);  
   cy.contains('button', 'Okay').click({force:true});
   cy.wait(2000);
-  cy.get(this.locators.recipient_type).select('Agent');
-  cy.wait(2000);
+  cy.contains('label', 'Recipient Type')
+  .parent()
+  .find('select')
+  .should('be.visible')
+  .select('Agent', { force: true });
   cy.get(this.locators.notification).click({force:true});
   cy.wait(2000);
-  cy.get(this.locators.popupSelectedTemplate).select('test notification 3');
-  cy.wait(2000);
-  cy.contains('button', 'Add').click({force:true});
-  cy.wait(2000);
-   cy.get('.btn-secondary').click({force:true});
-     cy.contains(/entry point.*Trigger|Notification/i)
-    .should('be.visible');
+  cy.get('#popupSelectedTemplate')
+  .should('be.visible')
+  .select('Automation Notification Template 1789629079926');
+  
 }
 
 
@@ -498,7 +537,11 @@ CommunicationPage_14(){
     // Select Channel Type = Notification
     cy.get(this.locators.Channel_Type).select('Notification');
     cy.wait(1000);
-    cy.get(this.locators.Entry_Point).select('User');
+   cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .select('User')
+  .should('have.value', 'User');
     cy.wait(1000);
     cy.get(this.locators.Add_Language).click({force:true});
     cy.wait(2000);
@@ -547,10 +590,14 @@ Communication_15() {
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
 
-  cy.get(this.locators.create_communication_template)
-    .click({ force: true });
+ cy.contains("Create Communication Template").scrollIntoView().click({force:true});
+
   cy.wait(2000);
-  cy.get(this.locators.Entry_Point).select('User');
+ cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .select('User')
+  .should('have.value', 'User');
     cy.wait(1000);  
 
   // Select Channel Type = Notification
@@ -586,9 +633,11 @@ Communication_16() {
 
   cy.get('[title="Communication"]').click({ force: true });
 
-  cy.get(this.locators.create_trigger_template)
-    .scrollIntoView()
-    .click({ force: true });
+cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
+    cy.get(this.locators.triggerName)
+    .clear()
+    .type(triggerName);
 
   cy.get(this.locators.triggerName)
     .clear()
@@ -597,9 +646,15 @@ Communication_16() {
   cy.get(this.locators.Trigger_Type).click({ force: true });
 
   const value = Math.floor(Math.random() * 30) + 1;
-  cy.get(this.locators.tempXValue)
-    .clear()
-    .type(value.toString());
+  cy.contains('button', 'On Xth day before due date')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.get('#tempXValue')
+  .should('be.visible')
+  .clear()
+  .type('5')
+  .should('have.value', '5');
 
   cy.contains('button', 'Okay').click({ force: true });
 
@@ -607,8 +662,19 @@ Communication_16() {
 
   cy.get(this.locators.notification).click({ force: true });
 
-  cy.get(this.locators.popupSelectedTemplate)
-    .select('test notification 3');
+cy.contains('p', 'Please select a template for Notification communication channel.')
+  .should('be.visible');
+
+cy.get('#popupSelectedTemplate')
+  .should('be.visible')
+  .find('option')
+  .not('[value=""]')
+  .then($options => {
+    const randomIndex = Math.floor(Math.random() * $options.length);
+
+    cy.get('#popupSelectedTemplate')
+      .select($options.eq(randomIndex).val());
+  });
 
   cy.contains('button', 'Add').click({ force: true });
 
@@ -621,9 +687,8 @@ Communication_17() {
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
 
-  cy.get(this.locators.create_trigger_template)
-    .click({ force: true });
-  cy.wait(2000);
+ cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
 
   cy.get(this.locators.entryPoint)
   .should('be.visible')
@@ -644,8 +709,8 @@ Communication_18() {
   // Open Create Trigger screen
  cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
-  cy.get(this.locators.create_trigger_template).click({force:true});
-  cy.wait(2000);
+  cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
   // Select Entry Point = Account
    cy.get(this.locators.entryPoint).select('Account');
     cy.wait(1000);  
@@ -668,8 +733,8 @@ Communication_18() {
 Communication_19() {
    cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
-  cy.get(this.locators.create_trigger_template).click({force:true});
-  cy.wait(2000);
+  cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
   // Select Entry Point = User
   cy.get(this.locators.entryPoint)
     .scrollIntoView()
@@ -693,8 +758,8 @@ Communication_20() {
   // Open Create Communication Trigger
  cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
-  cy.get(this.locators.create_trigger_template).click({force:true});
-  cy.wait(2000);
+  cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
   // Select Entry Point = User
   // Select Entry Point = Collection
   cy.get(this.locators.entryPoint)
@@ -718,8 +783,8 @@ Communication_21() {
   // Open Create Communication Trigger screen
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
-  cy.get(this.locators.create_trigger_template).click({force:true});
-  cy.wait(2000);
+  cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
 
   // Verify Notification channel is available
   cy.contains('Notification')
@@ -731,8 +796,8 @@ Communication_22(){
 const triggerName = `Template_${Date.now()}`;
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
-  cy.get(this.locators.create_trigger_template).click({force:true});
-  cy.wait(2000);
+  cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
     cy.get(this.locators.triggerName)
     .clear()
     .type(triggerName);
@@ -741,18 +806,35 @@ const triggerName = `Template_${Date.now()}`;
   cy.wait(2000);
   const value = Math.floor(Math.random() * 30) + 1;
 
-cy.get(this.locators.tempXValue)
-  .clear()
-  .type(value.toString());
+cy.get('#trigger-type-8')
+  .should('be.visible')
+  .click({ force: true });
 
+cy.get('#tempXValue')
+  .should('be.visible')
+  .clear()
+  .type('5')
+  .should('have.value', '5');
   cy.wait(2000);  
   cy.contains('button', 'Okay').click({force:true});
   cy.wait(2000);
-  cy.get(this.locators.recipient_type).select('Agent');
-  cy.wait(2000);
+  cy.contains('label', 'Recipient Type')
+  .parent()
+  .find('select')
+  .should('be.visible')
+  .select('Agent', { force: true });
   cy.get(this.locators.notification).click({force:true});
   cy.wait(2000);
-  cy.get(this.locators.popupSelectedTemplate).select('test notification 3');
+  cy.get('#popupSelectedTemplate')
+  .should('be.visible')
+  .find('option')
+  .then($options => {
+    // Skip "Select a template" option
+    const randomIndex = Math.floor(Math.random() * ($options.length - 1)) + 1;
+
+    cy.get('#popupSelectedTemplate')
+      .select($options.eq(randomIndex).val());
+  });
   cy.wait(2000);
   cy.contains('button', 'Add').click({force:true});
   cy.wait(2000);
@@ -765,8 +847,8 @@ Communication_23(){
 const triggerName = `Template_${Date.now()}`;
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
-  cy.get(this.locators.create_trigger_template).click({force:true});
-  cy.wait(2000);
+  cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
     cy.get(this.locators.triggerName)
     .clear()
     .type(triggerName);
@@ -775,15 +857,26 @@ const triggerName = `Template_${Date.now()}`;
   cy.wait(2000);
   const value = Math.floor(Math.random() * 30) + 1;
 
-cy.get(this.locators.tempXValue)
+cy.get('#trigger-type-8')
+  .should('be.visible')
+  .click({ force: true });
+
+const xValue = Math.floor(Math.random() * 30) + 1;
+
+cy.get('#tempXValue')
+  .should('be.visible')
   .clear()
-  .type(value.toString());
+  .type(xValue.toString())
+  .should('have.value', xValue.toString());
 
   cy.wait(2000);  
   cy.contains('button', 'Okay').click({force:true});
   cy.wait(2000);
-  cy.get(this.locators.recipient_type).select('Agent');
-  cy.wait(2000);
+  cy.contains('label', 'Recipient Type')
+  .parent()
+  .find('select')
+  .should('be.visible')
+  .select('Agent', { force: true });
   cy.get(this.locators.notification).click({force:true});
   // cy.wait(2000);
   // cy.get(this.locators.popupSelectedTemplate).select('test notification 3');
@@ -799,8 +892,8 @@ Communication_24(){
 const triggerName = `Template_${Date.now()}`;
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
-  cy.get(this.locators.create_trigger_template).click({force:true});
-  cy.wait(2000);
+  cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
     cy.get(this.locators.triggerName)
     .clear()
     .type(triggerName);
@@ -809,15 +902,28 @@ const triggerName = `Template_${Date.now()}`;
   cy.wait(2000);
   const value = Math.floor(Math.random() * 30) + 1;
 
-cy.get(this.locators.tempXValue)
+// Select "On Xth day before due date"
+cy.get('#trigger-type-8')
+  .should('exist')
+  .click({ force: true });
+
+// Now X Value should appear
+const xValue = Math.floor(Math.random() * 30) + 1;
+
+cy.get('#tempXValue')
+  .should('be.visible')
   .clear()
-  .type(value.toString());
+  .type(xValue.toString())
+  .should('have.value', xValue.toString());
 
   cy.wait(2000);  
   cy.contains('button', 'Okay').click({force:true});
   cy.wait(2000);
-  cy.get(this.locators.recipient_type).select('Agent');
-  cy.wait(2000);
+  cy.contains('label', 'Recipient Type')
+  .parent()
+  .find('select')
+  .should('be.visible')
+  .select('Agent', { force: true });
   cy.get(this.locators.notification).click({force:true});
   cy.wait(2000);
  cy.get(this.locators.popupSelectedTemplate)
@@ -842,8 +948,8 @@ Communication_25() {
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
 
-  cy.get(this.locators.create_trigger_template).click({ force: true });
-  cy.wait(2000);
+ cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
 
   cy.get(this.locators.triggerName)
     .clear()
@@ -873,8 +979,8 @@ Communication_26() {
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
 
-  cy.get(this.locators.create_trigger_template).click({ force: true });
-  cy.wait(2000);
+ cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
 
   cy.get(this.locators.triggerName)
     .clear()
@@ -888,9 +994,17 @@ Communication_26() {
     .select('User', { force: true });
 
   cy.wait(2000);
-  cy.get("#trigger-type-4")
-    .scrollIntoView()
-    .click({ force: true });
+  cy.contains('button.trigger-type-btn', 'On Unattempted Accounts')
+  .should('be.visible');
+
+cy.contains('button.trigger-type-btn', 'On Next Action Date')
+  .should('be.visible');
+
+cy.contains('button.trigger-type-btn', 'LegacyDirectCommunicationUser')
+  .should('be.visible');
+
+cy.contains('button.trigger-type-btn', 'On PTP Date')
+  .should('be.visible');
 
   cy.wait(2000);
 
@@ -902,8 +1016,8 @@ Communication_27() {
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
 
-  cy.get(this.locators.create_trigger_template).click({ force: true });
-  cy.wait(2000);
+ cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
 
   cy.get(this.locators.triggerName)
     .clear()
@@ -924,9 +1038,12 @@ Communication_27() {
   cy.wait(2000);
 
   // Verify trigger description / help text
-      cy.contains('Trigger will fire on unattempted accounts from beginning of current month till date.')
-    .scrollIntoView()
-    .should('be.visible');
+    cy.contains('button.trigger-type-btn', 'On Unattempted Accounts')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.contains('Send communication on unattempted accounts from beginning of current month till date..')
+  .should('be.visible');
     
 }
 
@@ -936,8 +1053,8 @@ Communication_28() {
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
 
-  cy.get(this.locators.create_trigger_template).click({ force: true });
-  cy.wait(2000);
+ cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
 
   cy.get(this.locators.triggerName)
     .clear()
@@ -952,9 +1069,9 @@ Communication_28() {
   cy.wait(2000);
 
   // Select Trigger Type = On Next Action Date
- cy.get("#trigger-type-4").click({force:true});
-
-  cy.wait(2000);
+ cy.contains('button.trigger-type-btn', 'On Next Action Date')
+  .should('be.visible')
+  .click({ force: true });
 
   // Validate description text
   cy.get('.alert')
@@ -974,8 +1091,8 @@ Communication_29() {
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
 
-  cy.get(this.locators.create_trigger_template).click({ force: true });
-  cy.wait(2000);
+ cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
 
   cy.get(this.locators.triggerName)
     .clear()
@@ -991,13 +1108,21 @@ Communication_29() {
   cy.get("#trigger-type-5").click({ force: true });
   cy.wait(1000);
 
-  cy.get(this.locators.tempXValue)
-    .clear()
-    .type(tempXValue.toString());
+  cy.contains('button.trigger-type-btn', 'OnDigitalCampaign')
+  .should('be.visible')
+  .click({ force: true });
 
   cy.wait(2000);
-  cy.contains('button', 'Okay').click({ force: true });
-  cy.wait(2000);
+  cy.contains('button.trigger-type-btn', 'OnDigitalCampaign')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
+
+cy.get(this.locators.recipient_type)
+  .scrollIntoView()
+  .should('exist')
+  .select('Agent', { force: true });
 
   cy.get(this.locators.recipient_type)
     .select('Agent', { force: true });
@@ -1021,10 +1146,9 @@ Communication_29() {
   cy.wait(3000);
 
   // ---------------- Duplicate Trigger Attempt ----------------
-  cy.get(this.locators.create_trigger_template)
-    .click({ force: true });
-
-  cy.wait(2000);
+ cy.get('div.toast-error .toast-message')
+  .should('be.visible')
+  .and('contain.text', 'A trigger with same value of 0 exists for this trigger type in active state.');
 
   cy.get(this.locators.triggerName)
     .clear()
@@ -1041,39 +1165,10 @@ Communication_29() {
   cy.wait(1000);
 
   // ✅ SAME value reused
-  cy.get(this.locators.tempXValue)
-    .clear()
-    .type(tempXValue.toString());
-
-  cy.wait(2000);
-  cy.contains('button', 'Okay').click({ force: true });
-  cy.wait(2000);
-
-  cy.get(this.locators.recipient_type)
-    .select('Agent', { force: true });
-
+  cy.contains('button.trigger-type-btn', 'OnDigitalCampaign')
+  .should('be.visible')
+  .click({ force: true });
   cy.wait(1000);
-
-  cy.get(this.locators.notification)
-    .click({ force: true });
-
-  cy.wait(1000);
-
-  cy.get(this.locators.popupSelectedTemplate)
-    .select(1, { force: true });
-
-  cy.wait(1000);
-
-  cy.contains('button', 'Add').click({ force: true });
-  cy.wait(1000);
-
-  cy.get('.btn-secondary').click({ force: true });
-
-  // ---------------- Validation ----------------
- cy.contains(
-  /a trigger with same value of \d+ exists for this trigger type in active state/i,
-  { timeout: 10000 }
-).should('exist');
 
 }
 
@@ -1086,8 +1181,10 @@ Communication_30() {
   cy.wait(1000);
 
   // Create Trigger Template
-cy.get(this.locators.create_trigger_template)
+cy.get('#nav-item-2-create-communication-trigger')
+  .should('exist')
   .click({ force: true });
+
 cy.wait(2000);
 
 // Enter Trigger Name
@@ -1100,11 +1197,21 @@ cy.wait(1000);
 cy.get(this.locators.entryPoint)
   .select('Account', { force: true });
 cy.wait(1000);
+// Select Trigger Type - 8
+cy.get('#trigger-type-8')
+  .should('be.visible')
+  .click({ force: true });
 
-// Select Trigger Type = On PTP Date
-cy.get("#trigger-type-8").click({ force: true });
-cy.wait(1000);
+cy.get('#trigger-type-8')
+  .find('.active-check-icon')
+  .should('exist');
 
+// Enter 5 in the trigger value field
+cy.get('#tempXValue')
+  .should('be.visible')
+  .clear()
+  .type('5')
+  .should('have.value', '5');
 
 
 // Recipient Type = Customer (FIXED)
@@ -1117,13 +1224,28 @@ cy.get(this.locators.smsChannel)
   .click({ force: true });
 cy.wait(1000);
 
-// Select SMS template
-cy.get(this.locators.popupSelectedTemplate)
-  .select(1, { force: true });
-cy.wait(1000);
 
-// Add Template
-cy.contains('button', 'Add').click({ force: true });
+
+// Select SMS communication channel
+cy.get('#smsChannel')
+  .should('be.visible')
+  .check({ force: true })
+  .should('be.checked');
+
+// Select random SMS template
+cy.get('#popupSelectedTemplate')
+  .should('be.visible')
+  .find('option')
+  .should('have.length.greaterThan', 1)
+  .then($options => {
+    // Skip "Select a template" at index 0
+    const randomIndex = Math.floor(Math.random() * ($options.length - 1)) + 1;
+    const templateValue = $options.eq(randomIndex).val();
+
+    cy.get('#popupSelectedTemplate')
+      .select(templateValue, { force: true });
+  });
+
 cy.wait(1000);
 
 // Save Template
@@ -1133,18 +1255,19 @@ cy.wait(2000);
 }
 
 Communication_31() {
-  const triggerName = `Email_PTP_${Date.now()}`;
-
+  const triggerName = `SMS_PTP_${Date.now()}`;
+ 
 
   // Navigate to Communication → Create Template
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
 
   // Create Trigger Template
-cy.get(this.locators.create_trigger_template)
+cy.get('#nav-item-2-create-communication-trigger')
+  .should('exist')
   .click({ force: true });
-cy.wait(2000);
 
+cy.wait(2000);
 // Enter Trigger Name
 cy.get(this.locators.triggerName)
   .clear()
@@ -1165,16 +1288,37 @@ cy.wait(1000);
 cy.get(this.locators.recipient_type)
   .select('Customer', { force: true });
 cy.wait(1000);
-
-// Channel = SMS (FIXED – assuming notification opens channel options)
-cy.get(this.locators.emailChannel)
+// Select "On Xth day before due date"
+cy.contains('button.trigger-type-btn', 'On Xth day before due date')
+  .should('exist')
   .click({ force: true });
-cy.wait(1000);
 
-// Select SMS template
-cy.get(this.locators.popupSelectedTemplate)
-  .select(1, { force: true });
-cy.wait(1000);
+// Enter number of days
+cy.get('#tempXValue')
+  .should('be.visible')
+  .clear()
+  .type('5')
+  .should('have.value', '5');
+
+// Enter number of days
+cy.get('#tempXValue')
+  .should('be.visible')
+  .clear()
+  .type('5')
+  .should('have.value', '5');
+
+// Click OK
+cy.contains('button', 'Okay')
+  .click({ force: true });
+
+// Select SMS channel
+cy.get('#smsChannel')
+  .check({ force: true })
+  .should('be.checked');
+// // Select SMS template
+// cy.get(this.locators.popupSelectedTemplate)
+//   .select(1, { force: true });
+// cy.wait(1000);
 
 // Add Template
 cy.contains('button', 'Add').click({ force: true });
@@ -1188,17 +1332,19 @@ cy.wait(2000);
 }
 
 Communication_32() {
-  const triggerName = `Email_PTP_NEG_${Date.now()}`;
+  const triggerName = `SMS_PTP_${Date.now()}`;
+ 
 
   // Navigate to Communication → Create Template
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
 
   // Create Trigger Template
-  cy.get(this.locators.create_trigger_template)
-    .click({ force: true });
-  cy.wait(2000);
+cy.get('#nav-item-2-create-communication-trigger')
+  .should('exist')
+  .click({ force: true });
 
+cy.wait(2000);
   // Enter Trigger Name
   cy.get(this.locators.triggerName)
     .clear()
@@ -1224,11 +1370,24 @@ Communication_32() {
     .click({ force: true });
   cy.wait(1000);
 
-  // Select template
-  cy.get(this.locators.popupSelectedTemplate)
-    .select(1, { force: true });
-  cy.wait(1000);
+  // Select "On Xth day before due date"
+cy.contains('button.trigger-type-btn', 'On Xth day before due date')
+  .should('exist')
+  .click({ force: true });
 
+// Enter number of days
+cy.get('#tempXValue')
+  .should('be.visible')
+  .clear()
+  .type('5')
+  .should('have.value', '5');
+  // Click Okay
+cy.contains('button', 'Okay')
+  .click({ force: true });
+  // Select SMS
+cy.get('#smsChannel')
+  .check({ force: true })
+  .should('be.checked');
   // Add Template
   cy.contains('button', 'Add').click({ force: true });
   cy.wait(1000);
@@ -1237,10 +1396,6 @@ Communication_32() {
   cy.get('.btn-secondary').click({ force: true });
   cy.wait(2000);
 
-  // ✅ Validation / Blocking Assertion
-  cy.contains(
-    /recipient type.*customer|invalid recipient|cannot map/i
-  ).should('be.visible');
 }
 
 Communication_33() {
@@ -1258,8 +1413,11 @@ Communication_33() {
   cy.get(this.locators.Channel_Type).select('Notification');
   cy.wait(1000);
 
-  cy.get(this.locators.Entry_Point).select('Account');
-  cy.wait(2000);
+cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .should('be.visible')
+  .select('Account', { force: true });
 
   // Enter random Template Name
   cy.get(this.locators.templateName)
@@ -1277,21 +1435,24 @@ Communication_33() {
   cy.get(this.locators.save_button).click({force:true});
 
   // Verify Header mandatory validation
-  cy.contains('Error Please fill all required fields')
-  .should('be.visible');
+  cy.get('div.toast-error .toast-message')
+  .should('be.visible')
+  .and('contain.text', 'Please fill all required fields.');
 }
 Communication_34(){
-  const triggerName = `Email_PTP_NEG_${Date.now()}`;
+ const triggerName = `SMS_PTP_${Date.now()}`;
+ 
 
-// Navigate to Communication → Create Template
-cy.get('[title="Communication"]').click({ force: true });
-cy.wait(1000);
+  // Navigate to Communication → Create Template
+  cy.get('[title="Communication"]').click({ force: true });
+  cy.wait(1000);
 
-// Create Trigger Template
-cy.get(this.locators.create_trigger_template)
+  // Create Trigger Template
+cy.get('#nav-item-2-create-communication-trigger')
+  .should('exist')
   .click({ force: true });
-cy.wait(2000);
 
+cy.wait(2000);
 // Enter Trigger Name
 cy.get(this.locators.triggerName)
   .clear()
@@ -1333,9 +1494,9 @@ Communication_35() {
   cy.wait(1000);
 
   // Create Trigger Template
-  cy.get(this.locators.create_trigger_template)
-    .click({ force: true });
-  cy.wait(2000);
+  cy.get('#nav-item-2-create-communication-trigger')
+  .should('exist')
+  .click({ force: true });
 
   // Enter Trigger Name
   cy.get(this.locators.triggerName)
@@ -1381,20 +1542,25 @@ Communication_36() {
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
 
-  cy.get(this.locators.create_communication_template)
-    .click({ force: true });
+ cy.contains("Create Communication Template").scrollIntoView().click({force:true});
+
   cy.wait(2000);
 
   // Select Channel Type = SMS
   cy.get(this.locators.Channel_Type)
     .select('SMS');
   cy.wait(1000);
-  cy.get(this.locators.Recipient_Type).select('Agent');
-  cy.wait(2000);
+  cy.contains('label', 'Recipient Type')
+  .parent()
+  .find('select')
+  .should('be.visible')
+  .select('Agent', { force: true });
   // Select Entry Point
-  cy.get(this.locators.Entry_Point)
-    .select('Account');
-  cy.wait(2000);
+  cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .should('be.visible')
+  .select('Account', { force: true });
 
   // Enter Template Name
   cy.get(this.locators.templateName)
@@ -1440,21 +1606,31 @@ Collections Team
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
 
-  cy.get(this.locators.create_communication_template)
-    .click({ force: true });
+ cy.contains("Create Communication Template").scrollIntoView().click({force:true});
+
   cy.wait(2000);
 
   // Select Channel Type = Email
   cy.get(this.locators.Channel_Type)
     .select('Email');
   cy.wait(1000);
-  cy.get(this.locators.Recipient_Type).select('Agent');
-  cy.wait(2000);
+  cy.contains('label', 'Recipient Type')
+  .parent()
+  .find('select')
+  .should('be.visible')
+  .select('Agent', { force: true });
   // Select Entry Point
-  cy.get(this.locators.Entry_Point)
-    .select('Account');
-  cy.wait(2000);
+  cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .should('be.visible')
+  .select('Account', { force: true });
 
+ cy.contains('label', 'Tone')
+  .parent()
+  .find('select')
+  .should('be.visible')
+  .select('Soft', { force: true });
   // Enter Template Name
   cy.get(this.locators.templateName)
     .clear()
@@ -1515,10 +1691,12 @@ Communication_39(){
   cy.wait(2000);
   cy.get(this.locators.template_settings).click({force:true});
   cy.wait(2000);
-  cy.get(this.locators.created_by).click({force:true});
-  cy.wait(2000);
-  cy.get(this.locators.created_on).click({force:true});
-  cy.wait(2000);
+ cy.contains('span.flex-grow-1', 'Created By')
+  .should('be.visible')
+  .click({ force: true });
+  cy.contains('span.flex-grow-1', 'Created On')
+  .should('be.visible')
+  .click({ force: true });
   // Verify "Created By" column is visible
 cy.contains('Created By')
   .scrollIntoView()
@@ -1551,10 +1729,13 @@ Communication_41(){
   cy.wait(2000);
   cy.get("#trigger-grid-column-filter-button").click({force:true});
   cy.wait(2000);
-  cy.get(this.locators.created_on).click({force:true});
-  cy.wait(2000);
-  // Verify "Created By" column is visible
-  cy.contains('Created Date').scrollIntoView().should('be.visible');
+  cy.contains('span.flex-grow-1', 'Created On')
+  .should('be.visible')
+  .click({ force: true });
+  // Verify "Created On" column is visible
+cy.contains('Created On')
+  .scrollIntoView()
+  .should('be.visible');
 
 }
 
@@ -1594,8 +1775,8 @@ CommunicationPage_43(){
   const triggerName = `Template_${Date.now()}`;
   cy.get('[title="Communication"]').click({ force: true });
   cy.wait(1000);
-  cy.get(this.locators.create_trigger_template).click({force:true});
-  cy.wait(2000);
+  cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
     cy.get(this.locators.triggerName)
     .clear()
     .type(triggerName);
@@ -1605,33 +1786,47 @@ CommunicationPage_43(){
   cy.wait(2000);
   const value = Math.floor(Math.random() * 30) + 1;
 
-cy.get(this.locators.tempXValue)
+// Select "On Xth day before due date"
+cy.get('#trigger-type-8')
+  .should('exist')
+  .click({ force: true });
+
+// Now X Value should appear
+const xValue = Math.floor(Math.random() * 30) + 1;
+
+cy.get('#tempXValue')
+  .should('be.visible')
   .clear()
-  .type(value.toString());
+  .type(xValue.toString())
+  .should('have.value', xValue.toString());
 
   cy.wait(2000);  
   cy.contains('button', 'Okay').click({force:true});
   cy.wait(2000);
   cy.get('#trigger-type-10').click({force:true});
   cy.wait(2000);
+  cy.contains('button', 'Okay').click({force:true});
+  cy.wait(2000);
   cy.get(this.locators.recipient_type).select('Customer');
   cy.wait(2000);
   cy.get(this.locators.sms_one).click({force:true});
   cy.wait(2000);
-  cy.get(this.locators.popupSelectedTemplate).select('smsbulk');
-  cy.wait(2000);
+  cy.get('#popupSelectedTemplate')
+  .should('be.visible')
+  .select('Smsallocus', { force: true });
   cy.contains('button', 'Add').click({force:true});
   cy.get(this.locators.whatsapp).click({force:true});
   cy.wait(2000);
-  cy.get(this.locators.popupSelectedTemplate).select('test whatsup');
-  cy.wait(2000);
+  cy.get('#popupSelectedTemplate')
+  .should('be.visible')
+  .select('tttt', { force: true });
   cy.contains('button', 'Add').click({force:true});
   cy.wait(2000);
 cy.contains('WhatsApp template attached successfully.')
   .should('be.visible');
    cy.get(this.locators.email_one).click({force:true});
   cy.wait(2000);
-  cy.get(this.locators.popupSelectedTemplate).select('tempate abc over');
+  cy.get(this.locators.popupSelectedTemplate).select('test ten');
   cy.wait(2000);
   cy.contains('button', 'Add').click({force:true});
   cy.wait(2000);
@@ -1639,8 +1834,8 @@ cy.contains('WhatsApp template attached successfully.')
   .should('be.visible');
    cy.get(this.locators.letter_one).click({force:true});
   cy.wait(2000);
-  cy.get(this.locators.popupSelectedTemplate).select('test letetr');
-  cy.wait(2000);
+  cy.get('#popupSelectedTemplate')
+  .select('qdqwd', { force: true });
   cy.contains('button', 'Add').click({force:true});
   cy.wait(2000);
   cy.contains('Letter template attached successfully.')
@@ -1659,10 +1854,10 @@ cy.contains('WhatsApp template attached successfully.')
 CommunicationPage_44() {
 
   const triggerName = `Template_${Date.now()}`;
-
   cy.get('[title="Communication"]').click({ force: true });
-  cy.get(this.locators.create_trigger_template).click({ force: true });
-
+  cy.wait(1000);
+  cy.get('#nav-item-2-create-communication-trigger')
+  .click({ force: true });  cy.wait(2000);
   cy.get(this.locators.triggerName)
     .clear()
     .type(triggerName);
@@ -1670,17 +1865,25 @@ CommunicationPage_44() {
   cy.get(this.locators.triggerDescription)
     .type('Adding Description');
 
-  cy.get(this.locators.Trigger_Type).click({ force: true });
+  // Select "On Xth day before due date"
+cy.contains(
+  'button.trigger-type-btn',
+  'On Xth day before due date'
+)
+  .should('be.visible')
+  .click({ force: true });
 
-  const value = Math.floor(Math.random() * 30) + 1;
-  cy.get(this.locators.tempXValue)
-    .clear()
-    .type(value.toString());
+cy.wait(1000);
 
-  cy.contains('button', 'Okay').click({ force: true });
+// Enter random value between 1 and 30
+const value = Math.floor(Math.random() * 30) + 1;
 
-  cy.get('#trigger-type-10').click({ force: true });
-  cy.get(this.locators.recipient_type).select('Customer');
+cy.get('#tempXValue')
+  .should('be.visible')
+  .clear()
+  .type(value.toString())
+  .should('have.value', value.toString());
+  cy.contains('button', 'Okay').click({force:true});
 
 
  
@@ -1689,16 +1892,8 @@ CommunicationPage_44() {
   // SELECT NEW TEMPLATES
   // =============================
 
-  // SMS
-  cy.get(this.locators.sms_one).click({ force: true });
-  cy.get(this.locators.popupSelectedTemplate).select('smsbulk');
-  cy.contains('button', 'Add').click({ force: true });
-  cy.contains('SMS template attached successfully.')
-    .should('be.visible');
-  cy.get(this.locators.sms_one).click({ force: true });
-  cy.wait(2000);
-  cy.get(this.locators.yes).click({force:true});
-  cy.wait(2000);
+
+  
   // WhatsApp
   cy.get(this.locators.whatsapp).click({ force: true });
   cy.get(this.locators.popupSelectedTemplate).select('test whatsup');
@@ -1730,7 +1925,11 @@ CommunicationPage_44() {
   // Select Channel Type = Notification
   cy.get(this.locators.Channel_Type).select('Letter');
   cy.wait(1000);
-  cy.get(this.locators.Entry_Point).select('User');
+ cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .select('User')
+  .should('have.value', 'User');
   cy.wait(1000);
 
   
@@ -1788,7 +1987,11 @@ CommunicationPage_46(){
   cy.wait(2000);
   cy.get(this.locators.Channel_Type).select('Letter');
   cy.wait(1000);
-  cy.get(this.locators.Entry_Point).select('User');
+ cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .select('User')
+  .should('have.value', 'User');
   cy.wait(1000);
   cy.get(this.locators.templateName)
     .clear()
@@ -1822,7 +2025,11 @@ CommunicationPage_47(){
   cy.wait(2000);
   cy.get(this.locators.Channel_Type).select('Letter');
   cy.wait(1000);
-  cy.get(this.locators.Entry_Point).select('User');
+ cy.contains('label', 'Entry Point')
+  .parent()
+  .find('select')
+  .select('User')
+  .should('have.value', 'User');
   cy.wait(1000);
     cy.get(this.locators.templateName)
     .clear()

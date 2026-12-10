@@ -117,7 +117,7 @@ cy.get('thead').should('contain.text','Reached');
 }
 
 verifyRunsDrillDown(){
-cy.get('tbody tr',{timeout:15000}).should('have.length.greaterThan',0);
+cy.get('tbody tr',{timeout:18000}).should('have.length.greaterThan',0);
 cy.wait(2000);
 cy.get(':nth-child(1) > :nth-child(2) > .count-btn').scrollIntoView().click({force:true});
 cy.wait(2000);
@@ -127,7 +127,9 @@ cy.contains('End',{timeout:10000}).scrollIntoView().should('be.visible');
 }
 
 verifySingleRunNoDrillDown(){
+cy.wait(2000);
 cy.get('tbody tr',{timeout:15000}).should('have.length.greaterThan',0);
+cy.wait(2000);
 cy.get('tbody tr').first().scrollIntoView().should('be.visible');
 }
 

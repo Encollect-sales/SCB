@@ -7,16 +7,13 @@ const path = require('path');
 
 // ===========================================================================
 // NOTE: This is a FILE-LEVEL scenario (TC_E2E_03), not a single-record field
-// validation. It requires building/modifying a multi-row or structurally
-// different upload file rather than editing a single cell.
+// validation.
 //
 // Automation note from the test matrix: Requires generating a header-only file.
 //
-// This spec assumes a cy.task named 'buildLegalBulkFile' exists (or is added)
-// in cypress/plugins/index.js, accepting a description of how to construct
-// the file (rows to write, columns to drop/duplicate/reorder, extension to
-// use, target size, etc.). Update the task name/args to match your actual
-// plugin implementation before running.
+// The header-only file is built with the existing 'clearLegalBulkDataRows'
+// task (registered in cypress.config.js), which removes all data rows from
+// the downloaded template and keeps the header row.
 // ===========================================================================
 
 describe('Notice Bulk Upload - Upload an empty file (headers only, no data rows)', () => {
@@ -73,12 +70,10 @@ describe('Notice Bulk Upload - Upload an empty file (headers only, no data rows)
             // Rows/structure: header row only, no data rows
             //====================================================
 
-            cy.task('buildLegalBulkFile', {
+            cy.task('clearLegalBulkDataRows', {
 
                 filePath: sourceFilePath,
-                sheetName,
-                scenario: 'TC_E2E_03',
-                description: 'header row only, no data rows'
+                sheetName
 
             });
 
@@ -89,6 +84,7 @@ describe('Notice Bulk Upload - Upload an empty file (headers only, no data rows)
             //====================================================
 
             legalPage.UploadLegalNoticeTemplate(fileName);
+            legalPage.VerifyUploadNoticeFailed();
 
             // Expectation: System is expected to indicate no records found / nothing to process.
             // TODO: replace with a concrete VerifyNoticeUploadStatus(...) call
@@ -114,14 +110,18 @@ describe('Notice Bulk Upload - Upload an empty file (headers only, no data rows)
 
                     expect(filePath).to.not.be.null;
 
-                    cy.task('readCsv', filePath).then((rows) => {
+                    // status report is an .xlsx, so use the Excel-aware reader
+                    cy.task('waitForFileStable', { filePath }).then(() => {
 
-                        cy.log(`Status report rows: ${JSON.stringify(rows)}`);
+                        cy.task('readStatusFile', filePath).then((rows) => {
 
-                        // TODO: add row-by-row assertions specific to
-                        // TC_E2E_03 once the expected per-row outcome is
-                        // finalized. See the description above:
-                        // System is expected to indicate no records found / nothing to process.
+                            cy.log(`Status report rows: ${JSON.stringify(rows)}`);
+
+                            // TODO: add assertions specific to TC_E2E_03 once the
+                            // expected outcome is finalized:
+                            // System is expected to indicate no records found / nothing to process.
+
+                        });
 
                     });
 

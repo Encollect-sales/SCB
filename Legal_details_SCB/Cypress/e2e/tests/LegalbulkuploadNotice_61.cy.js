@@ -129,7 +129,7 @@ describe('Notice Bulk Upload - Enter Upload Type in uppercase', () => {
 
                         const row = rows[0];
 
-                        expect(row['Status']).to.equal('Pass');
+                        expect(row['Status']).to.equal('Success');
 
                         cy.log('Remarks : ' + row['Remarks']);
 

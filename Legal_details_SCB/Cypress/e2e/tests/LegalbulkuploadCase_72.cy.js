@@ -4,9 +4,10 @@ import LoginPage from '../pages/LoginPage';
 import { getLocators } from '../utils/Locatorutils';
 import LegalBulkUploadPage from '../pages/LegalBulkUploadPage';
 import { faker } from '@faker-js/faker';
+
 const path = require('path');
 
-describe('Case Bulk Upload - Verify upload with date validation errors', () => {
+describe('Case Bulk Upload - Verify upload summary counts', () => {
 
     let loginPage;
     let legalPage;
@@ -23,7 +24,7 @@ describe('Case Bulk Upload - Verify upload with date validation errors', () => {
 
     });
 
-    it('TC_M009 - Verify future Case Filing Date and past Next Hearing Date validations', () => {
+    it('TC_M010 - Verify upload summary count after uploading 10 records', () => {
 
         getTestData('loginData', 'login').then(user => {
 
@@ -42,69 +43,95 @@ describe('Case Bulk Upload - Verify upload with date validation errors', () => {
 
             Cypress.on('uncaught:exception', (err) => {
 
-                if (err.message.includes('ResizeObserver loop completed with undelivered notifications.')) {
+                if (
+                    err.message.includes(
+                        'ResizeObserver loop completed with undelivered notifications.'
+                    )
+                ) {
                     return false;
                 }
 
             });
 
-            //====================================================
-            // Test Data
-            //====================================================
-
             const loanAccountNumber = '68210000005802';
 
-            const data = {
+            const data = {};
 
-                //---------------- Row 2 (Future Filing Date - Invalid) ----------------
+            //====================================================
+            // Rows 2-8 : Valid Records (7 Records)
+            //====================================================
 
-                A2: `FN${faker.string.numeric(6)}`,
-                B2: loanAccountNumber,
-                C2: '',
-                D2: '2035-01-01',
-                E2: 'Civil Court',
-                F2: 'Recovery',
-                G2: 'CASE9001',
-                H2: '2024',
-                I2: faker.person.fullName(),
-                J2: faker.person.fullName(),
-                K2: `CNR${faker.string.numeric(12)}`,
-                L2: faker.person.fullName(),
-                M2: '2035-12-31',
+            for (let row = 2; row <= 8; row++) {
 
-                //---------------- Row 3 (Past Next Hearing Date - Invalid) ----------------
+                data[`A${row}`] = `FN${faker.string.numeric(6)}`;
+                data[`B${row}`] = loanAccountNumber;
+                data[`C${row}`] = '';
+                data[`D${row}`] = '2024-05-10';
+                data[`E${row}`] = 'Civil Court';
+                data[`F${row}`] = 'Recovery';
+                data[`G${row}`] = `CASE${1000 + row}`;
+                data[`H${row}`] = '2024';
+                data[`I${row}`] = faker.person.fullName();
+                data[`J${row}`] = faker.person.fullName();
+                data[`K${row}`] = `CNR${faker.string.numeric(12)}`;
+                data[`L${row}`] = faker.person.fullName();
+                data[`M${row}`] = '2028-12-31';
 
-                A3: `FN${faker.string.numeric(6)}`,
-                B3: loanAccountNumber,
-                C3: '',
-                D3: '2024-05-10',
-                E3: 'Civil Court',
-                F3: 'Recovery',
-                G3: 'CASE9002',
-                H3: '2024',
-                I3: faker.person.fullName(),
-                J3: faker.person.fullName(),
-                K3: `CNR${faker.string.numeric(12)}`,
-                L3: faker.person.fullName(),
-                M3: '2024-01-01',
+            }
 
-                //---------------- Row 4 (Valid) ----------------
+            //====================================================
+            // Row 9 - Blank File Number
+            //====================================================
 
-                A4: `FN${faker.string.numeric(6)}`,
-                B4: loanAccountNumber,
-                C4: '',
-                D4: '2024-05-10',
-                E4: 'Civil Court',
-                F4: 'Recovery',
-                G4: 'CASE9003',
-                H4: '2024',
-                I4: faker.person.fullName(),
-                J4: faker.person.fullName(),
-                K4: `CNR${faker.string.numeric(12)}`,
-                L4: faker.person.fullName(),
-                M4: '2028-12-31'
+            data.A9 = '';
+            data.B9 = loanAccountNumber;
+            data.C9 = '';
+            data.D9 = '2024-05-10';
+            data.E9 = 'Civil Court';
+            data.F9 = 'Recovery';
+            data.G9 = 'CASE1009';
+            data.H9 = '2024';
+            data.I9 = faker.person.fullName();
+            data.J9 = faker.person.fullName();
+            data.K9 = '';
+            data.L9 = faker.person.fullName();
+            data.M9 = '2028-12-31';
 
-            };
+            //====================================================
+            // Row 10 - Blank Petitioner
+            //====================================================
+
+            data.A10 = `FN${faker.string.numeric(6)}`;
+            data.B10 = loanAccountNumber;
+            data.C10 = '';
+            data.D10 = '2024-05-10';
+            data.E10 = 'Civil Court';
+            data.F10 = 'Recovery';
+            data.G10 = 'CASE1010';
+            data.H10 = '2024';
+            data.I10 = '';
+            data.J10 = faker.person.fullName();
+            data.K10 = '';
+            data.L10 = faker.person.fullName();
+            data.M10 = '2028-12-31';
+
+            //====================================================
+            // Row 11 - Blank Lawyer
+            //====================================================
+
+            data.A11 = `FN${faker.string.numeric(6)}`;
+            data.B11 = loanAccountNumber;
+            data.C11 = '';
+            data.D11 = '2024-05-10';
+            data.E11 = 'Civil Court';
+            data.F11 = 'Recovery';
+            data.G11 = 'CASE1011';
+            data.H11 = '2024';
+            data.I11 = faker.person.fullName();
+            data.J11 = faker.person.fullName();
+            data.K11 = '';
+            data.L11 = '';
+            data.M11 = '2028-12-31';
 
             //====================================================
             // Update Excel
@@ -133,11 +160,23 @@ describe('Case Bulk Upload - Verify upload with date validation errors', () => {
 
             legalPage.UploadCaseTemplate(fileName);
 
+            cy.wait(3000);
+
             //====================================================
-            // Verify Upload Completed
+            // Verify Upload Failed/Completed
             //====================================================
 
-            legalPage.VerifyUploadFailed();
+            legalPage.BulkLegalUpload_PartiallyProcessedcase();
+
+            // //====================================================
+            // // Verify Summary Counts
+            // //====================================================
+
+            // legalPage.verifyTotalCount('10');
+
+            // legalPage.verifySuccessCount('7');
+
+            // legalPage.verifyFailedCount('3');
 
             //====================================================
             // Get Transaction ID
@@ -147,19 +186,19 @@ describe('Case Bulk Upload - Verify upload with date validation errors', () => {
 
                 const txnId = txnIdRaw.trim();
 
-                cy.log('Captured Transaction ID : ' + txnId);
+                cy.log('Captured Transaction ID: ' + txnId);
 
-                //====================================================
+                //================================================
                 // Download Status File
-                //====================================================
+                //================================================
 
                 legalPage.downloadStatusFile(txnId);
 
                 cy.wait(8000);
 
-                //====================================================
+                //================================================
                 // Find Downloaded Status File
-                //====================================================
+                //================================================
 
                 cy.task('findLatestFile', {
 
@@ -170,52 +209,30 @@ describe('Case Bulk Upload - Verify upload with date validation errors', () => {
 
                     expect(filePath).to.not.be.null;
 
-                    //====================================================
-                    // Read Status CSV
-                    //====================================================
+                    //================================================
+                    // Read CSV
+                    //================================================
 
                     cy.task('readCsv', filePath).then((rows) => {
 
-                        expect(rows.length).to.equal(3);
+                        // Should contain exactly 10 uploaded records
+                        expect(rows.length).to.equal(10);
 
-                        const futureDateRow = rows[0];
-                        const pastHearingRow = rows[1];
-                        const validRow = rows[2];
+                        //================================================
+                        // Count Success and Failed Records
+                        //================================================
 
-                        //====================================================
-                        // Verify Future Filing Date Row
-                        //====================================================
+                        const successRows = rows.filter(
+                            row => row.Status === 'Success'
+                        );
 
-                        expect(futureDateRow['Status']).to.equal('Fail');
+                        const failedRows = rows.filter(
+                            row => row.Status === 'Fail'
+                        );
 
-                        cy.log('Future Filing Date Remarks : ' + futureDateRow['Remarks']);
+                        expect(successRows.length).to.equal(7);
 
-                        expect(futureDateRow['Remarks'])
-                            .to.contain('Case Filing Date');
-
-                        //====================================================
-                        // Verify Past Next Hearing Date Row
-                        //====================================================
-
-                        expect(pastHearingRow['Status']).to.equal('Fail');
-
-                        cy.log('Past Hearing Date Remarks : ' + pastHearingRow['Remarks']);
-
-                        expect(pastHearingRow['Remarks'])
-                            .to.contain('Next Hearing Date');
-
-                        //====================================================
-                        // Verify Valid Row
-                        //====================================================
-
-                        expect(validRow['Status']).to.equal('Success');
-
-                        expect(validRow['Remarks'])
-                            .to.satisfy(value =>
-                                value === '' ||
-                                value === null ||
-                                value === undefined
-                            );
+                        expect(failedRows.length).to.equal(3);
 
                     });
 

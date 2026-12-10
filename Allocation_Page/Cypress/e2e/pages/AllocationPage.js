@@ -173,10 +173,10 @@ Allocation_Agency_Bulk_Allocation_Customer_Level_loan_account_010(){
     cy.wait(2000);
     cy.contains('button', 'Upload').should('be.enabled').click({force:true});
           cy.get(this.locators.clickokbutton).click({force:true});
-    cy.wait(2000);
+    cy.wait(8000);
     cy.contains(
           "The file you've chosen is too large (max 2MB). Please try again",
-          { timeout: 10000 }
+          { timeout: 50000 }
         ).should('be.visible');}
 
 Allocation_Agency_Bulk_Allocation_Customer_Level_loan_account_011(){
@@ -450,10 +450,10 @@ Allocation_creditcard_017(){
     cy.wait(2000);
     cy.contains('button', 'Upload').should('be.enabled').click({force:true});
             cy.get(this.locators.clickokbutton).click({force:true});
-      cy.wait(2000);
+      cy.wait(5000);
     cy.contains(
           "The file you've chosen is too large (max 2MB). Please try again",
-          { timeout: 10000 }
+          { timeout:2000 }
         ).should('be.visible');
 
   }
@@ -1678,10 +1678,10 @@ Agent_Bulk_allocation_account_level_loan_account_staff_staff_070() {
     .should('be.enabled')
     .click({ force: true });
   cy.get(this.locators.clickokbutton).click({force:true});
-cy.wait(20000);
+cy.wait(2000);
   cy.contains(
     "The file you've chosen is too large (max 2MB). Please try again",
-    { timeout: 20000 }
+    { timeout: 2000 }
   ).should('be.visible');
 }
 

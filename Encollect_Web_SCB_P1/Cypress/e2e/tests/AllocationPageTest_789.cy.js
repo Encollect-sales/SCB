@@ -29,7 +29,7 @@ describe('Allocation - Upload Agency Allocation Batch - User clicked on Upload b
       const data = {
         'A2': 'DMI0010811195',
       };
-      const excelFileName = 'AllocationToOwner.xlsx';
+      const excelFileName = 'PrimaryAgency_Accountlevel.xlsx';
       const downloadsFolder = Cypress.config('downloadsFolder');
       const filePath = `${downloadsFolder}\\${excelFileName}`;
 
@@ -48,3 +48,4 @@ describe('Allocation - Upload Agency Allocation Batch - User clicked on Upload b
   });
 
 });
+ 

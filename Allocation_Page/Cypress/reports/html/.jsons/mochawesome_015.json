@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-26T13:56:48.195Z",
+    "end": "2026-11-26T13:57:33.166Z",
+    "duration": 44971,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "95135d32-10f4-4faa-ac2d-aea3901f36fc",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AllocationPage_0112.cy.js",
+      "file": "cypress\\e2e\\tests\\AllocationPage_0112.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "f84124e7-69c2-49d4-870e-9ad32cc5a90d",
+          "title": "TC_0112 | Agent Bulk Allocation | Account Level | Credit Card | Staff to Staff",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Should enable Upload button after selecting valid file for Staff to Staff allocation",
+              "fullTitle": "TC_0112 | Agent Bulk Allocation | Account Level | Credit Card | Staff to Staff Should enable Upload button after selecting valid file for Staff to Staff allocation",
+              "timedOut": null,
+              "duration": 38389,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": "{\n  \"title\": \"cypress-mochawesome-reporter-screenshots\",\n  \"value\": [\n    [\n      \"\\\\AllocationPage_0112.cy.js\\\\TC_0112  Agent Bulk Allocation  Account Level  Credit Card  Staff to Staff -- Should enable Upload button after selecting valid file for Staff to Staff allocation (failed).png\"\n    ]\n  ]\n}",
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login2').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  allocationPage.Agent_Bulk_allocation_account_level_loan_credit_card_staff_staff_0112();\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `[title=\"Allocation\"] > span`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `[title=\"Allocation\"] > span`, but never found it.\n    at AllocationPage.Agent_Bulk_allocation_account_level_loan_credit_card_staff_staff_0112 (webpack:///./cypress/e2e/pages/AllocationPage.js:3041:5)\n    at Context.eval (webpack:///./cypress/e2e/tests/AllocationPage_0112.cy.js:36:13)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "c3401375-be03-43d8-add5-0c5d0c324ffe",
+              "parentUUID": "f84124e7-69c2-49d4-870e-9ad32cc5a90d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "c3401375-be03-43d8-add5-0c5d0c324ffe"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 38389,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

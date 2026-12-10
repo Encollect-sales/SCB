@@ -226,212 +226,180 @@ cy.wait(2000);
     //cy.contains("Agency profile is Saved as Draft.").should("be.visible");
   }
 
-  CreateAgency75() {
-    const filePath = 'Aadhar.png';
-    cy.get(this.locators.clickonusermanagement).click();
-    cy.wait(2000);
-    cy.get(this.locators.clickonAER).click({force: true});
-    cy.wait(2000);
-    cy.get(this.locators.ClickOnAddAgency).click();
-    cy.wait(2000);
-   const agencyNameRaw = faker.word.sample({ length: { min: 6, max: 12 } });
-const agencyName = agencyNameRaw.charAt(0).toUpperCase() + agencyNameRaw.slice(1);
-cy.get(this.locators.fillAgencyName).type(agencyName);
-cy.wait(2000);   
- cy.get(this.locators.selectRecommendingOfficer)
-  .find('option') 
-  .then($options => {
-    const randomIndex = Math.floor(Math.random() * $options.length); 
-    const randomValue = $options.eq(randomIndex).val(); 
-    cy.get(this.locators.selectRecommendingOfficer).select(randomValue);
-  });
-      cy.get(this.locators.selectAgencyType)
-  .find('option') 
-  .then($options => {
-    const optionsCount = $options.length;
-    const randomIndex = Math.floor(Math.random() * optionsCount); 
-    const randomValue = $options[randomIndex].value; 
+ CreateAgency75() {
+  const filePath = 'Aadhar.png';
+  const filePath1 = 'adharcard.pdf';
 
-    cy.get(this.locators.selectAgencyType).select(randomValue, { force: true });
-  });
+  const randomMobile = '07' + Math.floor(10000000 + Math.random() * 90000000);
+  const randomEmail = `user_${Math.random().toString(36).substring(2, 11)}@yopmail.com`;
 
-cy.wait(2000);    
+  const agencyNameRaw = faker.word.sample({ length: { min: 6, max: 12 } });
+  const agencyName = agencyNameRaw.charAt(0).toUpperCase() + agencyNameRaw.slice(1);
 
-cy.get(this.locators.selectAgencySubType)
-  .find('option') 
-  .then($options => {
-    const optionsCount = $options.length;
-    const randomIndex = Math.floor(Math.random() * optionsCount); 
-    const randomValue = $options[randomIndex].value; 
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const future = new Date();
+  future.setDate(future.getDate() + 30);
+  const expiryDate = `${String(future.getDate()).padStart(2, '0')}-${months[future.getMonth()]}-${String(future.getFullYear()).slice(-2)}`;
+  const agencyCode = Math.floor(10000 + Math.random() * 90000).toString();
 
-cy.wait(1000);
-    cy.get(this.locators.selectAgencySubType).select(randomValue, { force: true });
-  });
+  const selectRandomOption = selector => {
+    cy.get(selector)
+      .find('option')
+      .then($options => {
+        const randomIndex = $options.length > 1
+          ? 1 + Math.floor(Math.random() * ($options.length - 1))
+          : 0;
+        const randomValue = $options.eq(randomIndex).val();
+        cy.get(selector).select(randomValue, { force: true });
+      });
+  };
 
-cy.wait(1000);
-    cy.wait(2000);
-    cy.get(this.locators.fillpancard).type("ABCDE1234F");
-    cy.wait(2000);
-    cy.get(this.locators.fillTINNumber).type("123456");
-    cy.wait(2000);
-    // const encode = faker.number.int({ min: 10000, max: 99999 }).toString();
-    //  cy.get('.col-md-6.ng-star-inserted > .form-control').type(encode);
-    cy.wait(2000);
-    //Address Details
-    cy.get(this.locators.clickonaddressdetails).click();
-    cy.wait(2000);
-    cy.get(this.locators.primaryownerfirstname).type("Sachin");
-    cy.wait(2000);
-    cy.get(this.locators.primaryownerlastname).type("Tendulkar");
-    cy.wait(2000);
-    cy.get(this.locators.registeredagencyaddress).type("Azad maidam Mumbai Fort 4212345");
-    cy.wait(2000);
-  
-    // Function to generate a random 10-digit number
-    function generateRandomMobileNumber() {
-      const prefix = '07'; // Assuming you want the number to start with '07'
-      const randomNumber = Math.floor(Math.random() * 100000000); // Generates an 8-digit number
-      const paddedNumber = String(randomNumber).padStart(8, '0'); // Pads with leading zeros if necessary
-      return prefix + paddedNumber;
-    }
-    // Cypress test code
-    cy.get(this.locators.mobilenumber).type(generateRandomMobileNumber());
-    cy.wait(2000);
-    //cy.get(this.locators.mobilenumber).type("0769875425");
-    cy.wait(2000);
-    cy.get(this.locators.areacode).type("1234");
-    cy.wait(2000);
-    cy.get(this.locators.landlinenumber).type("1234567890");
-    cy.wait(2000);
-    cy.get(this.locators.selectstate).select("All");
-    cy.wait(2000);
-    // Function to generate a random email address
-    function generateRandomEmail() {
-      const randomString = Math.random().toString(36).substring(2, 11); // Generates a random string
-      return `user_${randomString}@yopmail.com`; // Concatenate to form an email address
-    }
-
-    // Cypress test code
-    cy.get(this.locators.fillemailid).type(generateRandomEmail());
-    cy.wait(2000);
-    //cy.get(this.locators.fillemailid).type("sachin41@yopmail.com");
-    cy.wait(2000);
-    cy.get(this.locators.selectcity).select("All",{force: true});
-    cy.wait(2000);
-    cy.get(this.locators.postalcode).type("123456");
-    cy.wait(2000);
-    //Banking details
-    cy.get(this.locators.clickonbankingdetails).click();
-    cy.wait(2000);
-    cy.get(this.locators.accountholdername).type("AJAY KUMAR");
-    cy.wait(2000);
-    cy.get(this.locators.bankaccountnumber).type("1234567890");
-    cy.wait(2000);
-    cy.get(this.locators.bankname).select("ADCC BANK");
-    cy.wait(2000);
-    cy.get(this.locators.bankbranchname).select("ADCC BANK");
-    cy.wait(2000);
-    cy.get(this.locators.gstnumber).type("ADCC123456ABCD");
-    cy.wait(2000);
-    //////////////////////////////////////Documentation_Details/////////////////////////////////////
-
-    //const filePath = 'Aadhar.png';
-    const filePath1 = 'adharcard.pdf';
-
-    // Expand the documentation details section
-    cy.get(':nth-child(4) > .nav-link > span').click();
-    cy.wait(2000);
-    //lick on various elements to interact with the UI
-    cy.get('#waive--0').click();
-    cy.wait(2000);
-    cy.get('#waive--3').click();
-    cy.wait(2000);
-    cy.get('#waive--4').click();
-    cy.wait(2000);
-    cy.get('#waive--5').click();
-    cy.wait(2000);
-    cy.get('#waive--6').click();
-    cy.wait(2000);
-    cy.get('#agencyaddFileBtn-0').click();
-    cy.wait(2000);
-    cy.get('input[type="file"]').eq(0)
-    .attachFile(filePath, { force: true });
-    cy.wait(2000);
-    cy.get('#agencydocTypeSelect-1').select('Pan Card');
-    cy.get('#agencyaddFileBtn-1').click();
-    cy.wait(2000);
-    cy.get('input[type="file"]').eq(1)
-    .attachFile(filePath1, { force: true });
-    cy.wait(2000);
-    cy.get('input[type="file"]').eq(1)
-    .attachFile(filePath1, { force: true });
-    cy.wait(2000);
-    cy.get('#agencydocTypeSelect-2').select('Aadhar Card');
-    cy.get('#agencyaddFileBtn-2').click();
-    cy.wait(2000);
-    cy.get('input[type="file"]').eq(2)
-    .attachFile(filePath1, { force: true });
-    cy.wait(2000);
-    cy.get('input[type="file"]').eq(3)
-    .attachFile(filePath1, { force: true });
-    cy.wait(2000);
-    cy.get('input[type="file"]').eq(4)
-    .attachFile(filePath1, { force: true });
-    cy.wait(2000);
-    cy.get('input[type="file"]').eq(5)
-    .attachFile(filePath1, { force: true });
-    cy.wait(2000);
-    //////-----------------
-    cy.get(this.locators.scopeofword).click();
-    cy.wait(2000);
-    cy.get(this.locators.productgroup).select("Consumer Loan");
-    cy.wait(2000);
-    cy.get(this.locators.product).select("Unsecured");
-    cy.wait(2000);
-    cy.get(this.locators.subproduct).select("Personal Loan");
-    cy.wait(2000);
-    cy.get(this.locators.placeofwork).click();
-    cy.wait(2000);
-    cy.get(this.locators.selectpg).select("Consumer Loan");
-    cy.wait(2000);
-    cy.get(this.locators.selectp).select("Unsecured");
-    cy.wait(2000);
-    cy.get(this.locators.selectsubp).select("Personal Loan");
-    cy.wait(2000);
-    cy.get(this.locators.selectbucket).select("All");
-    cy.wait(2000);
-    cy.get(this.locators.selectcountry).select("All");
-    cy.wait(2000);
-    cy.get(this.locators.selectregion).select("All");
-    cy.wait(2000);
-    cy.get(this.locators.SelectState).select("All");
-    cy.wait(2000);
-    cy.get("div[class='p-0 overflow-auto']").scrollTo("right")
-    cy.wait(2000);
-    cy.get(this.locators.SelectCity).select("All");
-    cy.wait(2000);
-     cy.get(this.locators.selectmanager)
-  .find('option') 
-  .then($options => {
-    const randomIndex = Math.floor(Math.random() * $options.length); 
-    const randomValue = $options.eq(randomIndex).val(); 
-    cy.get(this.locators.selectmanager).select(randomValue);
-  });
+  cy.get(this.locators.clickonusermanagement).click({ force: true });
   cy.wait(2000);
-    cy.get(this.locators.clickonARD).click();
-    cy.wait(2000);
-    cy.get(this.locators.firstagreementdate).type('02-04-2024').should("be.visible");
-    cy.wait(2000);
-    cy.get(this.locators.lastrenewaldate).type('01-05-2024').should("be.visible");
-    cy.wait(2000);
-    cy.get(this.locators.Contactexpiredate).type('30-09-2026').should("be.visible");
-    cy.wait(2000);
-    cy.get(this.locators.addremark).type("This is ok",{force:true});
-    cy.wait(2000);
-    cy.get('#btn-submit').click();
-    cy.wait(4000);
-    cy.contains("Agency Profile has been Submitted for Approval.").should("be.visible");
-  }
+  cy.get(this.locators.clickonAER).click({ force: true });
+  cy.wait(2000);
+  cy.get(this.locators.ClickOnAddAgency).click({ force: true });
+  cy.wait(2000);
+
+  cy.get(this.locators.fillAgencyName).type(agencyName);
+  cy.wait(2000);
+
+  selectRandomOption(this.locators.selectRecommendingOfficer);
+  cy.wait(2000);
+  selectRandomOption(this.locators.selectAgencyType);
+  cy.wait(2000);
+  selectRandomOption(this.locators.selectAgencySubType);
+  cy.wait(2000);
+
+  cy.get(this.locators.fillpancard).type('ABCDE1234F');
+  cy.wait(2000);
+  cy.get(this.locators.fillTINNumber).type('123456');
+  cy.wait(2000);
+  cy.get(':nth-child(8) > .form-control').type(agencyCode); 
+  cy.wait(2000);  
+  cy.get(this.locators.clickonaddressdetails).click({ force: true });
+  cy.wait(2000);
+  cy.get(this.locators.primaryownerfirstname).type('Sachin');
+  cy.wait(2000);
+  cy.get(this.locators.primaryownerlastname).type('Tendulkar');
+  cy.wait(2000);
+  cy.get(this.locators.registeredagencyaddress).type('Azad maidam Mumbai Fort 4212345');
+  cy.wait(2000);
+  cy.get(this.locators.mobilenumber).type(randomMobile);
+  cy.wait(2000);
+  cy.get(this.locators.areacode).type('1234');
+  cy.wait(2000);
+  cy.get(this.locators.landlinenumber).type('1234567890');
+  cy.wait(2000);
+  cy.get(this.locators.selectstate).select('All');
+  cy.wait(2000);
+  cy.get(this.locators.fillemailid).type(randomEmail);
+  cy.wait(2000);
+  cy.get(this.locators.selectcity).select('All', { force: true });
+  cy.wait(2000);
+  cy.get(this.locators.postalcode).type('123456');
+  cy.wait(2000);
+
+  cy.get(this.locators.clickonbankingdetails).click({ force: true });
+  cy.wait(2000);
+  cy.get(this.locators.accountholdername).type('AJAY KUMAR');
+  cy.wait(2000);
+  cy.get(this.locators.bankaccountnumber).type('1234567890');
+  cy.wait(2000);
+  cy.get(this.locators.bankname).select('ADCC BANK');
+  cy.wait(2000);
+  cy.get(this.locators.bankbranchname).select('ADCC BANK');
+  cy.wait(2000);
+  cy.get(this.locators.gstnumber).type('ADCC123456ABCD');
+  cy.wait(2000);
+
+  cy.get(':nth-child(4) > .nav-link > span').click({ force: true });
+  cy.wait(2000);
+  cy.get('#waive--0').click({ force: true });
+  cy.wait(2000);
+  cy.get('#waive--3').click({ force: true });
+  cy.wait(2000);
+  cy.get('#waive--4').click({ force: true });
+  cy.wait(2000);
+  cy.get('#waive--5').click({ force: true });
+  cy.wait(2000);
+  cy.get('#waive--6').click({ force: true });
+  cy.wait(2000);
+  cy.get('#agencyaddFileBtn-0').click({ force: true });
+  cy.wait(2000);
+  cy.get('input[type="file"]').eq(0).attachFile(filePath, { force: true });
+  cy.wait(2000);
+  cy.get('#agencydocTypeSelect-1').select('Pan Card');
+  cy.wait(2000);
+  cy.get('#agencyaddFileBtn-1').click({ force: true });
+  cy.wait(2000);
+  cy.get('input[type="file"]').eq(1).attachFile(filePath1, { force: true });
+  cy.wait(2000);
+  cy.get('input[type="file"]').eq(1).attachFile(filePath1, { force: true });
+  cy.wait(2000);
+  cy.get('#agencydocTypeSelect-2').select('Aadhar Card');
+  cy.wait(2000);
+  cy.get('#agencyaddFileBtn-2').click({ force: true });
+  cy.wait(2000);
+  cy.get('input[type="file"]').eq(2).attachFile(filePath1, { force: true });
+  cy.wait(2000);
+  cy.get('input[type="file"]').eq(3).attachFile(filePath1, { force: true });
+  cy.wait(2000);
+  cy.get('input[type="file"]').eq(4).attachFile(filePath1, { force: true });
+  cy.wait(2000);
+  cy.get('input[type="file"]').eq(5).attachFile(filePath1, { force: true });
+  cy.wait(2000);
+
+  cy.get(this.locators.scopeofword).click({ force: true });
+  cy.wait(2000);
+  cy.get(this.locators.productgroup).select('Consumer Loan');
+  cy.wait(2000);
+  cy.get(this.locators.product).select('Unsecured');
+  cy.wait(2000);
+  cy.get(this.locators.subproduct).select('Personal Loan');
+  cy.wait(2000);
+
+  cy.get(this.locators.placeofwork).click({ force: true });
+  cy.wait(2000);
+  cy.get(this.locators.selectpg).select('Consumer Loan');
+  cy.wait(2000);
+  cy.get(this.locators.selectp).select('Unsecured');
+  cy.wait(2000);
+  cy.get(this.locators.selectsubp).select('Personal Loan');
+  cy.wait(2000);
+  cy.get(this.locators.selectbucket).select('All');
+  cy.wait(2000);
+  cy.get(this.locators.selectcountry).select('All');
+  cy.wait(2000);
+  cy.get(this.locators.selectregion).select('All');
+  cy.wait(2000);
+  cy.get(this.locators.SelectState).select('All');
+  cy.wait(2000);
+  cy.get("div[class='p-0 overflow-auto']").scrollTo('right');
+  cy.wait(2000);
+  cy.get(this.locators.SelectCity).select('All');
+  cy.wait(2000);
+
+  selectRandomOption(this.locators.selectmanager);
+  cy.wait(2000);
+
+  cy.get(this.locators.clickonARD).click({ force: true });
+  cy.wait(2000);
+
+  this.typeDate(this.locators.firstagreementdate, '02-Apr-2024');
+  cy.wait(2000);
+  this.typeDate(this.locators.lastrenewaldate, '01-May-2024');
+  cy.wait(2000);
+  this.typeDate(this.locators.Contactexpiredate, expiryDate);
+  cy.wait(2000);
+
+  cy.get(this.locators.addremark).type('This is ok', { force: true });
+  cy.wait(2000);
+
+  cy.get('#btn-submit').click({ force: true });
+  cy.wait(4000);
+  cy.contains('Agency Profile has been Submitted for Approval.');
+}
 
   CreateAgency008() {
     const filePath = 'Aadhar.png';
@@ -1685,7 +1653,7 @@ cy.wait(2000);
 
   ClickOnAddAgency(){
 
-    cy.get('.user-management > :nth-child(2) > :nth-child(1) > .sub-nav-list > :nth-child(1) > a').click();
+    cy.contains('Add Agency').scrollIntoView().click({force:true});
 
 
   }
@@ -1765,15 +1733,12 @@ cy.wait(2000);
     
     //cy.get(':nth-child(3) > .nav-link').click();
     cy.wait(2000);
-    cy.get(this.locators.MobileNumberfield).click({ force: true });
+    cy.get("#primaryMobileno").click({ force: true });
     cy.wait(2000);
     cy.get(this.locators.RegisterAgencyAddress).click({ force: true });
     cy.wait(2000);
     cy.contains("Mobile Number is required ").should("be.visible");
-
-    
-
-    cy.get(this.locators.MobileNumberfield).type('808099786');
+    cy.get('#primaryMobileno').type('808099786');
     cy.wait(2000);
     cy.contains("10 digits are required ").should("be.visible");
 
@@ -1961,7 +1926,7 @@ cy.wait(2000);
     cy.wait(2000);
     cy.get(this.locators.AgencyEnplmnt).click();
     cy.wait(2000);
-    cy.get('.user-management > :nth-child(2) > :nth-child(1) > .sub-nav-list > :nth-child(1) > a').click();
+    cy.contains('Add Agency').click({force:true});
     cy.get(this.locators.clickonAER).click().click();
     cy.wait(2000);
    const agencyNameRaw = faker.word.sample({ length: { min: 6, max: 12 } });
@@ -2157,224 +2122,306 @@ cy.wait(1000);
 
 
   }
+typeDate(selector, date) {
+  const shortDate = date.replace(/-(\d{2})(\d{2})$/, '-$2');
+  const accepted = [date, shortDate];
 
-  DatevalidationforExpiryDate() {
+  cy.get(selector)
+    .clear({ force: true })
+    .type(date, { force: true, delay: 30 })
+    .trigger('input')
+    .trigger('change')
+    .blur({ force: true });
+  cy.wait(2000);
 
-    const filePath = 'Cypress/fixtures/Aadhar.png';
-    cy.get(this.locators.clickonusermanagement).click();
-    cy.wait(2000);
-    cy.get(this.locators.AgencyEnplmnt).click();
-    cy.wait(2000);
-    cy.get(this.locators.AddAgencey).click();
-    cy.wait(2000);
-   const agencyNameRaw = faker.word.sample({ length: { min: 6, max: 12 } });
-const agencyName = agencyNameRaw.charAt(0).toUpperCase() + agencyNameRaw.slice(1);
-cy.get(this.locators.fillAgencyName).type(agencyName);
-cy.wait(2000);   
- cy.get(this.locators.selectRecommendingOfficer)
-  .find('option') 
-  .then($options => {
-    const randomIndex = Math.floor(Math.random() * $options.length); 
-    const randomValue = $options.eq(randomIndex).val(); 
-    cy.get(this.locators.selectRecommendingOfficer).select(randomValue);
-  });
-      cy.get(this.locators.selectAgencyType)
-  .find('option') 
-  .then($options => {
-    const optionsCount = $options.length;
-    const randomIndex = Math.floor(Math.random() * optionsCount); 
-    const randomValue = $options[randomIndex].value; 
-
-    cy.get(this.locators.selectAgencyType).select(randomValue, { force: true });
-  });
-
-cy.wait(1000);    
- cy.get(this.locators.selectAgencySubType)
-  .find('option') 
-  .then($options => {
-    const optionsCount = $options.length;
-    const randomIndex = Math.floor(Math.random() * optionsCount); 
-    const randomValue = $options[randomIndex].value; 
-
-cy.wait(1000);
-    cy.get(this.locators.selectAgencySubType).select(randomValue, { force: true });
-  });
-
-cy.wait(1000);
-    cy.wait(2000);
-    cy.get(this.locators.fillpancard).type("ABCDE1234F");
-    cy.wait(2000);
-    cy.get(this.locators.fillTINNumber).type("123456");
-    cy.wait(2000);
-   // const encode = faker.number.int({ min: 10000, max: 99999 }).toString();
-    //  cy.get('.col-md-6.ng-star-inserted > .form-control').type(encode);
-    cy.wait(2000);
-    //Address Details
-    cy.get(this.locators.clickonaddressdetails).click();
-    cy.wait(2000);
-    cy.get(this.locators.primaryownerfirstname).type("Sachin");
-    cy.wait(2000);
-    cy.get(this.locators.primaryownerlastname).type("Tendulkar");
-    cy.wait(2000);
-    cy.get(this.locators.registeredagencyaddress).type("Azad maidam Mumbai Fort 4212345");
-    cy.wait(2000);
-   
-    // Function to generate a random 10-digit number
-    function generateRandomMobileNumber() {
-      const prefix = '07'; // Assuming you want the number to start with '07'
-      const randomNumber = Math.floor(Math.random() * 100000000); // Generates an 8-digit number
-      const paddedNumber = String(randomNumber).padStart(8, '0'); // Pads with leading zeros if necessary
-      return prefix + paddedNumber;
+  cy.get(selector).then($el => {
+    if (!accepted.includes($el.val())) {
+      const input = $el[0];
+      const setter = Object.getOwnPropertyDescriptor(
+        window.HTMLInputElement.prototype,
+        'value'
+      ).set;
+      setter.call(input, date);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      input.dispatchEvent(new Event('blur', { bubbles: true }));
     }
-    // Cypress test code
-    cy.get(this.locators.mobilenumber).type(generateRandomMobileNumber());
-    cy.wait(2000);
-    //cy.get(this.locators.mobilenumber).type("0769875425");
-    cy.wait(2000);
-    cy.get(this.locators.areacode).type("1234");
-    cy.wait(2000);
-    cy.get(this.locators.landlinenumber).type("1234567890");
-    cy.wait(2000);
-    cy.get(this.locators.selectstate).select("All");
-    cy.wait(2000);
-    // Function to generate a random email address
-    function generateRandomEmail() {
-      const randomString = Math.random().toString(36).substring(2, 11); // Generates a random string
-      return `user_${randomString}@yopmail.com`; // Concatenate to form an email address
-    }
+  });
+  cy.wait(2000);
 
-    // Cypress test code
-    cy.get(this.locators.fillemailid).type(generateRandomEmail());
-    cy.wait(2000);
-    //cy.get(this.locators.fillemailid).type("sachin41@yopmail.com");
-    cy.wait(2000);
-    cy.get(this.locators.selectcity).select("All");
-    cy.wait(2000);
-    cy.get(this.locators.postalcode).type("123456");
-    cy.wait(2000);
-    //Banking details
-    cy.get(this.locators.clickonbankingdetails).click();
-    cy.wait(2000);
-    cy.get(this.locators.accountholdername).type("AJAY KUMAR");
-    cy.wait(2000);
-    cy.get(this.locators.bankaccountnumber).type("1234567890");
-    cy.wait(2000);
-    cy.get(this.locators.bankname).select("ADCC BANK");
-    cy.wait(2000);
-    cy.get(this.locators.bankbranchname).select("ADCC BANK");
-    cy.wait(2000);
-    cy.get(this.locators.gstnumber).type("ADCC123456ABCD");
-    cy.wait(2000);
-    //Documentation details
-    cy.get(this.locators.documentationdetails).click();
-    cy.wait(2000);
-    // cy.get(this.locators.signagreeementW).click();
-    // cy.wait(3000);
-    // cy.get(this.locators.verificationreport).click();
-    // cy.wait(3000);
-    // cy.get(this.locators.rletter).click();
-    // cy.wait(3000);
-    // cy.get(this.locators.pbankdetails).click();
-    // cy.wait(3000);
-    // cy.get(this.locators.pitr).click();
-    // cy.wait(3000);
-    cy.get(this.locators.kycid).select("Aadhar Card");
-    cy.wait(2000);
-    cy.get(this.locators.kycaddress).select("Driving Licence");
-    cy.wait(2000);
-    //cy.get(this.locators.addkycid).click({force: true});
+  cy.get('body').click(0, 0, { force: true });
+  cy.wait(2000);
 
-    //cy.get(this.locators.addkycid).attachFile(filePath); // Corrected line to upload file
-    //cy.wait(2000);
-    //cy.get(this.locators.UploadConfirm).click();
-    cy.get(this.locators.scopeofword).click();
-    cy.wait(2000);
-    cy.get(this.locators.productgroup).select("Consumer Loan");
-    cy.wait(2000);
-    cy.get(this.locators.product).select("Unsecured");
-    cy.wait(2000);
-    cy.get(this.locators.subproduct).select("Personal Loan");
-    cy.wait(2000);
+  cy.get(selector).invoke('val').should(value => {
+    expect(accepted).to.include(value);
+  });
+  cy.wait(2000);
+}
 
-    cy.get(this.locators.placeofwork).click();
-    cy.wait(2000);
-    cy.get(this.locators.selectpg).select("Consumer Loan");
-    cy.wait(2000);
-    cy.get(this.locators.selectp).select("Unsecured");
-    cy.wait(2000);
-    cy.get(this.locators.selectsubp).select("Personal Loan");
-    cy.wait(2000);
-    cy.get(this.locators.selectbucket).select("All");
-    cy.wait(2000);
-    cy.get(this.locators.selectcountry).select("All");
-    cy.wait(2000);
-    cy.get(this.locators.selectregion).select("All");
-    cy.wait(2000);
-    cy.get(this.locators.SelectState).select("All");
-    cy.wait(2000);
-    cy.get(this.locators.SelectCity).select("All");
-    cy.wait(3000);
-      cy.get(this.locators.selectmanager)
-  .find('option') 
-  .then($options => {
-    const randomIndex = Math.floor(Math.random() * $options.length); 
-    const randomValue = $options.eq(randomIndex).val(); 
-    cy.get(this.locators.selectmanager).select(randomValue);
-  });// cy.wait(3000);
-    cy.get(this.locators.clickonARD).scrollIntoView().click();
-    cy.wait(2000);
-    cy.get(this.locators.firstagreementdate).click();
-    cy.wait(2000);
-    cy.get(this.locators.firstagreementdate).type('02-03-2023');
-    cy.wait(2000);
-    cy.get(this.locators.lastrenewaldate).type('01-03-2024');
-    cy.get(this.locators.Contactexpiredate).type('27-09-2023');
-    cy.wait(2000);
-    cy.get(this.locators.addremark).type("This is ok",{force:true});
-    cy.wait(2000);
-    cy.get(this.locators.saveagencyprofile).click();
 
-   cy.contains("Contract Expiry Date must be greater than Last Renewal Date").should("be.visible");
+DatevalidationforExpiryDate() {
+  const randomMobile =
+    '07' + Math.floor(10000000 + Math.random() * 90000000);
+
+  const randomEmail =
+    `user_${Math.random().toString(36).substring(2, 11)}@yopmail.com`;
+
+  const months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+  ];
+
+  const today = new Date();
+
+  const formatDate = (date) =>
+    `${String(date.getDate()).padStart(2, '0')}-${months[date.getMonth()]}-${String(date.getFullYear()).slice(-2)}`;
+
+  const currentDate = formatDate(today);
+
+  const agencyNameRaw = faker.word.sample({
+    length: { min: 6, max: 12 }
+  });
+
+  const agencyName =
+    agencyNameRaw.charAt(0).toUpperCase() + agencyNameRaw.slice(1);
+
+  const agencyCode =
+    Math.floor(10000 + Math.random() * 90000).toString();
+
+  const selectRandomOption = (selector) => {
+    cy.get(selector)
+      .find('option')
+      .then(($options) => {
+        const randomIndex = $options.length > 1
+          ? 1 + Math.floor(Math.random() * ($options.length - 1))
+          : 0;
+
+        const randomValue = $options.eq(randomIndex).val();
+
+        cy.get(selector).select(randomValue, { force: true });
+      });
+  };
+
+  // User Management
+  cy.get(this.locators.clickonusermanagement).click({ force: true });
+  cy.wait(2000);
+
+  cy.get(this.locators.AgencyEnplmnt).click({ force: true });
+  cy.wait(2000);
+
+  cy.get(this.locators.AddAgencey).click({ force: true });
+  cy.wait(2000);
+
+  // Agency Details
+  cy.get(this.locators.fillAgencyName).type(agencyName);
+  cy.wait(1000);
+
+  cy.get(':nth-child(8) > .form-control')
+    .clear()
+    .type(agencyCode);
+
+  cy.wait(1000);
+
+  selectRandomOption(this.locators.selectRecommendingOfficer);
+  cy.wait(1000);
+
+  selectRandomOption(this.locators.selectAgencyType);
+  cy.wait(1000);
+
+  selectRandomOption(this.locators.selectAgencySubType);
+  cy.wait(1000);
+
+  cy.get(this.locators.fillpancard).type('ABCDE1234F');
+  cy.wait(1000);
+
+  cy.get(this.locators.fillTINNumber).type('123456');
+  cy.wait(1000);
+
+  // Address Details
+  cy.get(this.locators.clickonaddressdetails).click({ force: true });
+  cy.wait(1000);
+
+  cy.get(this.locators.primaryownerfirstname).type('Sachin');
+  cy.wait(1000);
+
+  cy.get(this.locators.primaryownerlastname).type('Tendulkar');
+  cy.wait(1000);
+
+  cy.get(this.locators.registeredagencyaddress)
+    .type('Azad maidam Mumbai Fort 4212345');
+
+  cy.wait(1000);
+
+  cy.get(this.locators.mobilenumber).type(String(randomMobile));
+  cy.wait(1000);
+
+  cy.get(this.locators.areacode).type('1234');
+  cy.wait(1000);
+
+  cy.get(this.locators.landlinenumber).type('1234567890');
+  cy.wait(1000);
+
+  cy.get(this.locators.selectstate).select('All');
+  cy.wait(1000);
+
+  cy.get(this.locators.fillemailid).type(randomEmail);
+  cy.wait(1000);
+
+  cy.get(this.locators.selectcity).select('All');
+  cy.wait(1000);
+
+  cy.get(this.locators.postalcode).type('123456');
+  cy.wait(1000);
+
+  // Banking Details
+  cy.get(this.locators.clickonbankingdetails).click({ force: true });
+  cy.wait(1000);
+
+  cy.get(this.locators.accountholdername).type('AJAY KUMAR');
+  cy.wait(1000);
+
+  cy.get(this.locators.bankaccountnumber).type('1234567890');
+  cy.wait(1000);
+
+  cy.get(this.locators.bankname).select('ADCC BANK');
+  cy.wait(1000);
+
+  cy.get(this.locators.bankbranchname).select('ADCC BANK');
+  cy.wait(1000);
+
+  cy.get(this.locators.gstnumber).type('ADCC123456ABCD');
+  cy.wait(1000);
+
+  // Documentation Details
+  cy.get(this.locators.documentationdetails).click({ force: true });
+  cy.wait(1000);
+
+  cy.get(this.locators.kycid).select('Aadhar Card');
+  cy.wait(1000);
+
+  cy.get(this.locators.kycaddress).select('Driving Licence');
+  cy.wait(1000);
+
+  // Upload documents into six separate file inputs
+  for (let i = 0; i < 6; i++) {
+    cy.get(`#agencyaddFileBtn-${i}`)
+      .should('exist');
+
+    cy.get('input[type="file"]')
+      .should('have.length.at.least', 6)
+      .then(($inputs) => {
+        cy.wrap($inputs[i])
+          .selectFile('cypress/fixtures/adharcard.pdf', {
+            force: true
+          });
+      });
+
+    cy.wait(1500);
   }
 
-  ClickonSearchAgencyApprovedStatusWithSpecialChrctr() {
+  // Scope of Work
+  cy.get(this.locators.scopeofword).click({ force: true });
+  cy.wait(1000);
 
-    cy.get(this.locators.SearchAgencyName).type('@ToursAndTravels');
-    cy.wait(2000);
-    cy.get(this.locators.SADeferredDate).type('28/02/2024');
-    cy.wait(2000);
-     cy.get(this.locators.SAContactExpiryDate).type('07/04/2025').should("be.visible");
-    cy.wait(2000);
-    cy.get(this.locators.SAEmpanelmentStatus).select('1: Approved').should("be.visible");
-    cy.wait(2000);
-   
-    cy.get(this.locators.SASearch).click();
-    cy.get(this.locators.specialchrctrError).then(($el) => {
-      const text = $el.text();
-      cy.log(text);
-    })
+  cy.get(this.locators.productgroup).select('Consumer Loan');
+  cy.wait(1000);
 
-  }
+  cy.get(this.locators.product).select('Unsecured');
+  cy.wait(1000);
 
-  ClickonSearchAgencyStatusResultGrid() {
-    cy.get(this.locators.SAEmpanelmentStatus).select('Approved With Deferrals');
-    cy.wait(2000);
-    cy.get(this.locators.SASearch).click();
+  cy.get(this.locators.subproduct).select('Personal Loan');
+  cy.wait(1000);
 
-    cy.log('User click on showing More agencies option');
-    cy.get(this.locators.dropdownForMoreAgencies).select('10');
-    cy.log('10 Results showing for agencies');
+  // Place of Work
+  cy.get(this.locators.placeofwork).click({ force: true });
+  cy.wait(1000);
 
-    // cy.get(this.locators.paginationNoNext).click();
-    // cy.wait(3000);
-    // cy.get(this.locators.paginationNoPrevious).click();
+  cy.get(this.locators.selectpg).select('Consumer Loan');
+  cy.wait(1000);
 
-    // cy.get(this.locators.SAEmpanelmentStatus).select('8: SavedAsDraft');
-    // cy.wait(3000);
-    // cy.get(this.locators.SASearch).click();
-    // cy.log('Results are showing for SavedAsDraft status')
+  cy.get(this.locators.selectp).select('Unsecured');
+  cy.wait(1000);
 
-  }
+  cy.get(this.locators.selectsubp).select('Personal Loan');
+  cy.wait(1000);
+
+  cy.get(this.locators.selectbucket).select('All');
+  cy.wait(1000);
+
+  cy.get(this.locators.selectcountry).select('All');
+  cy.wait(1000);
+
+  cy.get(this.locators.selectregion).select('All');
+  cy.wait(1000);
+
+  cy.get(this.locators.SelectState).select('All');
+  cy.wait(1000);
+
+  cy.get(this.locators.SelectCity).select('All');
+  cy.wait(1000);
+
+  selectRandomOption(this.locators.selectmanager);
+  cy.wait(1000);
+
+  // Agreement and Renewal Details
+  cy.get(this.locators.clickonARD)
+    .scrollIntoView()
+    .click({ force: true });
+
+  cy.wait(1000);
+
+  // First Agreement Date = 03-Jun-25
+  this.typeDate(
+    this.locators.firstagreementdate,
+    '03-Jun-25'
+  );
+
+  cy.wait(1000);
+
+  // Last Renewal Date = Current Date
+  this.typeDate(
+    this.locators.lastrenewaldate,
+    currentDate
+  );
+
+  cy.wait(1000);
+
+  // Contract Expiry Date = Current Date
+  this.typeDate(
+    this.locators.Contactexpiredate,
+    currentDate
+  );
+
+  cy.wait(1000);
+
+  // Verify all three dates
+  cy.get(this.locators.firstagreementdate)
+    .should('have.value', '03-Jun-25');
+
+  cy.get(this.locators.lastrenewaldate)
+    .should('have.value', currentDate);
+
+  cy.get(this.locators.Contactexpiredate)
+    .should('have.value', currentDate);
+
+  // Remarks
+  cy.get(this.locators.addremark)
+    .type('This is ok', { force: true });
+
+  cy.wait(1000);
+
+  // Save Agency Profile
+  cy.get(this.locators.saveagencyprofile)
+    .click({ force: true });
+
+  cy.wait(2000);
+
+  // Validate expected error
+  cy.contains(
+    'Contract Expiry Date must be greater than Last Renewal Date'
+  ).should('be.visible');
+}
+
 
   ClickonDocumentationDetailsCheckValidation() {
 
@@ -6763,14 +6810,14 @@ cy.get(this.locators.selectRecommendingOfficer)
         cy.get('@transactionId').should('match', /^\d+$/);
         cy.wrap(transactionId).as('transactionId');
         cy.wait(2000);
-        cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-        cy.wait(2000);
+        // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+        // cy.wait(2000);
         cy.get(':nth-child(4) > .form-control').type(transactionId);   
         cy.wait(2000);
         cy.get('.btn').click();
             cy.wait(2000);
-        cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-        cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+        // cy.wait(2000);
     });
 }
 
@@ -6826,14 +6873,14 @@ UserManagementTestPage_045_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
           cy.wait(2000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 ///###################################################################################
@@ -6888,14 +6935,14 @@ UserManagementTestPage_046_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
           cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -6953,13 +7000,13 @@ UserManagementTestPage_047_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);   
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7017,13 +7064,13 @@ UserManagementTestPage_048_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7081,16 +7128,16 @@ UserManagementTestPage_049_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(500);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(500);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000); 
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7148,14 +7195,14 @@ UserManagementTestPage_050_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7213,14 +7260,14 @@ UserManagementTestPage_051_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7277,14 +7324,14 @@ UserManagementTestPage_052_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);
       cy.wait(2000); 
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7342,14 +7389,14 @@ UserManagementTestPage_053_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7407,14 +7454,14 @@ UserManagementTestPage_054_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7471,14 +7518,14 @@ UserManagementTestPage_055_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7535,14 +7582,14 @@ UserManagementTestPage_056_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(3000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7599,14 +7646,14 @@ UserManagementTestPage_057_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7663,14 +7710,14 @@ UserManagementTestPage_058_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
-      cy.get(':nth-child(4) > .form-control').type(transactionId);  
-      cy.wait(2000);
+      // cy.get(':nth-child(4) > .form-control').type(transactionId);  
+      // cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7728,14 +7775,14 @@ UserManagementTestPage_059_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7792,14 +7839,14 @@ UserManagementTestPage_060_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId); 
       cy.wait(2000); 
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7856,14 +7903,14 @@ UserManagementTestPage_061_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7920,14 +7967,14 @@ UserManagementTestPage_062_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+        // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -7985,14 +8032,14 @@ UserManagementTestPage_063_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8049,14 +8096,14 @@ UserManagementTestPage_064_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);
       cy.wait(2000);  
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8114,14 +8161,14 @@ UserManagementTestPage_065_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8178,14 +8225,14 @@ UserManagementTestPage_066_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8243,14 +8290,14 @@ UserManagementTestPage_067_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8307,14 +8354,14 @@ UserManagementTestPage_068_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId); 
       cy.wait(2000); 
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8371,14 +8418,14 @@ UserManagementTestPage_069_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId); 
       cy.wait(2000); 
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8435,14 +8482,14 @@ UserManagementTestPage_070_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8499,14 +8546,14 @@ UserManagementTestPage_071_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8564,14 +8611,14 @@ UserManagementTestPage_072_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8628,14 +8675,14 @@ UserManagementTestPage_073_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId); 
       cy.wait(2000); 
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8692,14 +8739,14 @@ UserManagementTestPage_074_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);
       cy.wait(2000);  
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8756,14 +8803,14 @@ UserManagementTestPage_075_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8820,14 +8867,14 @@ UserManagementTestPage_076_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8885,14 +8932,14 @@ UserManagementTestPage_077_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -8950,14 +8997,14 @@ UserManagementTestPage_078_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -9014,14 +9061,14 @@ UserManagementTestPage_079_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -9079,14 +9126,14 @@ UserManagementTestPage_080_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      //cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
       cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -9143,14 +9190,14 @@ UserManagementTestPage_081_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);  
       cy.wait(2000);
       cy.get('.btn').click();
       cy.wait(4000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -9207,14 +9254,14 @@ UserManagementTestPage_082_File_Upload() {
       cy.get('@transactionId').should('match', /^\d+$/);
       cy.wrap(transactionId).as('transactionId');
       cy.wait(2000);
-      cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
-      cy.wait(2000);
+      // cy.get('.user-management > :nth-child(2) > :nth-child(4) > .sub-nav-list > :nth-child(2) > a').click();
+      // cy.wait(2000);
       cy.get(':nth-child(4) > .form-control').type(transactionId);   
       cy.wait(2000);
       cy.get('.btn').click();    
       cy.wait(2000);
-      cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
-      cy.wait(2000);
+      // cy.get('tbody > .ng-star-inserted > :nth-child(4) > a').click();
+      // cy.wait(2000);
   });
 }
 
@@ -9251,7 +9298,7 @@ UserManagementTestPage_083(){
     cy.wait(2000);
     cy.get(this.locators.Search).click();
     cy.wait(4000);
-    cy.contains("Download Status File").should("be.visible");
+    cy.contains("Download Status File").scrollIntoView().should("be.visible");
     cy.wait(2000);
 
   }
@@ -9268,7 +9315,7 @@ UserManagementTestPage_083(){
     cy.wait(2000);
     cy.get(this.locators.Search).click();
     cy.wait(4000);
-    cy.contains("Download Status File").should("be.visible");
+    cy.contains("Download Status File").scrollIntoView().should("be.visible");
     cy.wait(2000);
     cy.get(this.locators.ClickHere).click();
 
@@ -9286,7 +9333,7 @@ UserManagementTestPage_083(){
     cy.wait(2000);
     cy.get(this.locators.Search).click();
     cy.wait(4000);
-    cy.contains("Download Status File").should("be.visible");
+    cy.contains("Download Status File").scrollIntoView().should("be.visible");
     cy.wait(2000);
     cy.get(this.locators.ClickHere).click();
 

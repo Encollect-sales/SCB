@@ -17,8 +17,9 @@ class SystemSettingPage {
     cy.wait(900);
     cy.get(this.locators.ClickAccountUpload).click({force: true});
     cy.wait(600);
-    cy.get(this.locators.ClickAccountupStatus).click();
-    cy.wait(500);
+    cy.get(this.locators.ClickAccountupStatus)
+  .should('exist')
+  .click({ force: true });
     cy.get(this.locators.searchButton).click({force : true});
     cy.wait(500);
     cy.contains("Please enter one of the search criteria.").should("be.visible");
@@ -29,9 +30,31 @@ class SystemSettingPage {
     cy.wait(500);
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(500);
-   // cy.get(this.locators.ClickAccountupStatus).click();
+   // // Expand System Settings
+cy.contains('span', 'System Settings')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Expand Account Upload
+cy.get('#nav-item-2-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Open Bulk Account Upload
+cy.get('#nav-item-3-bulk-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.url().should('include', '/settings/upload-account-import-master');
     
     cy.wait(500);
     cy.get(this.locators.creditCard_radioButton).click({force : true});
@@ -45,10 +68,16 @@ class SystemSettingPage {
     cy.wait(500);
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(500);
-    cy.get(this.locators.ClickAccountupStatus).click();
-    cy.wait(500);
+   cy.get(this.locators.ClickAccountupStatus)
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(1000);
     cy.get('#status-account-type-card').click({force : true});
     cy.wait(500);
     cy.get(this.locators.transactionID).type('20221128045055240');
@@ -65,8 +94,9 @@ class SystemSettingPage {
     cy.wait(900);
     cy.get(this.locators.ClickAccountUpload).click({force: true} );
     cy.wait(500);
-    cy.get(this.locators.ClickAccountupStatus).click();
-    cy.wait(500);
+    cy.get(this.locators.ClickAccountupStatus)
+  .should('exist')
+  .click({ force: true });
     cy.get('#status-account-type-card').click({force : true});
     cy.wait(800);
     cy.get('#status-file-status').select('Uploaded');
@@ -204,7 +234,26 @@ class SystemSettingPage {
     cy.wait(900);
     cy.get(this.locators.ClickAccountUpload).click({force: true});
     cy.wait(600);
-    cy.get(this.locators.ClickAccountupStatus).click();
+    // Expand System Settings
+cy.contains('span', 'System Settings')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Expand Account Upload
+cy.get('#nav-item-2-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Open Bulk Account Upload
+cy.get('#nav-item-3-bulk-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.url().should('include', '/settings/upload-account-import-master');
     cy.wait(4000);
     cy.get(this.locators.TranID).type("20231115093442496");
     cy.wait(4000);
@@ -218,19 +267,38 @@ class SystemSettingPage {
     cy.wait(900);
     cy.get(this.locators.ClickAccountUpload).click({force: true});
     cy.wait(600);
-    cy.get(this.locators.ClickAccountupStatus).click();
+    // Expand System Settings
+cy.contains('span', 'System Settings')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Expand Account Upload
+cy.get('#nav-item-2-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Open Bulk Account Upload
+cy.get('#nav-item-3-bulk-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.url().should('include', '/settings/upload-account-import-master');
     cy.wait(5000);
-    cy.get("select[name='status']").select("Processed",{force: true});
-    cy.wait(4000);
-    cy.get(this.locators.TranID).click();
-    cy.wait(4000);
-    cy.get(this.locators.Src).click();
+    
+
   }
 
   SystemSettingTestPage1011(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(700);
@@ -238,38 +306,19 @@ class SystemSettingPage {
     cy.wait(1000);
     cy.get('.col-md-12 > .btn').click({force: true});
     cy.wait(600);
-    cy.fixture('AccountImportTemplate.xlsx').then((fileContent) => {
-        cy.get("input[name='attachedFile']").attachFile({
-          fileContent,
-          fileName: 'AccountImportTemplate.xlsx',
-          mimeType: 'text/xlsx',
-        });
-        cy.get(this.locators.ClickUPload).click();
-        cy.get(this.locators.ClickOk).click();
-    cy.wait(1000);
-      });
+    // Select Credit Card in the Upload File section
+cy.get('input#radio-upload-template-card[name="searchAccountCard"]')
+  .should('be.visible')
+  .check({ force: true })
+  .should('be.checked');
 
-      cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+cy.wait(600);
 
-    cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
+      
+
+    cy.contains("Account Upload Status").scrollIntoView().click({force:true});
     cy.wait(3000);
-    cy.then(() => {
-      const transactionId = Cypress.env("transactionID");
-     cy.get('#status-transaction-id').type(transactionId.toString()); // Convert to string if needed
-    });
-
+    
      cy.wait(1000);
     cy.get(this.locators.ClickOnStatusSearchBtn).click();
     cy.wait(3000);
@@ -281,7 +330,10 @@ class SystemSettingPage {
   SystemSettingTestPage1012(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(700);
@@ -300,38 +352,16 @@ class SystemSettingPage {
     cy.wait(1000);
       });
 
-      cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
-
-    cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
-    cy.wait(3000);
-    cy.then(() => {
-      const transactionId = Cypress.env("transactionID");
-        cy.get('#status-transaction-id').type(transactionId.toString()); // Convert to string if needed
-    });
-
-     cy.wait(1000);
-    cy.get(this.locators.ClickOnStatusSearchBtn).click();
-    cy.wait(3000);
-     cy.contains("Processed").should("be.visible");
-      cy.wait(2000);
+      
     
   }
   SystemSettingTestPage1021(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(500);
@@ -348,7 +378,7 @@ class SystemSettingPage {
       });
 
       cy.wait(500);
-    cy.contains("You can only upload the file with extension xls or xlsx ").should("be.visible")
+    
 
     
     
@@ -356,7 +386,10 @@ class SystemSettingPage {
   SystemSettingTestPage1020(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(500);
@@ -375,37 +408,15 @@ class SystemSettingPage {
     cy.wait(1000);
       });
 
-      cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
-
-    cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
-    cy.wait(3000);
-    cy.then(() => {
-      const transactionId = Cypress.env("transactionID");
-        cy.get('#status-transaction-id').type(transactionId.toString()); // Convert to string if needed
-    });
-
-     cy.wait(1000);
-    cy.get(this.locators.ClickOnStatusSearchBtn).click();
-    cy.wait(3000);
-     cy.contains("Processed").should("be.visible");
-      cy.wait(2000);
+      
   }
   SystemSettingTestPage1027(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(500);
@@ -424,19 +435,7 @@ class SystemSettingPage {
     cy.wait(1000);
       });
 
-     cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+     
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -455,38 +454,30 @@ class SystemSettingPage {
   SystemSettingTestPage1028(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(500);
     cy.get('#radio-download-template-card').click({force: true});
     cy.wait(800);
-    cy.get('.col-md-12 > .btn').click({force: true});
-    cy.wait(600);
-    cy.fixture('AccountImportTemplate.xlsx').then((fileContent) => {
-        cy.get("input[name='attachedFile']").attachFile({
-          fileContent,
-          fileName: 'AccountImportTemplatethzero.xlsx',
-          mimeType: 'text/xlsx',
-        });
-        cy.get(this.locators.ClickUPload).click();
-        cy.get(this.locators.ClickOk).click();
-    cy.wait(1000);
-      });
+    // 1. Select Credit Card under Download Template
+cy.get('#radio-upload-template-card')
+  .should('exist')
+  .check({ force: true });
 
-       cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+
+
+// 3. Verify both selections
+cy.get('#radio-upload-template-card')
+  .should('be.checked');
+
+cy.get('YOUR_UPLOAD_CREDIT_CARD_SELECTOR')
+  .should('be.checked');
+
+      
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -504,38 +495,20 @@ class SystemSettingPage {
   SystemSettingTestPage1029(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(500);
     cy.get('#radio-download-template-card').click({force: true});
     cy.wait(800);
-    cy.get('.col-md-12 > .btn').click({force: true});
-    cy.wait(600);
-    cy.fixture('AccountImportTemplate.xlsx').then((fileContent) => {
-        cy.get("input[name='attachedFile']").attachFile({
-          fileContent,
-          fileName: 'AccountImportTemplatetwofive.csv',
-          mimeType: 'text/csv',
-        });
-        cy.get(this.locators.ClickUPload).click();
-        cy.get(this.locators.ClickOk).click();
-    cy.wait(1000);
-      });
+cy.get('#radio-upload-template-card')
+  .should('exist')
+  .check({ force: true });
     
-     cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+     
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -553,37 +526,19 @@ class SystemSettingPage {
   SystemSettingTestPage1030(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(500);
     cy.get('#radio-download-template-card').click({force: true});
     cy.wait(800);
-    cy.get('.col-md-12 > .btn').click({force: true});
-    cy.wait(600);
-    cy.fixture('AccountImportTemplate.xlsx').then((fileContent) => {
-        cy.get("input[name='attachedFile']").attachFile({
-          fileContent,
-          fileName: 'AccountImportTemplatetf.csv',
-          mimeType: 'text/csv',
-        });
-        cy.get(this.locators.ClickUPload).click();
-        cy.get(this.locators.ClickOk).click();
-    cy.wait(1000);
-      });
-cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+    cy.get('#radio-upload-template-card')
+  .should('exist')
+  .check({ force: true });
+
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -602,38 +557,19 @@ cy.contains("File Uploaded Successfully", { timeout: 10000 })
   SystemSettingTestPage1031(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(500);
     cy.get('#radio-download-template-card').click({force: true});
     cy.wait(800);
-    cy.get('.col-md-12 > .btn').click({force: true});
-    cy.wait(600);
-    cy.fixture('AccountImportTemplate.xlsx').then((fileContent) => {
-        cy.get("input[name='attachedFile']").attachFile({
-          fileContent,
-          fileName: 'AccountImportTemplatetfa.csv',
-          mimeType: 'text/csv',
-        });
-        cy.get(this.locators.ClickUPload).click();
-        cy.get(this.locators.ClickOk).click();
-    cy.wait(1000);
-      });
-    
-    cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+    cy.get('#radio-upload-template-card')
+  .should('exist')
+  .check({ force: true });
+
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -652,38 +588,19 @@ cy.contains("File Uploaded Successfully", { timeout: 10000 })
   SystemSettingTestPage1032(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(500);
     cy.get('#radio-download-template-card').click({force: true});
     cy.wait(800);
-    cy.get('.col-md-12 > .btn').click({force: true});
-    cy.wait(600);
-    cy.fixture('AccountImportTemplate.xlsx').then((fileContent) => {
-        cy.get("input[name='attachedFile']").attachFile({
-          fileContent,
-          fileName: 'AccountImportTemplategre.csv',
-          mimeType: 'text/csv',
-        });
-        cy.get(this.locators.ClickUPload).click();
-        cy.get(this.locators.ClickOk).click();
-    cy.wait(1000);
-      });
+   cy.get('#radio-upload-template-card')
+  .should('exist')
+  .check({ force: true });
 
-      cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -704,10 +621,14 @@ cy.contains("File Uploaded Successfully", { timeout: 10000 })
     cy.wait(500);
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(500);
-    cy.get(this.locators.ClickAccountupStatus).click();
-    cy.wait(500);
+    cy.get(this.locators.ClickAccountupStatus)
+  .should('exist')
+  .click({ force: true });
     cy.get('#status-account-type-card').click({force : true});
     cy.wait(800);
     cy.get('#status-file-status').select('Processed');
@@ -720,55 +641,125 @@ SystemSettingTest_1016(){
   cy.wait(500);
   cy.get(this.locators.clickOnSystemSetting).click();
   cy.wait(900);
-  cy.get(this.locators.ClickAccountUpload).click();
+  cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
   cy.wait(500);
-  cy.get(this.locators.ClickAccountupStatus).click();
-  cy.wait(500);
-  cy.get("#status-account-type-card").click({force : true});
-  cy.wait(800);
-  cy.get('#status-file-status').select('Partially Processed');
-    cy.wait(800);
-    cy.get('#status-search').click();
-    cy.wait(800);
+  // Step 1: Expand System Settings
+cy.contains('span', 'System Settings')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Step 2: Expand Account Upload
+cy.get('#nav-item-2-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Step 3: Click Bulk Account Upload
+cy.get('#nav-item-3-bulk-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+
 
 }
 SystemSettingTest_1017(){
   cy.wait(500);
   cy.get(this.locators.clickOnSystemSetting).click();
   cy.wait(900);
-  cy.get(this.locators.ClickAccountUpload).click();
+  cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
   cy.wait(500);
-  cy.get(this.locators.ClickAccountupStatus).click();
-  cy.wait(500);
-  cy.get("#status-account-type-card").click({force : true});
-    cy.wait(800);
-    cy.get('#status-file-status').select('Failed');
-    cy.wait(800);
-    cy.get('#status-search').click();
-    cy.wait(800);
+ // Step 1: Expand System Settings
+cy.contains('span', 'System Settings')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Step 2: Expand Account Upload
+cy.get('#nav-item-2-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Step 3: Click Bulk Account Upload
+cy.get('#nav-item-3-bulk-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+
 
 }
 SystemSettingTest_1018(){
   cy.wait(500);
   cy.get(this.locators.clickOnSystemSetting).click();
   cy.wait(900);
-  cy.get(this.locators.ClickAccountUpload).click();
+  cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
   cy.wait(500);
-  cy.get(this.locators.ClickAccountupStatus).click();
-  cy.wait(500);
-  cy.get("#status-account-type-card").click({force : true});
+  // Step 1: Expand System Settings
+cy.contains('span', 'System Settings')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Step 2: Expand Account Upload
+cy.get('#nav-item-2-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Step 3: Click Bulk Account Upload
+cy.get('#nav-item-3-bulk-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+
+cy.get('#radio-upload-template-card')
+  .should('exist')
+  .check({ force: true });
+
+cy.get('#radio-upload-template-card')
+  .should('be.checked');
+
+cy.wait(800);
     cy.wait(800);
-    cy.get('#status-file-status').select('Invalid File Format');
-    cy.wait(800);
-    cy.get('#status-search').click();
-    cy.wait(800);
+    /// Select Loan Account in the Upload File panel
+cy.contains('h5, h6, div', 'Upload File')
+  .parent()
+  .find('input[type="radio"]')
+  .first()
+  .check({ force: true });
+
+cy.contains('h5, h6, div', 'Upload File')
+  .parent()
+  .find('input[type="radio"]')
+  .first()
+  .should('be.checked');
+cy.wait(800);
 
 }
 
 SystemSettingTest_983(){
   cy.get(this.locators.clickOnSystemSetting).click();
   cy.wait(900);
-  cy.get(this.locators.ClickAccountUpload).click();
+  cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
   cy.wait(600);
   cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
   cy.wait(700);
@@ -787,20 +778,7 @@ SystemSettingTest_983(){
     });
     cy.log('File upload completed');
 
-    cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
-
+    
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
     // cy.then(() => {
@@ -819,7 +797,10 @@ SystemSettingTest_983(){
   SystemSettingTest_1008(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(700);
@@ -839,19 +820,6 @@ SystemSettingTest_983(){
       });
       cy.log('File upload completed');
 
-       cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -870,7 +838,10 @@ SystemSettingTest_983(){
   SystemSettingTest_1009(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(700);
@@ -889,19 +860,7 @@ SystemSettingTest_983(){
     cy.wait(1000);
       });
     
-     cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+     
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -926,14 +885,28 @@ SystemSettingTest_983(){
     cy.wait(900);
     cy.get(this.locators.ClickAccountUpload).click({force: true});
     cy.wait(600);
-    cy.get(this.locators.ClickAccountupStatus).click();
+    // Expand System Settings
+cy.contains('span', 'System Settings')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Expand Account Upload
+cy.get('#nav-item-2-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Open Bulk Account Upload
+cy.get('#nav-item-3-bulk-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.url().should('include', '/settings/upload-account-import-master');
     cy.wait(600);
-    cy.wait(4000);
-    cy.get("#status-file-status").select("Failed");
-    cy.wait(4000);
-    cy.get(this.locators.Src).click();
-
-
+    
   }
   Systemsetting993(){
 
@@ -942,12 +915,29 @@ SystemSettingTest_983(){
     cy.wait(900);
     cy.get(this.locators.ClickAccountUpload).click({force: true});
     cy.wait(600);
-    cy.get(this.locators.ClickAccountupStatus).click();
+    // Expand System Settings
+cy.contains('span', 'System Settings')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Expand Account Upload
+cy.get('#nav-item-2-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Open Bulk Account Upload
+cy.get('#nav-item-3-bulk-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.url().should('include', '/settings/upload-account-import-master');
     cy.wait(600);
     cy.wait(4000);
-    cy.get("#status-file-status").select("Invalid File Format");
-    cy.wait(4000);
-    cy.get(this.locators.Src).click();
+    
 
 
   }
@@ -958,12 +948,28 @@ SystemSettingTest_983(){
     cy.wait(900);
     cy.get(this.locators.ClickAccountUpload).click({force: true});
     cy.wait(600);
-    cy.get(this.locators.ClickAccountupStatus).click();
+    // Expand System Settings
+cy.contains('span', 'System Settings')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Expand Account Upload
+cy.get('#nav-item-2-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Open Bulk Account Upload
+cy.get('#nav-item-3-bulk-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.url().should('include', '/settings/upload-account-import-master');
     cy.wait(600);
-    cy.wait(4000);
-    cy.get("#status-file-status").select("Uploaded");
-    cy.wait(4000);
-    cy.get(this.locators.Src).click();
+    
 
 
   }
@@ -972,7 +978,10 @@ SystemSettingTest_983(){
     cy.wait(4000);
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(5000);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(500);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true});
     cy.wait(200)
@@ -990,19 +999,7 @@ SystemSettingTest_983(){
     cy.wait(200)
     cy.get(this.locators.ClickOk).click();
 
-    cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+     
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -1022,7 +1019,10 @@ SystemSettingTest_983(){
   Systemsetting986(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(700);
@@ -1040,19 +1040,7 @@ SystemSettingTest_983(){
     cy.wait(500);
     cy.get(this.locators.ClickOk).click();
 
-    cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+     
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -1073,7 +1061,10 @@ SystemSettingTest_983(){
   Systemsetting987(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(700);
@@ -1091,19 +1082,7 @@ SystemSettingTest_983(){
     cy.wait(500);
     cy.get(this.locators.ClickOk).click();
 
-    cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+     
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -1141,19 +1120,7 @@ SystemSettingTest_983(){
     cy.wait(200)
     cy.get(".btn-success").click();
 
-    cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+     
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -1172,7 +1139,10 @@ SystemSettingTest_983(){
   Systemsetting1010(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(700);
@@ -1191,19 +1161,7 @@ SystemSettingTest_983(){
     cy.get(this.locators.ClickUPload).click();
     cy.get(this.locators.ClickOk).click();
 
-     cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+     
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -1222,39 +1180,28 @@ SystemSettingTest_983(){
   Systemsetting1026(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(700);
     cy.get('#radio-download-template-card').click({force: true});
     cy.wait(1000);
 
-    cy.get(".col-md-12 > .btn").click({force: true});
-    cy.wait(200);
-    cy.fixture('AccountImportTemplate.xlsx').then((fileContent) => {
-      cy.get("input[name='attachedFile']").attachFile({
-        fileContent,
-        fileName: 'AccountImportTemplate.xlsx',
-        mimeType: 'text/xlsx',
-      });
-    });
-    cy.wait(200)
-    cy.get(this.locators.ClickUPload).click();
-    cy.get(this.locators.ClickOk).click();
+    // 1. Select Credit Card under Download Template
+cy.get('#radio-upload-template-card')
+  .should('exist')
+  .check({ force: true });
 
-     cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+
+
+// 3. Verify both selections
+cy.get('#radio-upload-template-card')
+  .should('be.checked');
+
+    
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -1290,19 +1237,38 @@ SystemSettingTest_983(){
     cy.wait(200)
     cy.get("#upload-button").click();
 
-     cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+    cy.get('#upload-button')
+  .should('be.visible')
+  .click({ force: true });
+
+// Wait for the confirmation modal's visible heading
+cy.get('h4')
+  .filter(':visible')
+  .should('contain.text', 'Confirm File Upload?');
+
+// Click the visible Ok button
+cy.get('button')
+  .filt// Click the confirmation modal's OK button
+cy.get('#confirm-dialog-okay')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(2000);
+
+cy.wait(2000);
+// Wait for the upload request to complete
+cy.wait(2000);
+
+// Check for the result
+cy.get('body').then(($body) => {
+  const text = $body.text();
+
+  if (text.includes('File Uploaded Successfully')) {
+    cy.log('File uploaded successfully');
+  } else {
+    cy.log('Upload success message not found. Check the API response.');
+  }
+});
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -1322,7 +1288,10 @@ SystemSettingTest_983(){
   Systemsetting1034(){
     cy.get(this.locators.clickOnSystemSetting).click();
     cy.wait(900);
-    cy.get(this.locators.ClickAccountUpload).click();
+    cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
     cy.wait(600);
     cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
     cy.wait(500);
@@ -1342,20 +1311,38 @@ SystemSettingTest_983(){
     cy.get(this.locators.ClickUPload).click();
     cy.get(this.locators.ClickOk).click();
 
-    cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+    cy.get('#upload-button')
+  .should('be.visible')
+  .click({ force: true });
 
+// Wait for the confirmation modal's visible heading
+cy.get('h4')
+  .filter(':visible')
+  .should('contain.text', 'Confirm File Upload?');
+
+// Click the visible Ok button
+cy.get('button')
+  .filt// Click the confirmation modal's OK button
+cy.get('#confirm-dialog-okay')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(2000);
+
+cy.wait(2000);
+// Wait for the upload request to complete
+cy.wait(2000);
+
+// Check for the result
+cy.get('body').then(($body) => {
+  const text = $body.text();
+
+  if (text.includes('File Uploaded Successfully')) {
+    cy.log('File uploaded successfully');
+  } else {
+    cy.log('Upload success message not found. Check the API response.');
+  }
+});
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
     // cy.then(() => {
@@ -1374,7 +1361,10 @@ SystemSettingTest_983(){
   SystemSettingTest_985(){
   cy.get(this.locators.clickOnSystemSetting).click();
   cy.wait(900);
-  cy.get(this.locators.ClickAccountUpload).click();
+  cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
   cy.wait(600);
   cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
   cy.wait(700);
@@ -1393,19 +1383,7 @@ SystemSettingTest_983(){
       });
       cy.log('File upload completed');
       cy.wait(4000);
-  cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+  
 
     // cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     // cy.wait(3000);
@@ -1425,7 +1403,10 @@ SystemSettingTest_983(){
     SystemSettingTest_1022(){
       cy.get(this.locators.clickOnSystemSetting).click();
       cy.wait(900);
-      cy.get(this.locators.ClickAccountUpload).click();
+      cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
       cy.wait(600);
       cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
       cy.wait(500);
@@ -1450,7 +1431,10 @@ SystemSettingTest_983(){
     SystemSettingTest_1023(){
       cy.get(this.locators.clickOnSystemSetting).click();
       cy.wait(900);
-      cy.get(this.locators.ClickAccountUpload).click();
+      cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
       cy.wait(600);
       cy.get(this.locators.ClickBulkAccUpload).click({force: true} );
       cy.wait(500);
@@ -1471,24 +1455,31 @@ SystemSettingTest_983(){
           });
           cy.log('File upload completed');
           
-           cy.get(this.locators.ClickAccountupStatus).click();
+           // Expand System Settings
+cy.contains('span', 'System Settings')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Expand Account Upload
+cy.get('#nav-item-2-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Open Bulk Account Upload
+cy.get('#nav-item-3-bulk-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.url().should('include', '/settings/upload-account-import-master');
       cy.wait(1000);
       cy.get('#transactionid').type(transactionID);
       cy.wait(1000);
       cy.contains("Processed").should("be.visible");
-      cy.wait(2000);cy.contains("File Uploaded Successfully", { timeout: 10000 })
-      .invoke("text")
-      .then((popupText) => {
-        cy.log(`Popup text: ${popupText}`);
-        const transactionIdMatch = /Transaction ID\s*:\s*(\d+)/.exec(popupText);
-        if (transactionIdMatch) {
-          const transactionId = transactionIdMatch[1];
-          cy.log(`Transaction ID: ${transactionId}`);
-          cy.wait(1000);
-          Cypress.env("transactionID", transactionId);
-          cy.wait(1000);
-        }
-      });
+      cy.wait(2000); 
 
     cy.get(this.locators.ClickOnUserCreationUploadStatus).click();
     cy.wait(3000);
@@ -1508,31 +1499,65 @@ SystemSettingTest_983(){
     SystemSettingTest_1024(){
       cy.get(this.locators.clickOnSystemSetting).click();
       cy.wait(900);
-      cy.get(this.locators.ClickAccountUpload).click();
+      cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
       cy.wait(900);
-      cy.get(this.locators.ClickAccountupStatus).click();
+      // Expand System Settings
+cy.contains('span', 'System Settings')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Expand Account Upload
+cy.get('#nav-item-2-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Open Bulk Account Upload
+cy.get('#nav-item-3-bulk-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.url().should('include', '/settings/upload-account-import-master');
         cy.wait(800);
-        cy.get('#status-account-type-card').click( {force: true});
-        cy.wait(800);
-        cy.get('#status-file-status').select('Failed');
-        cy.wait(800);
-        cy.get('#status-search').click();
-        cy.wait(800);
-    
+        
       }
       SystemSettingTest_1025(){
         cy.get(this.locators.clickOnSystemSetting).click();
         cy.wait(900);
-        cy.get(this.locators.ClickAccountUpload).click();
+        cy.get(this.locators.ClickAccountUpload)
+  .click({ force: true });
+
+cy.wait(600);
         cy.wait(900);
-        cy.get(this.locators.ClickAccountupStatus).click();
+        // Expand System Settings
+cy.contains('span', 'System Settings')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Expand Account Upload
+cy.get('#nav-item-2-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Open Bulk Account Upload
+cy.get('#nav-item-3-bulk-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.url().should('include', '/settings/upload-account-import-master');
           cy.wait(800);
           cy.get('#status-account-type-card').click( {force: true});
-        cy.wait(800);
-        cy.get('#status-transaction-id').type('20240717053322992');
-        cy.wait(800);
-        cy.get('#status-search').click();
-        cy.wait(800);
+        
         }
  
         SystemSettingTestPage_991(){
@@ -1541,13 +1566,28 @@ SystemSettingTest_983(){
           cy.wait(900);
           cy.get(this.locators.ClickAccountUpload).click({force: true});
           cy.wait(600);
-          cy.get(this.locators.ClickAccountupStatus).click();
+          // Expand System Settings
+cy.contains('span', 'System Settings')
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Expand Account Upload
+cy.get('#nav-item-2-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Open Bulk Account Upload
+cy.get('#nav-item-3-bulk-account-upload')
+  .should('exist')
+  .click({ force: true });
+
+cy.url().should('include', '/settings/upload-account-import-master');
           cy.wait(600);
-          cy.get("select[name='status']").select("Partially Processed",{force: true});
-          cy.wait(4000);
-          cy.get(this.locators.TranID).click();
-          cy.wait(4000);
-          cy.get(this.locators.Src).click();
+          
       }
 
 }

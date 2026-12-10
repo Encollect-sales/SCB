@@ -89,6 +89,7 @@ describe('Notice Bulk Upload - Upload a file exceeding the maximum allowed rows 
             //====================================================
 
             legalPage.UploadLegalNoticeTemplate(fileName);
+            legalPage.VerifyUploadNoticeFailed();
 
             // Expectation: System is expected to reject or truncate per the defined limit.
             // TODO: replace with a concrete VerifyNoticeUploadStatus(...) call

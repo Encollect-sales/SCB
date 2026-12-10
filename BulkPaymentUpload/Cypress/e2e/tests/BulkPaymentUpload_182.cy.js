@@ -130,7 +130,7 @@ describe('Bulk Payment Upload - Cheque Mode', () => {
 
             cy.task('moveAllDownloadsToFixtures');
 
-            paymentPage.BulkPaymentUpload_Success();
+            paymentPage.BulkPaymentUpload_Processed();
         });
 
     });

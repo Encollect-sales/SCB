@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-26T13:47:25.527Z",
+    "end": "2026-11-26T13:48:38.392Z",
+    "duration": 72865,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "ef12ad22-073c-4a52-abd4-933c755418da",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\BulkPaymentUpload_03.cy.js",
+      "file": "cypress\\e2e\\tests\\BulkPaymentUpload_03.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "d067927f-6849-42b6-ab80-f564f44f87e0",
+          "title": "Bulk Payment Upload - Verify invalid PDF upload",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Bulk Payment Upload - TC_ID_03",
+              "fullTitle": "Bulk Payment Upload - Verify invalid PDF upload Bulk Payment Upload - TC_ID_03",
+              "timedOut": null,
+              "duration": 57308,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(7000);\n  paymentPage.BulkPaymentUpload_03();\n});",
+              "err": {},
+              "uuid": "08b674c8-899e-49ac-bb20-984655212698",
+              "parentUUID": "d067927f-6849-42b6-ab80-f564f44f87e0",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "08b674c8-899e-49ac-bb20-984655212698"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 57308,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

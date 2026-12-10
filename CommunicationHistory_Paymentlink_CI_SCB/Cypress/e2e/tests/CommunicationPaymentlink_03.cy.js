@@ -27,7 +27,7 @@ describe('Communication Template - Payment Link for Email', () => {
             communicationTemplatePage.NavigateToCreateCommunicationTemplate();
             communicationTemplatePage.selectChannelType('Email');
             communicationTemplatePage.enterTemplateName();
-            communicationTemplatePage.selectEntryPoint('Collection');
+            communicationTemplatePage.selectEntryPoint('Account');
             communicationTemplatePage.selectTone('Soft');
             communicationTemplatePage.SelectRecipientType('Customer');
             communicationTemplatePage.EnterHeader();

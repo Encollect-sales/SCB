@@ -1,12 +1,15 @@
-const xlsx = require('xlsx');
+// cypress/e2e/utils/excelutils.js
+const xlsx = require("xlsx");
+const ExcelJS = require("exceljs");
+const fs = require("fs");
 
+// keep reading with xlsx, it's fine for read-only
 const readExcelFile = (filePath) => {
   try {
     const workbook = xlsx.readFile(filePath);
     const sheetsData = {};
-    workbook.SheetNames.forEach((sheetName) => {
-      const sheet = workbook.Sheets[sheetName];
-      sheetsData[sheetName] = xlsx.utils.sheet_to_json(sheet);
+    workbook.SheetNames.forEach((name) => {
+      sheetsData[name] = xlsx.utils.sheet_to_json(workbook.Sheets[name]);
     });
     return sheetsData;
   } catch (error) {
@@ -15,28 +18,23 @@ const readExcelFile = (filePath) => {
   }
 };
 
-const writeExcelFile = (filePath, sheetName, data) => {
-  let workbook;
-  try {
-    workbook = xlsx.readFile(filePath);
-  } catch (e) {
-    workbook = xlsx.utils.book_new();
+const writeExcelFile = async (filePath, sheetName, data) => {
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`Excel file not found: ${filePath}`);
   }
 
-  let worksheet = workbook.Sheets[sheetName];
-  if (!worksheet) {
-    worksheet = xlsx.utils.aoa_to_sheet([[]]);
-    xlsx.utils.book_append_sheet(workbook, worksheet, sheetName);
-  }
+  const wb = new ExcelJS.Workbook();
+  await wb.xlsx.readFile(filePath);
 
-  Object.entries(data).forEach(([cellRef, value]) => {
-    const cell = xlsx.utils.decode_cell(cellRef);
-    xlsx.utils.sheet_add_aoa(worksheet, [[value]], { origin: cell });
+  const ws = wb.getWorksheet(sheetName) || wb.worksheets[0];
+  if (!ws) throw new Error(`No worksheet found in ${filePath}`);
+
+  Object.entries(data).forEach(([address, value]) => {
+    ws.getCell(address).value = value;
   });
 
-  xlsx.writeFile(workbook, filePath);
-  return null; // Return null to indicate that the task was handled
+  await wb.xlsx.writeFile(filePath);
+  return null;
 };
-
 
 module.exports = { readExcelFile, writeExcelFile };

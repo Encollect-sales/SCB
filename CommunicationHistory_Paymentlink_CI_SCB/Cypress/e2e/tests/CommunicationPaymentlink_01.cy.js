@@ -25,7 +25,9 @@ describe('Communication Template - Verify Payment Link Variable Availability', (
                 }
             });
             communicationTemplatePage.NavigateToCreateCommunicationTemplate();
-            communicationTemplatePage.selectEntryPoint();
+            communicationTemplatePage.selectChannelType('Notification');
+            communicationTemplatePage.selectEntryPoint('Account');
+            
             communicationTemplatePage.verifyPaymentLinkVariableAvailable();
         });
     });

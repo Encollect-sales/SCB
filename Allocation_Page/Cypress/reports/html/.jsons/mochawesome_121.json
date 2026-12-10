@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-26T16:25:24.265Z",
+    "end": "2026-11-26T16:26:27.074Z",
+    "duration": 62809,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "41f65201-b7d4-4bd4-bf65-083b86be83ba",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AllocationPage_0208.cy.js",
+      "file": "cypress\\e2e\\tests\\AllocationPage_0208.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "2872e193-a86c-499c-a792-04aa299addc2",
+          "title": "Agent Bulk Allocation | Customer Level | Credit Card | Staff | Agent | 0208",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "0208 | Empty file upload | Status should be Failed",
+              "fullTitle": "Agent Bulk Allocation | Customer Level | Credit Card | Staff | Agent | 0208 0208 | Empty file upload | Status should be Failed",
+              "timedOut": null,
+              "duration": 56465,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": "{\n  \"title\": \"cypress-mochawesome-reporter-screenshots\",\n  \"value\": [\n    [\n      \"\\\\AllocationPage_0208.cy.js\\\\Agent Bulk Allocation  Customer Level  Credit Card  Staff  Agent  0208 -- 0208  Empty file upload  Status should be Failed (failed).png\"\n    ]\n  ]\n}",
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login2').then(user => {\n  // Login\n  loginPage.login(user.Companyname, user.email, user.password);\n  // Execute testcase\n  allocationPage.Agent_Bulk_allocation_customer_credit_card_account_staff_agent_0208();\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#account-type-cc`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#account-type-cc`, but never found it.\n    at AllocationPage.Agent_Bulk_allocation_customer_credit_card_account_staff_agent_0208 (webpack:///./cypress/e2e/pages/AllocationPage.js:5598:5)\n    at Context.eval (webpack:///./cypress/e2e/tests/AllocationPage_0208.cy.js:38:13)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "a08be69c-4031-47e5-b698-18d84acdba91",
+              "parentUUID": "2872e193-a86c-499c-a792-04aa299addc2",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "a08be69c-4031-47e5-b698-18d84acdba91"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 56465,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

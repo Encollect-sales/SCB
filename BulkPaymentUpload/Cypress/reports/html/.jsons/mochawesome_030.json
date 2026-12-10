@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-26T14:39:03.648Z",
+    "end": "2026-11-26T14:40:26.005Z",
+    "duration": 82357,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "3cce9c04-4bf9-48b2-ba34-1818bfc2c85b",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\BulkPaymentUpload_119.cy.js",
+      "file": "cypress\\e2e\\tests\\BulkPaymentUpload_119.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "359e9868-bb21-4186-8f68-7e4c68f066f2",
+          "title": "Bulk Payment Upload - Future Receipt Time",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Verify upload fails when Receipt Time is greater than current time",
+              "fullTitle": "Bulk Payment Upload - Future Receipt Time Verify upload fails when Receipt Time is greater than current time",
+              "timedOut": null,
+              "duration": 53607,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": "{\n  \"title\": \"cypress-mochawesome-reporter-screenshots\",\n  \"value\": [\n    [\n      \"\\\\BulkPaymentUpload_119.cy.js\\\\Bulk Payment Upload - Future Receipt Time -- Verify upload fails when Receipt Time is greater than current time (failed).png\"\n    ]\n  ]\n}",
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login2').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(1000);\n  paymentPage.DownloadPaymentTemplate();\n  const sheetName = 'Sheet1';\n  Cypress.on('uncaught:exception', err => {\n    if (err.message.includes('ResizeObserver loop completed with undelivered notifications.')) {\n      return false;\n    }\n  });\n  const transactionId = _faker.faker.string.numeric(10);\n  const receiptNo = _faker.faker.string.numeric(8);\n  // Today's Date\n  const today = new Date();\n  const yyyy = today.getFullYear();\n  const mm = String(today.getMonth() + 1).padStart(2, '0');\n  const dd = String(today.getDate()).padStart(2, '0');\n  const receiptDate = `${yyyy}-${mm}-${dd}`;\n  // Future Time (+1 Hour)\n  today.setHours(today.getHours() + 1);\n  const hh = String(today.getHours()).padStart(2, '0');\n  const min = String(today.getMinutes()).padStart(2, '0');\n  const sec = String(today.getSeconds()).padStart(2, '0');\n  const futureTime = `${hh}:${min}:${sec}`;\n  const data = {\n    'A2': transactionId,\n    'B2': '1667',\n    'C2': receiptDate,\n    'D2': '500',\n    'E2': 'Cash',\n    'F2': '',\n    'G2': '',\n    'H2': '',\n    'I2': '',\n    'J2': '',\n    // Future Receipt Time\n    'K2': futureTime,\n    'L2': receiptNo,\n    'M2': '',\n    'N2': '',\n    'O2': 'Father',\n    'P2': 'ABCDE1234F',\n    'Q2': '500',\n    'R2': '0',\n    'S2': '0',\n    'T2': '0',\n    'U2': '0',\n    'V2': '0',\n    'W2': '0',\n    'X2': '0',\n    'Y2': '0',\n    'Z2': '0',\n    'AA2': '0',\n    'AB2': '0',\n    'AC2': '',\n    'AD2': '',\n    'AE2': '',\n    'AF2': '',\n    'AG2': ''\n  };\n  const downloadsFolder = Cypress.config('downloadsFolder');\n  const excelFileName = 'BulkPaymentTemplate.xlsx';\n  const sourceFilePath = path.join(downloadsFolder, excelFileName);\n  cy.task('updateBulkPaymentCell', {\n    filePath: sourceFilePath,\n    sheetName,\n    data\n  });\n  cy.task('moveAllDownloadsToFixtures');\n  paymentPage.BulkPaymentUpload_Failed();\n});",
+              "err": {
+                "message": "[cypress-file-upload error]: The following error originated from your test code, not from Cypress. It was caused by an unhandled promise rejection.\n\n  > given fixture file is empty.\nPlease make sure you provide correct file or explicitly set \"allowEmpty\" to true\n\nWhen Cypress detects uncaught errors originating from your test code it will automatically fail the current test.",
+                "estack": "[cypress-file-upload error]: The following error originated from your test code, not from Cypress. It was caused by an unhandled promise rejection.\n\n  > given fixture file is empty.\nPlease make sure you provide correct file or explicitly set \"allowEmpty\" to true\n\nWhen Cypress detects uncaught errors originating from your test code it will automatically fail the current test.\n[cypress-file-upload error]\n    at validateFile (webpack:///./node_modules/cypress-file-upload/dist/bundle.js:585:0)\n    at eval (webpack:///./node_modules/cypress-file-upload/dist/bundle.js:652:0)\n    at Array.filter (<anonymous>)\n    at eval (webpack:///./node_modules/cypress-file-upload/dist/bundle.js:652:0)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromise0 (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1591:10)\n    at Promise._settlePromises (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1671:18)\n    at Promise._fulfill (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1615:18)",
+                "diff": null
+              },
+              "uuid": "240fd671-a85b-41a0-90f7-55745ab2949c",
+              "parentUUID": "359e9868-bb21-4186-8f68-7e4c68f066f2",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "240fd671-a85b-41a0-90f7-55745ab2949c"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 53607,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

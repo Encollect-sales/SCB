@@ -107,7 +107,7 @@ describe('Bulk Payment Upload - Maximum Supported Records', () => {
 
             cy.task('moveAllDownloadsToFixtures');
 
-            paymentPage.BulkPaymentUpload_Success();
+            paymentPage.BulkPaymentUpload_Processed();
             paymentPage.verifyAllRecordsProcessed(MAX_RECORDS);
         });
 

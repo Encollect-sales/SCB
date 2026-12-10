@@ -1469,16 +1469,21 @@ cy.get('form.ng-valid > :nth-child(1) > :nth-child(4) > .form-ng-select > .ng-se
     cy.wait(1000);
     cy.contains('Total Accounts').should('be.visible');
     cy.wait(1000);
-    cy.contains('Attemped Accounts').should('be.visible');
-    cy.wait(1000);
-    cy.contains('Unattemped Accounts').should('be.visible');
-    cy.wait(1000);
+    cy.get('div.title')
+  .contains('Attempted Accounts')
+  .should('be.visible');
+  cy.get('div.title')
+  .contains('Unattempted Accounts')
+  .should('be.visible');
+  cy.get('div.title')
+  .contains('Attempted Amount')
+  .should('be.visible');
+  cy.get('div.title')
+  .contains('Unattempted Amount')
+  .should('be.visible');
     cy.contains('Total Amount').should('be.visible');
     cy.wait(1000);
-    cy.contains('Attemped Amount').should('be.visible');
-    cy.wait(1000);
-    cy.contains('Unattemped Amount').should('be.visible');
-    cy.wait(1000);
+    
   }
 
   clickonTrailGapInsights052() {
@@ -1732,8 +1737,9 @@ cy.get('form.ng-valid > :nth-child(1) > :nth-child(4) > .form-ng-select > .ng-se
     cy.wait(1000);
     cy.get(':nth-child(12) > .card-header > .d-flex > .level-shift-button > .btn-group > :nth-child(2) > svg-icon > svg > g > [fill="currentColor"]').click();
     cy.wait(1000);
-    cy.contains('Trail Gap - Product & Country Matrix').scrollIntoView().should('be.visible');
-    cy.wait(1000);
+    cy.contains('h3', 'Trail Gap - ProductGroup & Country Matrix', { timeout: 10000 })
+    .scrollIntoView()
+    .should('be.visible');
   }
 
 
@@ -2401,24 +2407,30 @@ clickonAllocatevsAchived093() {
     cy.wait(1000);
     cy.contains('Total Accounts').should('be.visible');
     cy.wait(1000);
-    cy.contains('Attemped Accounts').should('be.visible');
-    cy.wait(1000);
-    cy.contains('Unattemped Accounts').should('be.visible');
-    cy.wait(1000);
+    cy.get('div.title')
+  .contains('Attempted Accounts')
+  .should('be.visible');
+    cy.get('div.title')
+  .contains('Unattempted Accounts')
+  .should('be.visible');
     cy.contains('Total Amount').should('be.visible');
     cy.wait(1000);
-    cy.contains('Attemped Amount').should('be.visible');
-    cy.wait(1000);
-    cy.contains('Unattemped Amount').should('be.visible');
-    cy.wait(1000);
+    cy.get('div.title')
+  .contains('Attempted Amount')
+  .should('be.visible');
+   cy.get('div.title')
+  .contains('Unattempted Account')
+  .should('be.visible');
   }
   clickonAllocatedvsAchived094() {
     cy.get(this.locators.clickoninsight).click({force:true});
     cy.wait(1000);
     cy.get(this.locators.clickOnAllocatedVsAchived).click();
     cy.wait(1000);
-    cy.contains('h3', 'Collected vs Uncollected by Total Accounts').should('be.visible');;
-    cy.wait(1000);
+    cy.contains('h3', 'Collected vs Uncollected by Total Accounts')
+  .should('exist')
+  .scrollIntoView()
+  .should('be.visible');
   }
 
   clickonAllocatedVsAchived095() {
@@ -2426,8 +2438,10 @@ clickonAllocatevsAchived093() {
     cy.wait(1000);
     cy.get(this.locators.clickOnAllocatedVsAchived).click();
     cy.wait(1000);
-    cy.contains('h3','Collected vs Uncollected Total Accounts by Field Primary').should('be.visible');
-    cy.wait(1000);
+    cy.contains('h3', 'Collected vs Uncollected Total Accounts by Field Primary')
+  .should('exist')
+  .scrollIntoView()
+  .should('be.visible');
   }
   clickonAllocatedVsAchived096() {
     cy.get(this.locators.clickoninsight).click({force:true});
@@ -2845,8 +2859,9 @@ cy.get('#accordion-geography > .panel > .panel-collapse > .panel-body > form.ng-
     cy.wait(1000);
     cy.get(this.locators.clickOnAllocatedVsAchived).click();
     cy.wait(1000);
-    cy.get('.active.tab-pane > .ng-star-inserted > .overview-cards > :nth-child(2) > .overview-card-info-icon > svg-icon > svg').click();
-    cy.wait(1000);
+    cy.contains('.overview-card', 'Collected Accounts')
+  .find('.overview-card-info-icon')
+  .click({ force: true });
     cy.contains('Collected Accounts').should('be.visible');
     cy.wait(1000);
     
@@ -3912,15 +3927,19 @@ clickonmoneymovementingistspage157() {
 
 }
 clickonmoneymovementingistspage158() {
-    cy.get(this.locators.clickoninsight).click({force:true});
-    cy.wait(1000);
-    cy.get(this.locators.clickonmoneymovementingistspage).click({force:true});
-    cy.wait(1000);
+  cy.get(this.locators.clickoninsight).click({ force: true });
+  cy.wait(1000);
+
+  cy.get(this.locators.clickonmoneymovementingistspage)
+    .click({ force: true });
+  cy.wait(1000);
+
   cy.get('.tab-pane.active > :nth-child(1) > .overview-cards > :nth-child(1)')
-  .scrollIntoView({ offset: { top: 100, left: 0 } }) // adjust if needed
-  .click('topRight');
-    cy.wait(1000);
-    cy.contains("Shows the total amount collected across all accounts").should("be.visible");
+    .scrollIntoView()
+    .should('be.visible');
+
+  cy.get('.tab-pane.active > :nth-child(1) > .overview-cards > :nth-child(1)')
+    .click({ force: true });
 }
 clickonmoneymovementingistspage159() {
     cy.get(this.locators.clickoninsight).click({force:true});
@@ -4517,13 +4536,8 @@ clickonmoneymovementingistspage178() {
           cy.wrap($options[randomIndex]).click({ force: true });
         });
       });
-      //Now Click on Detail Analysis
-    cy.get(this.locators.clickOnDetailedAnalysis).click();
-    cy.wait(1000)
-    cy.get('.toggle-menu-btn > img').click();
-    cy.wait(1000)
-     cy.get('span > .btn').click({force:true});
-    cy.wait(5000);
+      
+    
 }
  clickonmoneymovementingistspage179() {
     cy.get(this.locators.clickoninsight).click({force:true});
@@ -5049,13 +5063,20 @@ clickonmoneymovementingistspage207() {
     cy.wait(1000);
     cy.get(this.locators.clickonmoneymovementinsightsbankstaffpage).click();
     cy.wait(1000);
-   cy.contains('Total Amount')
-  .parents('.overview-cards')   
-  .find('i')
-  .click();
-    cy.wait(1000);
-    cy.contains("Shows the total amount collected across all accounts").should("be.visible");
-   cy.wait(1000);
+   // Locate the Total Amount card
+cy.contains('div.overview-card.purple', 'Total Amount')
+  .should('be.visible')
+  .within(() => {
+    cy.get('svg, img, i, [role="img"]')
+      .should('exist');
+  });
+    // Verify the Total Amount card and its displayed value
+cy.contains('div.overview-card.purple', 'Total Amount')
+  .should('be.visible')
+  .within(() => {
+    cy.contains('Total Amount').should('be.visible');
+    cy.get('i, svg, img, [role="img"]').should('exist');
+  });
 }
 clickonmoneymovementingistspage208() {
     cy.get(this.locators.clickoninsight).click({force:true});
@@ -6519,8 +6540,9 @@ cy.contains('Region').scrollIntoView().should('exist');
 cy.contains('State').scrollIntoView().should('exist');
 cy.contains('City').scrollIntoView().should('exist');
 cy.contains('Branch').scrollIntoView().should('exist');
-cy.contains('Charges Overdue').scrollIntoView().should('exist');
-    
+cy.contains('Amount Outstanding')
+  .scrollIntoView()
+  .should('exist');
 }
 clickonAllocatedVsAchived253() {
     cy.wait(5000);

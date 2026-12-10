@@ -117,7 +117,7 @@
       "Select_region_Dropdown":":nth-child(2) > .form-control-group > .form-ng-select > .ng-select-container > .ng-value-container > .ng-input > input",
       "Select_State_Dropdown":":nth-child(2) > .form-control-group > .form-ng-select > .ng-select-container > .ng-value-container > .ng-input > input",
       "Select_city_Dropdown":".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container > .ng-arrow-wrapper",
-    "Select_branch_Dropdown":".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container > .ng-arrow-wrapper",
+    "Select_branch_Dropdown":":nth-child(2) > .form-control-group > .form-ng-select > .ng-select-container > .ng-arrow-wrapper",
 
     "Product_Panel":".panel-open > .panel > .panel-heading > .panel-title",
     "Bucket_panel_open":".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container > .ng-arrow-wrapper",
@@ -151,7 +151,8 @@
       "primaryZip" : "tbody > :nth-child(1) > :nth-child(2) > a",
       "allocated" : "#allocatedToAgency",
       "slcttempprimaryAllocation" : "select[name='template']",
-      "downloadtemplate" : ".col-md-12 > .btn",
+      "downloadtemplate" : "#downloadTemplate1",
+       "downloadtemplate2" : "#downloadTemplate2",
       "RadioBtnFA" : "#allocationType1",
       "RadioBtnTCA" : "#allocationType2",
       "RadioBtnAO" : "#allocationType1",
@@ -231,7 +232,7 @@
       "currentDPD" : "input[name='currentDPD']",
       "dpderr" : "div[aria-label='Invalid DPD']",
       "dellstring" : "input[name='delstring']",
-      "BomBu":".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-lg-4.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container > .ng-value-container > .ng-input > input",
+      "BomBu":".panel-open > .panel > .panel-collapse > .panel-body > .row > app-hierarchy-form-field.col-lg-4 > .form-control-group > .form-ng-select > .ng-select-container > .ng-value-container > .ng-input > input",
       "delstrErr" : "div[aria-label='Invalid Delstring']",
       "Otherfield" : "[heading='Other Filter'] > .panel > .panel-heading > .panel-title > .accordion-toggle > .btn",
       "CustomerName" : "input[name='customerName']",
@@ -286,7 +287,7 @@
       "UnAllocation_Download_Template":":nth-child(2) > .btn",
       "UnAllocation_Radio_FiledAgency": "#AllocationType",
       "UnAllocation_Radio_Telecalling": "#AllocationType2",
-      "UnAllocation_TransactionID": "#transactionid",
+      "UnAllocation_TransactionID": "#Transactionid",
       "PrimaryUnAllocationStatus": "a[title='Agency Deallocation Status']",
       "CollectorUnAllocation_Batch": ".allocation > :nth-child(2) > :nth-child(2) > .sub-nav-list > :nth-child(3) > a",
       "DownloadAcc" : "button[type='submit']",
@@ -519,7 +520,8 @@
       "Select_status":"#empStatus",
       "ClickOn_search":"#btn-search",
       "Select_Dept":"#depId",
-      "Select_Designation":"#desId"
+      "Select_Designation":"#desId",
+      "ReceiptFromDate":"#receipt-from-date"
       
 
     },
@@ -872,8 +874,8 @@
       "Select_Country_Dropdown":":nth-child(2) > .form-control-group > .form-ng-select > .ng-select-container > .ng-value-container > .ng-input > input",
       "Select_region_Dropdown":":nth-child(2) > .form-control-group > .form-ng-select > .ng-select-container > .ng-value-container > .ng-input > input",
       "Select_State_Dropdown":":nth-child(2) > .form-control-group > .form-ng-select > .ng-select-container > .ng-value-container > .ng-input > input",
-      "Select_city_Dropdown":".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container > .ng-arrow-wrapper",
-    "Select_branch_Dropdown":".col-md-12.ng-star-inserted > .form-control-group > .form-ng-select > .ng-select-container > .ng-arrow-wrapper",
+      "Select_city_Dropdown":":nth-child(2) > .form-control-group > .form-ng-select > .ng-select-container > .ng-arrow-wrapper",
+    "Select_branch_Dropdown":":nth-child(2) > .form-control-group > .form-ng-select > .ng-select-container > .ng-arrow-wrapper",
 
     "Product_Panel":".panel-open > .panel > .panel-heading > .panel-title",
     "Bucket_panel_open":".panel-open > .panel > .panel-collapse > .panel-body > .row > .col-md-12 > .form-control-group > .form-ng-select > .ng-select-container > .ng-arrow-wrapper",

@@ -130,7 +130,7 @@ describe('Bulk Payment Upload - Collector Name Blank Verification', () => {
 
             cy.task('moveAllDownloadsToFixtures');
 
-            paymentPage.BulkPaymentUpload_Success();
+            paymentPage.BulkPaymentUpload_Processed();
             paymentPage.verifyCollectorNameBlank(receiptNo2);
         });
 

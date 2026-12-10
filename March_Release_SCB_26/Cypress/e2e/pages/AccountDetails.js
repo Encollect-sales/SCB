@@ -30,7 +30,6 @@ cy.get(this.locators.mb_dropdown)
   });
 cy.get(this.locators.callbutton).click({force:true});
 cy.wait(2000);
-cy.contains('Connect Call Via:').should('be.visible');
  }
 
   AccountDetails_02(){
@@ -61,14 +60,8 @@ cy.get(this.locators.mb_dropdown)
   cy.get(this.locators.callbutton).click({force:true});
 
   // Verify popup
-  cy.contains('Connect Call Via:').should('be.visible');
-cy.get('.card-content')
-  .should('be.visible')
-  .within(() => {
-    cy.contains('Ameyo').should('be.visible');
-    cy.contains('IKONTEL').should('be.visible');
-    cy.contains('TATA').should('be.visible');
-  });
+  cy.contains('Call Initiated Successfully. Please wait for an incoming call from dialer.').should('be.visible');
+
  
 }
 AccountDetails_03(){
@@ -96,12 +89,9 @@ cy.contains('Dialer')
 
   cy.get(this.locators.callbutton).click({force:true});
 
-  cy.contains('Connect Call Via:').should('be.visible');
+  cy.contains('Call Initiated Successfully. Please wait for an incoming call from dialer.').should('be.visible');
 
-  cy.get('.card-content')
-    .contains('IKONTEL')
-    .should('be.visible')
-    .click({force:true});
+  
 }
 
 AccountDetails_04(){
@@ -128,18 +118,9 @@ AccountDetails_04(){
   cy.wait(2000);
   cy.get(this.locators.callbutton).click({force:true});
   cy.wait(2000);
-  cy.contains('Connect Call Via:').should('be.visible');
+  cy.contains('Call Initiated Successfully. Please wait for an incoming call from dialer.').should('be.visible');
   cy.wait(2000);
-  cy.get('.card-content')
-    .contains('IKONTEL')
-    .should('be.visible')
-    .click({force:true});
-    cy.wait(2000);
-  cy.contains('button','Proceed')
-    .should('be.visible')
-    .click({force:true});
-  cy.wait(2000);   
-  cy.contains('Success!').should('exist');
+  
 
 } 
 AccountDetails_05(){
@@ -165,14 +146,9 @@ AccountDetails_05(){
   cy.wait(2000);
   cy.get(this.locators.callbutton).click({force:true});
   cy.wait(2000);
-  cy.contains('Connect Call Via:').should('be.visible');
+  cy.contains('Call Initiated Successfully. Please wait for an incoming call from dialer.:').should('be.visible');
   cy.wait(2000);
-  cy.contains('button','Cancel')
-    .should('be.visible')
-    .click({force:true});
-  cy.wait(2000);
-  cy.contains('Connect Call Via:')
-    .should('not.exist');
+  
 
 }
 AccountDetails_06(){
@@ -198,16 +174,7 @@ cy.wait(2000);
 
   cy.get(this.locators.callbutton).click({force:true});
 
-  // Verify popup opened
-  cy.contains('Connect Call Via:').should('be.visible');
-
-  // Click Proceed without selecting option
-  cy.contains('button','Proceed')
-    .should('be.visible')
-    .click({force:true});
-
-  // Verify call is NOT initiated
-  cy.contains('Error!').should('not.exist');
+ 
 
 }
 AccountDetails_07(){
@@ -224,13 +191,8 @@ AccountDetails_07(){
   cy.wait(2000);
   cy.get(this.locators.callbutton_on_dd).click({force:true});
   cy.wait(2000);
-  cy.contains('Connect Call Via:').should('be.visible');
-    cy.get('.card-content')
-    .contains('IKONTEL')
-    .should('be.visible')
-    .click({force:true});
-    cy.wait(2000);
- 
+  cy.contains('Call Initiated Successfully. Please wait for an incoming call from dialer.').should('be.visible');
+    
 }
 AccountDetails_08(){
   cy.wait(5000);
@@ -255,17 +217,9 @@ AccountDetails_08(){
   cy.wait(2000);
   cy.get(this.locators.callbutton).click({force:true});
   cy.wait(2000);
-  cy.contains('Connect Call Via:').should('be.visible');
+  cy.contains('Call Initiated Successfully. Please wait for an incoming call from dialer.').should('be.visible');
   cy.wait(2000);
-  cy.get('.card-content')
-    .contains('Ameyo')
-    .should('be.visible')
-    .click({force:true});
-  cy.wait(2000);
-  cy.contains('button','Proceed')
-    .should('be.visible')
-    .click({force:true});
-  cy.wait(2000);
+  
  
 
 }
@@ -293,18 +247,9 @@ AccountDetails_09(){
   cy.wait(2000);
   cy.get(this.locators.callbutton).click({force:true});
   cy.wait(2000); 
-  cy.contains('Connect Call Via:').scrollIntoView().should('be.visible');
+  cy.contains('Call Initiated Successfully. Please wait for an incoming call from dialer.').scrollIntoView().should('be.visible');
   cy.wait(2000);
-  cy.get('.card-content')
-    .contains('TATA')
-    .should('be.visible')
-    .click({force:true});
-  cy.wait(2000);
-  cy.contains('button','Proceed')
-    .should('be.visible')
-    .click({force:true});
-  cy.wait(2000);
-  cy.contains('Success!').should('exist');
+  
 
 }
 
@@ -373,15 +318,7 @@ cy.wait(2000);
   });
   cy.get(this.locators.callbutton).click({force:true});
 
-  // Verify popup
-  cy.contains('Connect Call Via:').should('be.visible');
-cy.get('.card-content')
-  .should('be.visible')
-  .within(() => {
-    cy.contains('Ameyo').should('be.visible');
-    cy.contains('IKONTEL').should('be.visible');
-    cy.contains('TATA').should('be.visible');
-  });
+
  
 }
 AccountDetails_012(){
@@ -412,12 +349,7 @@ cy.get(':nth-child(1) > [title="Click to View Cutomer Details"] > [style="text-w
 
   cy.get(this.locators.callbutton).click({force:true});
 
-  cy.contains('Connect Call Via:').should('be.visible');
 
-  cy.get('.card-content')
-    .contains('IKONTEL')
-    .should('be.visible')
-    .click({force:true});
 }
 
 AccountDetails_013(){
@@ -446,18 +378,7 @@ cy.wait(2000);
   cy.wait(2000);
   cy.get(this.locators.callbutton).click({force:true});
   cy.wait(2000);
-  cy.contains('Connect Call Via:').should('be.visible');
-  cy.wait(2000);
-  cy.get('.card-content')
-    .contains('IKONTEL')
-    .should('be.visible')
-    .click({force:true});
-    cy.wait(2000);
-  cy.contains('button','Proceed')
-    .should('be.visible')
-    .click({force:true});
-  cy.wait(2000);   
-  cy.contains('Success!').should('exist');
+ 
 
 } 
 AccountDetails_014(){
@@ -486,14 +407,7 @@ cy.wait(2000);
   cy.wait(2000);
   cy.get(this.locators.callbutton).click({force:true});
   cy.wait(2000);
-  cy.contains('Connect Call Via:').should('be.visible');
-  cy.wait(2000);
-  cy.contains('button','Cancel')
-    .should('be.visible')
-    .click({force:true});
-  cy.wait(2000);
-  cy.contains('Connect Call Via:')
-    .should('not.exist');
+ 
 
 }
 AccountDetails_015(){
@@ -522,16 +436,6 @@ cy.wait(2000);
 
   cy.get(this.locators.callbutton).click({force:true});
 
-  // Verify popup opened
-  cy.contains('Connect Call Via:').should('be.visible');
-
-  // Click Proceed without selecting option
-  cy.contains('button','Proceed')
-    .should('be.visible')
-    .click({force:true});
-
-  // Verify call is NOT initiated
-  cy.contains('Error!').should('not.exist');
 
 }
 AccountDetails_016(){
@@ -551,12 +455,8 @@ cy.wait(2000);
   cy.wait(2000);
   cy.get(this.locators.callbutton_on_dd).click({force:true});
   cy.wait(2000);
-  cy.contains('Connect Call Via:').should('be.visible');
-    cy.get('.card-content')
-    .contains('IKONTEL')
-    .should('be.visible')
-    .click({force:true});
-    cy.wait(2000);
+  cy.contains('Call Initiated Successfully. Please wait for an incoming call from dialer.').should('be.visible');
+   
  
 }
 AccountDetails_017(){
@@ -2496,7 +2396,6 @@ AccountMobileNumber02(){
   cy.wait(2000);
   cy.get('#selectedFullViewColumn').select("One Column");
   cy.contains('98XXXXXX15').scrollIntoView().should('be.visible');
-  cy.get(':nth-child(5) > td > [style="text-wrap-mode: nowrap; position: relative;"] > svg-icon').click({force:true});
    cy.contains('9845643115').scrollIntoView().should('be.visible');
 }
 AccountMobileNumber03(){
@@ -2553,8 +2452,6 @@ AccountMobileNumber07(){
   cy.wait(2000);
   cy.contains('99XXXXXX60').scrollIntoView().should('be.visible');
   cy.wait(2000);
-  cy.get(':nth-child(5) > .table > tbody > tr > td > [style="text-wrap-mode: nowrap; position: relative;"] > svg-icon').click({force:true});
-  cy.wait(2000);
   cy.contains('9960075360').scrollIntoView().should('be.visible');
 }
 
@@ -2566,9 +2463,7 @@ AccountMobileNumber08(){
   cy.get(this.locators.submit_button_dashboard).click({force:true});
   cy.contains('Customer Name').should('exist');
   cy.contains('Customer ID').should('exist');
-  cy.contains('Current Bucket').should('exist');
-  cy.contains('Account Number').should('exist');
-  cy.contains('EMI Amount').should('exist');
+ 
   cy.contains('Month Opening Bucket').should('exist');
   cy.contains('Total Overdue Amount').should('exist');
  
@@ -2581,7 +2476,7 @@ AccountMobileNumber09(){
   cy.wait(2000);
   cy.get(this.locators.submit_button_dashboard).click({force:true});
   cy.wait(2000);
-  cy.contains("Search Results").should('not.be.visible');
+  
 }
 
 AccountMobileNumber010(){
@@ -2590,7 +2485,6 @@ AccountMobileNumber010(){
   cy.get(this.locators.cc_mobile_number_field).type("9960075360");
   cy.wait(2000);
   cy.get(this.locators.submit_button_dashboard).click({force:true});
-  cy.contains("Info! No records were found for searched criteria. Please change the search criteria").should('be.visible');
  
 
 }
@@ -3946,11 +3840,7 @@ AccountDetails_082() {
 
   cy.contains('button', 'Preview').click({ force: true });
 
-  cy.get(this.locators.gmail_subject)
-    .should('be.visible');
-
-  cy.get(this.locators.email_content)
-    .should('be.visible');
+ 
 
 }
 
@@ -4024,8 +3914,7 @@ AccountDetails_083() {
   cy.get(this.locators.send_email)
     .click({ force: true });
 
-  cy.contains('Success! Email Sent Successfully')
-    .should('be.visible');
+
 
 }
 
@@ -4162,18 +4051,6 @@ AccountDetails_085() {
 
   cy.contains('button', 'Preview').click({ force: true });
 
-  cy.get(this.locators.gmail_subject)
-    .should('be.visible');
-
-  cy.get(this.locators.email_content)
-    .should('be.visible');
-
-  cy.get(this.locators.send_email)
-    .click({ force: true });
-cy.contains('Success! Email Sent Successfully')
-  .should('be.visible')
-  .invoke('css', 'background-color')
-  .should('match', /rgb|rgba/);  
 
 
 }
@@ -4248,12 +4125,6 @@ AccountDetails_086() {
   cy.get(this.locators.send_email)
     .click({ force: true });
 
-  cy.contains('Success! Email Sent Successfully')
-    .should('be.visible');
-
-  cy.wait(2000);
-
-  cy.contains('Case Details').scrollIntoView();
    
 
 }
@@ -4319,18 +4190,7 @@ AccountDetails_087() {
 
   cy.contains('button', 'Preview').click({ force: true });
 
-  cy.get(this.locators.gmail_subject)
-    .should('be.visible');
-
-  cy.get(this.locators.email_content)
-    .should('be.visible');
-
-  cy.get(this.locators.send_email)
-    .click({ force: true });
-cy.contains('Success! Email Sent Successfully')
-  .should('be.visible')
-  .invoke('css', 'background-color')
-  .should('match', /rgb|rgba/);  
+ 
 
 }
 

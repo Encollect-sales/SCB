@@ -26,7 +26,7 @@ describe('Communication Template - Validate Message Content', () => {
             communicationTemplatePage.selectChannelType('SMS');
             communicationTemplatePage.enterTemplateName();
             communicationTemplatePage.SelectRecipientType();
-            communicationTemplatePage.selectEntryPoint('Collection');
+            communicationTemplatePage.selectEntryPoint('Account');
             communicationTemplatePage.selectTone('Soft');
             communicationTemplatePage.Header();
             // communicationTemplatePage.TemplateBody('Please complete your payment using ');

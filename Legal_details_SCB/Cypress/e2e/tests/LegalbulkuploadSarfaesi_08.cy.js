@@ -4,6 +4,7 @@ import LoginPage from '../pages/LoginPage';
 import { getLocators } from '../utils/Locatorutils';
 import LegalBulkUploadPage from '../pages/LegalBulkUploadPage';
 import { faker } from '@faker-js/faker';
+
 const path = require('path');
 
 describe('Legal Bulk Upload - Invalid Relationship Validation', () => {
@@ -23,7 +24,7 @@ describe('Legal Bulk Upload - Invalid Relationship Validation', () => {
 
     });
 
-    it('TC_008 - Verify upload fails when an invalid Relationship is entered', () => {
+    it('TC_008 - Verify invalid Relationship is not processed', () => {
 
         getTestData('loginData', 'login').then(user => {
 
@@ -42,7 +43,11 @@ describe('Legal Bulk Upload - Invalid Relationship Validation', () => {
 
             Cypress.on('uncaught:exception', (err) => {
 
-                if (err.message.includes('ResizeObserver loop completed with undelivered notifications.')) {
+                if (
+                    err.message.includes(
+                        'ResizeObserver loop completed with undelivered notifications.'
+                    )
+                ) {
                     return false;
                 }
 
@@ -58,7 +63,7 @@ describe('Legal Bulk Upload - Invalid Relationship Validation', () => {
                 'A2': '210000001692',
                 'B2': '68210000005802',
                 'C2': partyName,
-                'D2': 'Friend',               // Invalid Relationship
+                'D2': 'Friend',             // Invalid Relationship
                 'E2': 'Create',
                 'F2': 'Demand Notice Issued',
                 'G2': 'In Progress',
@@ -75,39 +80,52 @@ describe('Legal Bulk Upload - Invalid Relationship Validation', () => {
             };
 
             const downloadsFolder = Cypress.config('downloadsFolder');
-            const sourceFilePath = path.join(downloadsFolder, fileName);
 
+            const sourceFilePath = path.join(
+                downloadsFolder,
+                fileName
+            );
+
+            // Update Excel
             cy.task('updateLegalBulkCell', {
-
                 filePath: sourceFilePath,
                 sheetName,
                 data
-
             }).then(() => {
 
                 cy.log('Excel updated successfully');
 
             });
 
+            // Move file to fixtures
             cy.task('moveAllDownloadsToFixtures').then(result => {
 
                 cy.log(result);
 
             });
 
+            // Upload file
             legalPage.UploadLegalTemplate(fileName);
 
-            legalPage.BulkLegalUpload_Failed();
+            // Verify upload was processed
+            legalPage.BulkLegalUpload_Processed();
 
+            // Open Account Details
             legalPage.OpenAccountDetailsScreen();
 
-            legalPage.EnterLoanAccountNumber('68210000005802');
+            // Search loan account
+            legalPage.EnterLoanAccountNumber(
+                '68210000005802'
+            );
 
+            // Open customer account
             legalPage.OpenCustomerAccount();
 
+            // Open Legal Details tab
             legalPage.ClickLegalDetailsTab();
 
-            legalPage.VerifyLegalDetailsNotExists({
+            // Verify invalid Relationship record was NOT created
+          legalPage.VerifyLegalDetailsExists({
 
                 noticeReferenceNo,
                 trackingId

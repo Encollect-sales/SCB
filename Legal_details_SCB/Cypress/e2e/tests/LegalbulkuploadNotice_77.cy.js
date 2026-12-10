@@ -89,6 +89,8 @@ describe('Notice Bulk Upload - Upload a file with an extra, unrecognized column 
             //====================================================
 
             legalPage.UploadLegalNoticeTemplate(fileName);
+                        legalPage.VerifyUploadNoticeFailed();
+
 
             // Expectation: System is expected to either ignore the unknown column or throw a template mismatch error - confirm expected behavior.
             // TODO: replace with a concrete VerifyNoticeUploadStatus(...) call

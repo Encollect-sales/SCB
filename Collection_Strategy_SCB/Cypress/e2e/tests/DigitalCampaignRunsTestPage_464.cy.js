@@ -27,7 +27,7 @@ describe("TC-464 Verify success notification after cancellation", () => {
 
             cy.wait(2000);
 
-            collectionPage.DigitalCampaignTestPage_464();
+            collectionPage.DigitalCampaignRunsTestPage_464();
 
         });
 

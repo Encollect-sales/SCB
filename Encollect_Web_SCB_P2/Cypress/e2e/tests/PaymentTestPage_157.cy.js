@@ -24,7 +24,7 @@ describe('Payment - Search and edit batch', () => {
         getTestData('loginData', 'login').then(user => {
             loginPage.login(user.Companyname, user.email, user.password);
                 cy.wait(2000);
-                paymentpage.PaymentTestPage_157();
+                paymentpage.PaymentTestPage_153();
                
                          
             });

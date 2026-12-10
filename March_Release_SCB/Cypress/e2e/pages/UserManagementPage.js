@@ -11,9 +11,9 @@ class UserManagementPage {
 
   UserManagementTestPage_01(){
  
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-    cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
     cy.contains('Bulk Enable/Disable Users').should("be.visible");
     cy.wait(1000);
@@ -24,30 +24,30 @@ class UserManagementPage {
 
   UserManagementTestPage_02(){
  
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-    cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-  cy.contains("Bulk Enable/Disable Users").click();
+  cy.contains("Bulk Enable/Disable Users").click({force:true});
     cy.wait(1000);
-    cy.get('#fileTypeAgent').click();
+    cy.get('#fileTypeAgent').click({force:true});
     cy.wait(1000);
-    cy.get(this.locators.clickOnDownloadTempBtn).click();
+    cy.get(this.locators.clickOnDownloadTempBtn).click({force:true});
     cy.wait(3000);
   
   }
 
   UserManagementTestPage_download_03(){
 
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-    cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-  cy.contains("Bulk Enable/Disable Users").click();
+  cy.contains("Bulk Enable/Disable Users").click({force:true});
     cy.wait(1000);
-    cy.get('#fileTypeAgent').click();
+    cy.get('#fileTypeAgent').click({force:true});
     cy.wait(1000);
-    cy.get(this.locators.clickOnDownloadTempBtn).click();
+    cy.get(this.locators.clickOnDownloadTempBtn).click({force:true});
     cy.wait(3000);
 
   }
@@ -55,13 +55,13 @@ class UserManagementPage {
  UserManagementTestPage_upload_03(){
 
   cy.wait(1000);
-  cy.get(this.locators.UploadAgentRadioBtn).click();
+  cy.get(this.locators.UploadAgentRadioBtn).click({force:true});
   cy.wait(1000);
   cy.get('input[type="file"]').attachFile('Agent.xlsx');
   cy.wait(2000);
-  cy.get(this.locators.ClickOnUploadBtn).click();
+  cy.get(this.locators.ClickOnUploadBtn).click({force:true});
   cy.wait(2000);
-  cy.get(this.locators.ClickOnOkay).click();
+  cy.get(this.locators.ClickOnOkay).click({force:true});
   cy.wait(2000);
 
 //######################################################################
@@ -79,7 +79,7 @@ class UserManagementPage {
     }
   });
 
- cy.contains("Bulk Enable/Disable Users Status").click();
+ cy.contains("Bulk Enable/Disable Users Status").click({force:true});
     cy.wait(3000);
     cy.then(() => {
       const transactionId = Cypress.env('transactionID');
@@ -89,11 +89,11 @@ class UserManagementPage {
     //###########################################################
 
     cy.wait(1000);
-    cy.get(this.locators.ClickOnStatusSearchBtn).click();
+    cy.get(this.locators.ClickOnStatusSearchBtn).click({force:true});
     cy.wait(3000);
    cy.get('tbody > tr > :nth-child(3)').contains('Failed').should('be.visible');
     cy.wait(2000);
-    cy.get('tr > :nth-child(4) > a').click();
+    cy.get('tr > :nth-child(4) > a').click({force:true});
     cy.wait(3000);
 
 
@@ -101,15 +101,15 @@ class UserManagementPage {
 
  UserManagementTestPage_download_04(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get('#fileTypeAgent').click();
+  cy.get('#fileTypeAgent').click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.clickOnDownloadTempBtn).click();
+  cy.get(this.locators.clickOnDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
 }
@@ -117,13 +117,13 @@ cy.contains("Bulk Enable/Disable Users").click();
 UserManagementTestPage_upload_04(){
 
 cy.wait(1000);
-cy.get(this.locators.UploadAgentRadioBtn).click();
+cy.get(this.locators.UploadAgentRadioBtn).click({force:true});
 cy.wait(1000);
 cy.get('input[type="file"]').attachFile('Agent.xlsx');
 cy.wait(2000);
-cy.get(this.locators.ClickOnUploadBtn).click();
+cy.get(this.locators.ClickOnUploadBtn).click({force:true});
 cy.wait(2000);
-cy.get(this.locators.ClickOnOkay).click();
+cy.get(this.locators.ClickOnOkay).click({force:true});
 cy.wait(2000);
 
 //######################################################################
@@ -141,7 +141,7 @@ cy.contains('File Uploaded Successfully', { timeout: 7000 }).invoke('text').then
   }
 });
 
-cy.contains("Bulk Enable/Disable Users Status").click();
+cy.contains("Bulk Enable/Disable Users Status").click({force:true});
   cy.wait(3000);
   cy.then(() => {
     const transactionId = Cypress.env('transactionID');
@@ -151,11 +151,11 @@ cy.contains("Bulk Enable/Disable Users Status").click();
   //###########################################################
 
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStatusSearchBtn).click();
+  cy.get(this.locators.ClickOnStatusSearchBtn).click({force:true});
   cy.wait(3000);
-  cy.get('tr.ng-star-inserted > :nth-child(3)').contains('Failed').should('be.visible');
+  cy.get('tbody > tr > :nth-child(3)').contains('Failed').should('be.visible');
    cy.wait(2000);
-  cy.get('tr > :nth-child(4) > a').click();
+  cy.get('tr > :nth-child(4) > a').click({force:true});
   cy.wait(3000);
 
 
@@ -163,15 +163,15 @@ cy.contains("Bulk Enable/Disable Users Status").click();
 
 UserManagementTestPage_download_05(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get('#fileTypeAgent').click();
+  cy.get('#fileTypeAgent').click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.clickOnDownloadTempBtn).click();
+  cy.get(this.locators.clickOnDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
 }
@@ -179,13 +179,13 @@ cy.contains("Bulk Enable/Disable Users").click();
 UserManagementTestPage_upload_05(){
 
 cy.wait(1000);
-cy.get(this.locators.UploadAgentRadioBtn).click();
+cy.get(this.locators.UploadAgentRadioBtn).click({force:true});
 cy.wait(1000);
 cy.get('input[type="file"]').attachFile('Agent.xlsx');
 cy.wait(2000);
-cy.get(this.locators.ClickOnUploadBtn).click();
+cy.get(this.locators.ClickOnUploadBtn).click({force:true});
 cy.wait(2000);
-cy.get(this.locators.ClickOnOkay).click();
+cy.get(this.locators.ClickOnOkay).click({force:true});
 cy.wait(2000);
 
 //######################################################################
@@ -203,7 +203,7 @@ cy.contains('File Uploaded Successfully', { timeout: 7000 }).invoke('text').then
   }
 });
 
-cy.contains("Bulk Enable/Disable Users Status").click();
+cy.contains("Bulk Enable/Disable Users Status").click({force:true});
   cy.wait(3000);
   cy.then(() => {
     const transactionId = Cypress.env('transactionID');
@@ -213,11 +213,11 @@ cy.contains("Bulk Enable/Disable Users Status").click();
   //###########################################################
 
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStatusSearchBtn).click();
+  cy.get(this.locators.ClickOnStatusSearchBtn).click({force:true});
   cy.wait(3000);
-  cy.get('tr.ng-star-inserted > :nth-child(3)').contains('Failed').should('be.visible');
+  cy.get('tbody > tr > :nth-child(3)').contains('Failed').should('be.visible');
   cy.wait(2000);
-  cy.get('tr > :nth-child(4) > a').click();
+  cy.get('tr > :nth-child(4) > a').click({force:true});
   cy.wait(3000);
 
 
@@ -225,15 +225,15 @@ cy.contains("Bulk Enable/Disable Users Status").click();
 
 UserManagementTestPage_download_06(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get('#fileTypeAgent').click();
+  cy.get('#fileTypeAgent').click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.clickOnDownloadTempBtn).click();
+  cy.get(this.locators.clickOnDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
 }
@@ -241,13 +241,13 @@ cy.contains("Bulk Enable/Disable Users").click();
 UserManagementTestPage_upload_06(){
 
 cy.wait(1000);
-cy.get(this.locators.UploadAgentRadioBtn).click();
+cy.get(this.locators.UploadAgentRadioBtn).click({force:true});
 cy.wait(1000);
 cy.get('input[type="file"]').attachFile('Agent.xlsx');
 cy.wait(2000);
-cy.get(this.locators.ClickOnUploadBtn).click();
+cy.get(this.locators.ClickOnUploadBtn).click({force:true});
 cy.wait(2000);
-cy.get(this.locators.ClickOnOkay).click();
+cy.get(this.locators.ClickOnOkay).click({force:true});
 cy.wait(2000);
 
 //######################################################################
@@ -265,7 +265,7 @@ cy.contains('File Uploaded Successfully', { timeout: 7000 }).invoke('text').then
   }
 });
 
-cy.contains("Bulk Enable/Disable Users Status").click();
+cy.contains("Bulk Enable/Disable Users Status").click({force:true});
   cy.wait(3000);
   cy.then(() => {
     const transactionId = Cypress.env('transactionID');
@@ -275,11 +275,11 @@ cy.contains("Bulk Enable/Disable Users Status").click();
   //###########################################################
 
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStatusSearchBtn).click();
+  cy.get(this.locators.ClickOnStatusSearchBtn).click({force:true});
   cy.wait(3000);
-  cy.get('tr.ng-star-inserted > :nth-child(3)').contains('Failed').should('be.visible');
+  cy.get('tbody > tr > :nth-child(3)').contains('Failed').should('be.visible');
   cy.wait(2000);
-  cy.get('tr > :nth-child(4) > a').click();
+  cy.get('tr > :nth-child(4) > a').click({force:true});
   cy.wait(3000);
 
 
@@ -287,15 +287,15 @@ cy.contains("Bulk Enable/Disable Users Status").click();
 
 UserManagementTestPage_download_07(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get('#fileTypeAgent').click();
+  cy.get('#fileTypeAgent').click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.clickOnDownloadTempBtn).click();
+  cy.get(this.locators.clickOnDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
 }
@@ -303,13 +303,13 @@ cy.contains("Bulk Enable/Disable Users").click();
 UserManagementTestPage_upload_07(){
 
 cy.wait(1000);
-cy.get(this.locators.UploadAgentRadioBtn).click();
+cy.get(this.locators.UploadAgentRadioBtn).click({force:true});
 cy.wait(1000);
 cy.get('input[type="file"]').attachFile('Agent.xlsx');
 cy.wait(2000);
-cy.get(this.locators.ClickOnUploadBtn).click();
+cy.get(this.locators.ClickOnUploadBtn).click({force:true});
 cy.wait(2000);
-cy.get(this.locators.ClickOnOkay).click();
+cy.get(this.locators.ClickOnOkay).click({force:true});
 cy.wait(2000);
 
 //######################################################################
@@ -327,7 +327,7 @@ cy.contains('File Uploaded Successfully', { timeout: 7000 }).invoke('text').then
   }
 });
 
-cy.contains("Bulk Enable/Disable Users Status").click();
+cy.contains("Bulk Enable/Disable Users Status").click({force:true});
   cy.wait(3000);
   cy.then(() => {
     const transactionId = Cypress.env('transactionID');
@@ -337,11 +337,11 @@ cy.contains("Bulk Enable/Disable Users Status").click();
   //###########################################################
 
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStatusSearchBtn).click();
+  cy.get(this.locators.ClickOnStatusSearchBtn).click({force:true});
   cy.wait(3000);
-   cy.get('tr.ng-star-inserted > :nth-child(3)').contains('Failed').should('be.visible');
+   cy.get('tbody > tr > :nth-child(3)').contains('Failed').should('be.visible');
   cy.wait(2000);
-  cy.get('tr > :nth-child(4) > a').click();
+  cy.get('tr > :nth-child(4) > a').click({force:true});
   cy.wait(3000);
 
 
@@ -349,15 +349,15 @@ cy.contains("Bulk Enable/Disable Users Status").click();
 
 UserManagementTestPage_download_08(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get('#fileTypeAgent').click();
+  cy.get('#fileTypeAgent').click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.clickOnDownloadTempBtn).click();
+  cy.get(this.locators.clickOnDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
 }
@@ -365,13 +365,13 @@ cy.contains("Bulk Enable/Disable Users").click();
 UserManagementTestPage_upload_08(){
 
 cy.wait(1000);
-cy.get(this.locators.UploadAgentRadioBtn).click();
+cy.get(this.locators.UploadAgentRadioBtn).click({force:true});
 cy.wait(1000);
 cy.get('input[type="file"]').attachFile('Agent.xlsx');
 cy.wait(2000);
-cy.get(this.locators.ClickOnUploadBtn).click();
+cy.get(this.locators.ClickOnUploadBtn).click({force:true});
 cy.wait(2000);
-cy.get(this.locators.ClickOnOkay).click();
+cy.get(this.locators.ClickOnOkay).click({force:true});
 cy.wait(2000);
 
 //######################################################################
@@ -389,7 +389,7 @@ cy.contains('File Uploaded Successfully', { timeout: 7000 }).invoke('text').then
   }
 });
 
-cy.contains("Bulk Enable/Disable Users Status").click();
+cy.contains("Bulk Enable/Disable Users Status").click({force:true});
   cy.wait(3000);
   cy.then(() => {
     const transactionId = Cypress.env('transactionID');
@@ -399,11 +399,11 @@ cy.contains("Bulk Enable/Disable Users Status").click();
   //###########################################################
 
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStatusSearchBtn).click();
+  cy.get(this.locators.ClickOnStatusSearchBtn).click({force:true});
   cy.wait(3000);
-   cy.get('tr.ng-star-inserted > :nth-child(3)').contains('Failed').should('be.visible');
+   cy.get('tbody > tr > :nth-child(3)').contains('Failed').should('be.visible');
   cy.wait(2000);
-  cy.get('tr > :nth-child(4) > a').click();
+  cy.get('tr > :nth-child(4) > a').click({force:true});
   cy.wait(3000);
 
 
@@ -411,15 +411,15 @@ cy.contains("Bulk Enable/Disable Users Status").click();
 
 UserManagementTestPage_download_09(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get('#fileTypeAgent').click();
+  cy.get('#fileTypeAgent').click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.clickOnDownloadTempBtn).click();
+  cy.get(this.locators.clickOnDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
 }
@@ -427,13 +427,13 @@ cy.contains("Bulk Enable/Disable Users").click();
 UserManagementTestPage_upload_09(){
 
 cy.wait(1000);
-cy.get(this.locators.UploadAgentRadioBtn).click();
+cy.get(this.locators.UploadAgentRadioBtn).click({force:true});
 cy.wait(1000);
 cy.get('input[type="file"]').attachFile('Agent.xlsx');
 cy.wait(2000);
-cy.get(this.locators.ClickOnUploadBtn).click();
+cy.get(this.locators.ClickOnUploadBtn).click({force:true});
 cy.wait(2000);
-cy.get(this.locators.ClickOnOkay).click();
+cy.get(this.locators.ClickOnOkay).click({force:true});
 cy.wait(2000);
 
 //######################################################################
@@ -451,7 +451,7 @@ cy.contains('File Uploaded Successfully', { timeout: 7000 }).invoke('text').then
   }
 });
 
-cy.contains("Bulk Enable/Disable Users Status").click();
+cy.contains("Bulk Enable/Disable Users Status").click({force:true});
   cy.wait(3000);
   cy.then(() => {
     const transactionId = Cypress.env('transactionID');
@@ -461,11 +461,11 @@ cy.contains("Bulk Enable/Disable Users Status").click();
   //###########################################################
 
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStatusSearchBtn).click();
+  cy.get(this.locators.ClickOnStatusSearchBtn).click({force:true});
   cy.wait(3000);
-  cy.get('tr.ng-star-inserted > :nth-child(3)').contains('Failed').should('be.visible');
+  cy.get('tbody > tr > :nth-child(3)').contains('Failed').should('be.visible');
   cy.wait(2000);
-  cy.get('tr > :nth-child(4) > a').click();
+  cy.get('tr > :nth-child(4) > a').click({force:true});
   cy.wait(3000);
 
 
@@ -473,15 +473,15 @@ cy.contains("Bulk Enable/Disable Users Status").click();
 
 UserManagementTestPage_download_10(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get('#fileTypeAgent').click();
+  cy.get('#fileTypeAgent').click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.clickOnDownloadTempBtn).click();
+  cy.get(this.locators.clickOnDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
 }
@@ -489,13 +489,13 @@ cy.contains("Bulk Enable/Disable Users").click();
 UserManagementTestPage_upload_10(){
 
 cy.wait(1000);
-cy.get(this.locators.UploadAgentRadioBtn).click();
+cy.get(this.locators.UploadAgentRadioBtn).click({force:true});
 cy.wait(1000);
 cy.get('input[type="file"]').attachFile('Agent.xlsx');
 cy.wait(2000);
-cy.get(this.locators.ClickOnUploadBtn).click();
+cy.get(this.locators.ClickOnUploadBtn).click({force:true});
 cy.wait(2000);
-cy.get(this.locators.ClickOnOkay).click();
+cy.get(this.locators.ClickOnOkay).click({force:true});
 cy.wait(2000);
 
 //######################################################################
@@ -513,7 +513,7 @@ cy.contains('File Uploaded Successfully', { timeout: 7000 }).invoke('text').then
   }
 });
 
-cy.contains("Bulk Enable/Disable Users Status").click();
+cy.contains("Bulk Enable/Disable Users Status").click({force:true});
   cy.wait(3000);
   cy.then(() => {
     const transactionId = Cypress.env('transactionID');
@@ -523,11 +523,11 @@ cy.contains("Bulk Enable/Disable Users Status").click();
   //###########################################################
 
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStatusSearchBtn).click();
+  cy.get(this.locators.ClickOnStatusSearchBtn).click({force:true});
   cy.wait(3000);
-  cy.get('tr.ng-star-inserted > :nth-child(3)').contains('Failed').should('be.visible');
+  cy.get('tbody > tr > :nth-child(3)').contains('Failed').should('be.visible');
   cy.wait(2000);
-  cy.get('tr > :nth-child(4) > a').click();
+  cy.get('tr > :nth-child(4) > a').click({force:true});
   cy.wait(3000);
 
 
@@ -538,17 +538,17 @@ cy.contains("Bulk Enable/Disable Users Status").click();
 
   UserManagementTestPage_11(){
  
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-    cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+    cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-  cy.contains("Bulk Enable/Disable Users").click();
+  cy.contains("Bulk Enable/Disable Users").click({force:true});
     cy.wait(1000);
-    cy.get(this.locators.DownloadAgentRadioBtn).click();
+    cy.get(this.locators.DownloadAgentRadioBtn).click({force:true});
     cy.wait(1000);
-    cy.get(this.locators.clickOnDownloadTempBtn).click();
+    cy.get(this.locators.clickOnDownloadTempBtn).click({force:true});
     cy.wait(3000);
-    cy.get(this.locators.UploadAgentRadioBtn).click();
+    cy.get(this.locators.UploadAgentRadioBtn).click({force:true});
     cy.wait(1000);
 
     cy.task('moveAllDownloadsToFixtures').then(result => {
@@ -557,11 +557,11 @@ cy.contains("Bulk Enable/Disable Users Status").click();
 
   cy.get('input[type="file"]').attachFile('Agent.xlsx');
   cy.wait(2000);
-  cy.get(this.locators.ClickOnUploadBtn).click();
+  cy.get(this.locators.ClickOnUploadBtn).click({force:true});
   cy.wait(2000);
   cy.get('.modal-body').should("be.visible");
   cy.wait(1000);
-  cy.get(this.locators.ClickOnOkay).click();
+  cy.get(this.locators.ClickOnOkay).click({force:true});
   cy.wait(2000);
 
 }
@@ -569,15 +569,15 @@ cy.contains("Bulk Enable/Disable Users Status").click();
 
 UserManagementTestPage_12(){
  
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.DownloadAgentRadioBtn).click();
+  cy.get(this.locators.DownloadAgentRadioBtn).click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.clickOnDownloadTempBtn).click();
+  cy.get(this.locators.clickOnDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
   cy.task('moveAllDownloadsToFixtures').then(result => {
@@ -593,15 +593,15 @@ cy.wait(2000)
 
 UserManagementTestPage_13(){
  
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.DownloadStaffRadioBtn).click();
+  cy.get(this.locators.DownloadStaffRadioBtn).click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click();
+  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
 }
@@ -609,15 +609,15 @@ cy.contains("Bulk Enable/Disable Users").click();
 
 UserManagementTestPage_download_14(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.DownloadStaffRadioBtn).click();
+  cy.get(this.locators.DownloadStaffRadioBtn).click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click();
+  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
 }
@@ -625,13 +625,13 @@ cy.contains("Bulk Enable/Disable Users").click();
 UserManagementTestPage_upload_14(){
 
 cy.wait(1000);
-cy.get(this.locators.UploadStaffRadioBtn).click();
+cy.get(this.locators.UploadStaffRadioBtn).click({force:true});
 cy.wait(1000);
 cy.get('input[type="file"]').attachFile('Staff.xlsx');
 cy.wait(2000);
-cy.get(this.locators.ClickOnUploadBtn).click();
+cy.get(this.locators.ClickOnUploadBtn).click({force:true});
 cy.wait(2000);
-cy.get(this.locators.ClickOnOkay).click();
+cy.get(this.locators.ClickOnOkay).click({force:true});
 cy.wait(2000);
 
 //######################################################################
@@ -649,7 +649,7 @@ cy.contains('File Uploaded Successfully', { timeout: 7000 }).invoke('text').then
   }
 });
 
-cy.contains("Bulk Enable/Disable Users Status").click();
+cy.contains("Bulk Enable/Disable Users Status").click({force:true});
   cy.wait(3000);
   cy.then(() => {
     const transactionId = Cypress.env('transactionID');
@@ -659,11 +659,11 @@ cy.contains("Bulk Enable/Disable Users Status").click();
   //###########################################################
 
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStatusSearchBtn).click();
+  cy.get(this.locators.ClickOnStatusSearchBtn).click({force:true});
   cy.wait(3000);
-   cy.get('tr.ng-star-inserted > :nth-child(3)').contains('Failed').should('be.visible');
+   cy.get('tbody > tr > :nth-child(3)').contains('Failed').should('be.visible');
   cy.wait(2000);
-  cy.get('tr > :nth-child(4) > a').click();
+  cy.get('tr > :nth-child(4) > a').click({force:true});
   cy.wait(3000);
 
 
@@ -671,15 +671,15 @@ cy.contains("Bulk Enable/Disable Users Status").click();
 
 UserManagementTestPage_download_15(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.DownloadStaffRadioBtn).click();
+  cy.get(this.locators.DownloadStaffRadioBtn).click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click();
+  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
 }
@@ -687,13 +687,13 @@ cy.contains("Bulk Enable/Disable Users").click();
 UserManagementTestPage_upload_15(){
 
 cy.wait(1000);
-cy.get(this.locators.UploadStaffRadioBtn).click();
+cy.get(this.locators.UploadStaffRadioBtn).click({force:true});
 cy.wait(1000);
 cy.get('input[type="file"]').attachFile('Staff.xlsx');
 cy.wait(2000);
-cy.get(this.locators.ClickOnUploadBtn).click();
+cy.get(this.locators.ClickOnUploadBtn).click({force:true});
 cy.wait(2000);
-cy.get(this.locators.ClickOnOkay).click();
+cy.get(this.locators.ClickOnOkay).click({force:true});
 cy.wait(2000);
 
 //######################################################################
@@ -711,7 +711,7 @@ cy.contains('File Uploaded Successfully', { timeout: 7000 }).invoke('text').then
   }
 });
 
-cy.contains("Bulk Enable/Disable Users Status").click();
+cy.contains("Bulk Enable/Disable Users Status").click({force:true});
   cy.wait(3000);
   cy.then(() => {
     const transactionId = Cypress.env('transactionID');
@@ -721,11 +721,11 @@ cy.contains("Bulk Enable/Disable Users Status").click();
   //###########################################################
 
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStatusSearchBtn).click();
+  cy.get(this.locators.ClickOnStatusSearchBtn).click({force:true});
   cy.wait(3000);
-  cy.get('tr.ng-star-inserted > :nth-child(3)').contains('Failed').should('be.visible');
+  cy.get('tbody > tr > :nth-child(3)').contains('Failed').should('be.visible');
   cy.wait(2000);
-  cy.get('tr > :nth-child(4) > a').click();
+  cy.get('tr > :nth-child(4) > a').click({force:true});
   cy.wait(3000);
 
 
@@ -733,15 +733,15 @@ cy.contains("Bulk Enable/Disable Users Status").click();
 
 UserManagementTestPage_download_16(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.DownloadStaffRadioBtn).click();
+  cy.get(this.locators.DownloadStaffRadioBtn).click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click();
+  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
 }
@@ -749,13 +749,13 @@ cy.contains("Bulk Enable/Disable Users").click();
 UserManagementTestPage_upload_16(){
 
 cy.wait(1000);
-cy.get(this.locators.UploadStaffRadioBtn).click();
+cy.get(this.locators.UploadStaffRadioBtn).click({force:true});
 cy.wait(1000);
 cy.get('input[type="file"]').attachFile('Staff.xlsx');
 cy.wait(2000);
-cy.get(this.locators.ClickOnUploadBtn).click();
+cy.get(this.locators.ClickOnUploadBtn).click({force:true});
 cy.wait(2000);
-cy.get(this.locators.ClickOnOkay).click();
+cy.get(this.locators.ClickOnOkay).click({force:true});
 cy.wait(2000);
 
 //######################################################################
@@ -773,7 +773,7 @@ cy.contains('File Uploaded Successfully', { timeout: 7000 }).invoke('text').then
   }
 });
 
-cy.contains("Bulk Enable/Disable Users Status").click();
+cy.contains("Bulk Enable/Disable Users Status").click({force:true});
   cy.wait(3000);
   cy.then(() => {
     const transactionId = Cypress.env('transactionID');
@@ -783,11 +783,11 @@ cy.contains("Bulk Enable/Disable Users Status").click();
   //###########################################################
 
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStatusSearchBtn).click();
+  cy.get(this.locators.ClickOnStatusSearchBtn).click({force:true});
   cy.wait(3000);
-  cy.get('tr.ng-star-inserted > :nth-child(3)').contains('Failed').should('be.visible');
+  cy.get('tbody > tr > :nth-child(3)').contains('Failed').should('be.visible');
   cy.wait(2000);
-  cy.get('tr > :nth-child(4) > a').click();
+  cy.get('tr > :nth-child(4) > a').click({force:true});
   cy.wait(3000);
 
 
@@ -795,15 +795,15 @@ cy.contains("Bulk Enable/Disable Users Status").click();
 
 UserManagementTestPage_download_17(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.DownloadStaffRadioBtn).click();
+  cy.get(this.locators.DownloadStaffRadioBtn).click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click();
+  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
 }
@@ -811,13 +811,13 @@ cy.contains("Bulk Enable/Disable Users").click();
 UserManagementTestPage_upload_17(){
 
 cy.wait(1000);
-cy.get(this.locators.UploadStaffRadioBtn).click();
+cy.get(this.locators.UploadStaffRadioBtn).click({force:true});
 cy.wait(1000);
 cy.get('input[type="file"]').attachFile('Staff.xlsx');
 cy.wait(2000);
-cy.get(this.locators.ClickOnUploadBtn).click();
+cy.get(this.locators.ClickOnUploadBtn).click({force:true});
 cy.wait(2000);
-cy.get(this.locators.ClickOnOkay).click();
+cy.get(this.locators.ClickOnOkay).click({force:true});
 cy.wait(2000);
 
 //######################################################################
@@ -835,7 +835,7 @@ cy.contains('File Uploaded Successfully', { timeout: 7000 }).invoke('text').then
   }
 });
 
-cy.contains("Bulk Enable/Disable Users Status").click();
+cy.contains("Bulk Enable/Disable Users Status").click({force:true});
   cy.wait(3000);
   cy.then(() => {
     const transactionId = Cypress.env('transactionID');
@@ -845,11 +845,11 @@ cy.contains("Bulk Enable/Disable Users Status").click();
   //###########################################################
 
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStatusSearchBtn).click();
+  cy.get(this.locators.ClickOnStatusSearchBtn).click({force:true});
   cy.wait(3000);
-   cy.get('tr.ng-star-inserted > :nth-child(3)').contains('Failed').should('be.visible');
+   cy.get('tbody > tr > :nth-child(3)').contains('Failed').should('be.visible');
   cy.wait(2000);
-  cy.get('tr > :nth-child(4) > a').click();
+  cy.get('tr > :nth-child(4) > a').click({force:true});
   cy.wait(3000);
 
 
@@ -857,15 +857,15 @@ cy.contains("Bulk Enable/Disable Users Status").click();
 
 UserManagementTestPage_download_18(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.DownloadStaffRadioBtn).click();
+  cy.get(this.locators.DownloadStaffRadioBtn).click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click();
+  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
 }
@@ -873,13 +873,13 @@ cy.contains("Bulk Enable/Disable Users").click();
 UserManagementTestPage_upload_18(){
 
 cy.wait(1000);
-cy.get(this.locators.UploadStaffRadioBtn).click();
+cy.get(this.locators.UploadStaffRadioBtn).click({force:true});
 cy.wait(1000);
 cy.get('input[type="file"]').attachFile('Staff.xlsx');
 cy.wait(2000);
-cy.get(this.locators.ClickOnUploadBtn).click();
+cy.get(this.locators.ClickOnUploadBtn).click({force:true});
 cy.wait(2000);
-cy.get(this.locators.ClickOnOkay).click();
+cy.get(this.locators.ClickOnOkay).click({force:true});
 cy.wait(2000);
 
 //######################################################################
@@ -897,7 +897,7 @@ cy.contains('File Uploaded Successfully', { timeout: 7000 }).invoke('text').then
   }
 });
 
-cy.contains("Bulk Enable/Disable Users Status").click();
+cy.contains("Bulk Enable/Disable Users Status").click({force:true});
   cy.wait(3000);
   cy.then(() => {
     const transactionId = Cypress.env('transactionID');
@@ -907,11 +907,11 @@ cy.contains("Bulk Enable/Disable Users Status").click();
   //###########################################################
 
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStatusSearchBtn).click();
+  cy.get(this.locators.ClickOnStatusSearchBtn).click({force:true});
   cy.wait(3000);
-  cy.get('tr.ng-star-inserted > :nth-child(3)').contains('Failed').should('be.visible');
+  cy.get('tbody > tr > :nth-child(3)').contains('Failed').should('be.visible');
   cy.wait(2000);
-  cy.get('tr > :nth-child(4) > a').click();
+  cy.get('tr > :nth-child(4) > a').click({force:true});
   cy.wait(3000);
 
 
@@ -920,17 +920,17 @@ cy.contains("Bulk Enable/Disable Users Status").click();
 
 UserManagementTestPage_19(){
  
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.DownloadStaffRadioBtn).click();
+  cy.get(this.locators.DownloadStaffRadioBtn).click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click();
+  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click({force:true});
   cy.wait(3000);
-  cy.get(this.locators.UploadStaffRadioBtn).click();
+  cy.get(this.locators.UploadStaffRadioBtn).click({force:true});
   cy.wait(1000);
 
   cy.task('moveAllDownloadsToFixtures').then(result => {
@@ -939,26 +939,26 @@ cy.contains("Bulk Enable/Disable Users").click();
 
 cy.get('input[type="file"]').attachFile('Staff.xlsx');
 cy.wait(2000);
-cy.get(this.locators.ClickOnUploadBtn).click();
+cy.get(this.locators.ClickOnUploadBtn).click({force:true});
 cy.wait(2000);
 cy.get('.modal-body').should("be.visible");
 cy.wait(1000);
-cy.get(this.locators.ClickOnOkay).click();
+cy.get(this.locators.ClickOnOkay).click({force:true});
 cy.wait(2000);
 
 }
 
 UserManagementTestPage_20(){
  
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-cy.contains("Bulk Enable/Disable Users").click();
+cy.contains("Bulk Enable/Disable Users").click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.DownloadStaffRadioBtn).click();
+  cy.get(this.locators.DownloadStaffRadioBtn).click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click();
+  cy.get(this.locators.ClickOnStaffDownloadTempBtn).click({force:true});
   cy.wait(3000);
 
   cy.task('moveAllDownloadsToFixtures').then(result => {
@@ -974,11 +974,11 @@ cy.wait(2000)
 
 UserManagementTestPage_21(){
  
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
- cy.contains("Bulk Enable/Disable Users Status").click();
+ cy.contains("Bulk Enable/Disable Users Status").click({force:true});
   cy.wait(1000);
   cy.contains("File Name:").should("be.visible");
   cy.wait(1000);
@@ -993,11 +993,11 @@ UserManagementTestPage_21(){
 
 UserManagementTestPage_22(){
  
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
-  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click();
+  cy.contains("Bulk Upload").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
- cy.contains("Bulk Enable/Disable Users Status").click();
+ cy.contains("Bulk Enable/Disable Users Status").click({force:true});
   cy.wait(1000);
   cy.get(this.locators.ClickOnStatusSearchBtn).click({force:true});
   cy.wait(1000);
@@ -1007,13 +1007,13 @@ UserManagementTestPage_22(){
 }
 UserManagementTestPage_23(){
 
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-   cy.contains("Agent Empanelment").click();
+   cy.contains("Agent Empanelment").click({force:true});
     cy.wait(1000);
-  cy.contains("Add Agent").click();
+  cy.contains("Add Agent").click({force:true});
     cy.wait(1000);
-    cy.get(this.locators.ClickOnLocalAddressDetails).click();
+    cy.get(this.locators.ClickOnLocalAddressDetails).click({force:true});
     cy.wait(1000);
     cy.contains("Blood Group:").should("be.visible");
     cy.wait(1000);
@@ -1024,18 +1024,19 @@ UserManagementTestPage_23(){
 
   UserManagementTestPage_25(){
 
-   cy.contains("User Management").scrollIntoView().should("be.visible").click();
+   cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
     cy.wait(1000);
-   cy.contains("Agent Empanelment").click();
+   cy.contains("Agent Empanelment").click({force:true});
     cy.wait(1000);
-  cy.contains("Add Agent").click();
+  cy.contains("Add Agent").click({force:true});
     cy.wait(1000);
-    cy.get(this.locators.ClickOnLocalAddressDetails).click();
+    cy.get(this.locators.ClickOnLocalAddressDetails).click({force:true});
     cy.wait(1000);
     cy.get('#bloodGroup').select("A-");
     cy.wait(1000);
     cy.get("#emer_contactNO").type("4548@$#!#$");
     cy.wait(1000);
+    cy.get('body').click(10, 10);
     cy.contains("Only numbers allowed and must be 10 digits").should("be.visible");
     cy.wait(2000);
 
@@ -1043,16 +1044,17 @@ UserManagementTestPage_23(){
 
 UserManagementTestPage_24(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
- cy.contains("Agent Empanelment").click();
+ cy.contains("Agent Empanelment").click({force:true});
   cy.wait(1000);
-cy.contains("Add Agent").click();
+cy.contains("Add Agent").click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.ClickOnLocalAddressDetails).click();
+  cy.get(this.locators.ClickOnLocalAddressDetails).click({force:true});
   cy.wait(1000);
   cy.get('#bloodGroup').select("--Select--");
   cy.wait(1000);
+  cy.get('body').click(10, 10);
   cy.contains('Blood Group is required').should("be.visible");
   cy.wait(1000);
 
@@ -1061,15 +1063,15 @@ cy.contains("Add Agent").click();
 
 UserManagementTestPage_26(){
 
- cy.contains("User Management").scrollIntoView().should("be.visible").click();
+ cy.contains("User Management").scrollIntoView().should("be.visible").click({force:true});
   cy.wait(1000);
- cy.contains("Agent Empanelment").click();
+ cy.contains("Agent Empanelment").click({force:true});
   cy.wait(1000);
-cy.contains("Add Agent").click();
+cy.contains("Add Agent").click({force:true});
   cy.wait(1000);
-  cy.get(this.locators.ClickOnLocalAddressDetails).click();
+  cy.get(this.locators.ClickOnLocalAddressDetails).click({force:true});
   cy.wait(1000);
-  cy.get("#emer_contactNO").click();
+  cy.get("#emer_contactNO").click({force:true});
   cy.wait(1000);
   cy.get('#bloodGroup').select("A+");
   cy.wait(1000);

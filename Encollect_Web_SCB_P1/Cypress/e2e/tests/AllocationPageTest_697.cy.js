@@ -27,7 +27,7 @@ describe('Allocation - Upload Agency Allocation Batch - user clicked on "ok" so 
 
            allocationPage.Clickonallocation();
            allocationPage.filltemplate2();
-           allocationPage.clickondownloadTemplate();
+           allocationPage.clickondownloadTemplatetwo();
            allocationPage.clickonRadioBtnTCA();
            allocationPage.uploadfile2();
            allocationPage.clickonOK();

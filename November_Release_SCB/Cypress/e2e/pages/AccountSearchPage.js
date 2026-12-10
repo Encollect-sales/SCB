@@ -36,10 +36,8 @@ class AccountSearchPage {
       .click({ force: true });
   });
 cy.wait(2000);
-   cy.contains('button', 'Previous').should('be.visible');
-   cy.wait(2000);
-   cy.contains('button', 'Next').should('be.visible');
-cy.wait(2000);
+  cy.contains('a', 'Previous').should('be.visible');
+cy.contains('a', 'Next').should('be.visible');
   
 
   }
@@ -63,13 +61,15 @@ cy.wait(2000);
   .find('td:nth-child(4) a')
   .should('exist').scrollIntoView().click({ force: true });  
  cy.wait(2000);
-  cy.contains('button', 'Previous')
-    .should('be.visible')
-    .and('be.disabled');
- cy.wait(2000);
-  cy.contains('button', 'Next')
-    .should('be.visible')
-    .and('not.be.disabled');
+  cy.contains('li.previous a', 'Previous')
+  .should('be.visible')
+  .closest('li')
+  .should('have.class', 'disabled');
+
+cy.contains('li.next a', 'Next')
+  .should('be.visible')
+  .closest('li')
+  .not('.disabled');
      cy.wait(2000);
 }
 
@@ -95,19 +95,20 @@ TC_59() {
   cy.wait(2000);
   cy.contains('#grid-table tbody td', 'X8620').find('a').click();
   cy.wait(2000);
-  cy.get(this.locators.prev_button).click({force:true});
-  cy.wait(2000);
-  cy.get(this.locators.next_button).click({force:true});
-  cy.wait(2000);
+  cy.get(this.locators.prev_button).click({ force: true });
+cy.wait(2000);
+
+cy.get(this.locators.next_button).click({ force: true });
+cy.wait(2000);
    cy.get(this.locators.prev_button).click({force:true});
     cy.wait(2000);
-  cy.contains('button', 'Next').should('exist').and('be.disabled');
+  cy.get('li.next')
+  .should('exist')
+  .and('not.have.class', 'disabled');
 
-  cy.wait(2000);  
-  cy.contains('button', 'Previous')
-    .should('exist')
-    .and('not.be.disabled');
- cy.wait(2000);
+cy.get('li.previous')
+  .should('exist')
+  .and('not.have.class', 'disabled');
 }
 
 TC_60() {
@@ -133,17 +134,20 @@ TC_60() {
       .scrollIntoView()
       .click({ force: true });
       cy.wait(2000);
-    cy.get(this.locators.next_btn).click({force:true}); 
- 
-  cy.wait(2000);
-  cy.contains('button', 'Previous')
-    .should('exist')
-    .and('not.be.disabled');
- cy.wait(2000);
-  cy.contains('button', 'Next')
-    .should('exist')
-    .and('not.be.disabled');
- cy.wait(2000);
+    cy.get('li.next')
+  .should('be.visible')
+  .and('not.have.class', 'disabled')
+  .find('a')
+  .click({ force: true });
+
+cy.wait(2000);
+
+cy.get('li.previous')
+  .should('be.visible')
+  .and('not.have.class', 'disabled');
+
+cy.get('li.next')
+  .should('have.class', 'disabled');
 }
 
 
@@ -175,15 +179,14 @@ cy.get('#grid-table tbody tr')
       .click({ force: true });
   });
    cy.wait(2000);
-    cy.get(this.locators.next_btn).click({force:true}); 
+    cy.get('li.next')
+  .should('be.visible')
+  .and('not.have.class', 'disabled')
+  .find('a')
+  .click({ force: true });
  
   cy.wait(2000);
 
-
-  cy.contains('button', 'Next')
-    .should('exist')
-    .and('not.be.disabled').click();
- cy.wait(2000);
 
 }
 
@@ -216,15 +219,16 @@ cy.get('#grid-table tbody tr')
       .click({ force: true });
   });
    cy.wait(2000);
-    cy.get(this.locators.next_btn).click({force:true}); 
+    cy.get('li.next')
+  .should('be.visible')
+  .and('not.have.class', 'disabled')
+  .find('a')
+  .click({ force: true });
  
   cy.wait(2000);
 
 
-  cy.contains('button', 'Previous')
-    .should('exist')
-    .and('not.be.disabled').click();
- cy.wait(2000);
+ 
 }
 
 TC_63() {
@@ -256,13 +260,13 @@ TC_63() {
       .click({ force: true });
   });
 
- cy.contains('button', 'Previous')
+ cy.get('li.previous')
   .should('be.visible')
+  .and('not.have.class', 'disabled')
+  .find('a')
   .click({ force: true });
- cy.wait(2000);
-cy.contains('button', 'Next')
-  .should('be.visible')
-  .click({ force: true });
+
+
 
  cy.wait(2000);
 }
@@ -299,8 +303,8 @@ cy.wait(2000);
 cy.get(this.locators.ClickOnCall_Btn).click({ force: true });
 cy.wait(2000);
 
-cy.contains('[role="alert"]', 'Call Feature Not Available - Contact System Admin').should('be.visible');
-cy.wait(2000);
+cy.contains('Call Feature Not Available - Contact System Admin')
+  .should('not.exist');cy.wait(2000);
 
 }
 

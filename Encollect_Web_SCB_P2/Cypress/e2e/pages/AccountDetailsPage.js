@@ -312,8 +312,7 @@ ViewAccountDetailsPageTest_248() {
   cy.get(this.locators.nxtact)
     .select("Call");
   cy.wait(2000);  
-  cy.get(this.locators.rnp)
-    .select("Lost job");
+  cy.get('#reasonFornonPayment').select('Lost Job');
   cy.wait(2000);  
   cy.get(this.locators.rmrk)
     .type("No");
@@ -399,8 +398,10 @@ ViewAccountDetailsPageTest_248() {
     cy.wait(500);
     cy.get('#search-submit-button').click();
     cy.wait(5000);
-    cy.get('tr.ng-star-inserted > :nth-child(4) > a').click();
-    cy.wait(5000);
+    cy.get('table tbody tr')
+  .should('have.length.greaterThan', 0)
+  .first()
+  .click();
     cy.get('#toggleButton').click();
     cy.wait(1000);
 
@@ -513,8 +514,8 @@ ViewAccountDetailsPageTest_248() {
     cy.wait(500);
     cy.get(this.locators.nxtact).select("Call");
     cy.wait(200);
-    cy.get(this.locators.rnp).select("Lost job");
-    cy.wait(200);
+    cy.get('#reasonFornonPayment').select('Lost Job');
+    cy.wait(200)
     cy.get(this.locators.rmrk).type("No");
     cy.wait(100);
     cy.get(this.locators.update_trail).click({ force: true })
@@ -831,16 +832,21 @@ ViewAccountDetailsPageTest_248() {
     cy.wait(5000);
     cy.get(this.locators.Resaon_OF_Diq).select("DISPUTE");
     cy.wait(5000);
-    cy.get(this.locators.Next_Action_Date).click();
-    cy.get(".today-date").click();
-    cy.wait(5000);
+    cy.get('#nextAction_date').click();
 
+cy.get('bs-datepicker-container')
+  .should('be.visible')
+  .find('.bs-datepicker-body td span')
+  .filter(':visible')
+  .contains(/^15$/)
+  .click();
+
+cy.wait(1000);
     cy.get(this.locators.Next_Action).select("Call");
     cy.wait(5000);
     //cy.get(this.locators.EMI_Ammount).type("500");
     cy.wait(5000);
-    cy.get(this.locators.Res_Of_Payment).select("Others");
-    cy.wait(5000);
+    cy.get('#reasonFornonPayment').select('Other');
     cy.get(this.locators.Reamrk).type("its okey");
     cy.wait(5000);
     cy.get(this.locators.Submit_button).click();
@@ -878,13 +884,23 @@ ViewAccountDetailsPageTest_248() {
   }
   AccountDetailsTestPage_109() {
     cy.wait(5000);
-    cy.get(this.locators.Report).click();
-    cy.wait(5000);
-    cy.get(".reports > :nth-child(2) > :nth-child(2) > a.ng-star-inserted").click();
-    cy.wait(5000);
-    cy.get('.reports > :nth-child(2) > :nth-child(2) > .sub-nav-list > :nth-child(2) > a').click();
-    cy.wait(5000);
+    // Open Reports menu
+cy.get('#nav-item-1-reports')
+  .click({ force: true });
 
+cy.wait(500);
+
+// Open Trail Reports submenu
+cy.get('#nav-item-2-trail-reports')
+  .click({ force: true });
+
+cy.wait(500);
+
+// Open Trail History Report
+cy.get('#nav-item-3-trail-history-report')
+  .click({ force: true });
+
+cy.wait(1000);
   }
  AccountDetailsTestPage_110() {
 
@@ -919,13 +935,9 @@ ViewAccountDetailsPageTest_248() {
     .click({ force: true });
 
   cy.wait(2000);
-
-  // Verify Options Count
- cy.get('.ng-option-label', { timeout: 10000 })
-    .should('have.length', 5);
-
-  cy.wait(2000);
-
+// Verify dropdown options
+cy.get('.ng-dropdown-panel:visible .ng-option-label', { timeout: 10000 })
+  .should('have.length', 6);
   // From Date
   cy.get(this.locators.Trail_from_date, { timeout: 10000 })
     .scrollIntoView()

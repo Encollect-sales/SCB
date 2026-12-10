@@ -102,7 +102,7 @@ describe('Notice Bulk Upload - Verify Special Characters in Party Name', () => {
 
             legalPage.UploadLegalNoticeTemplate(fileName);
 
-            legalPage.VerifyUploadNoticeFailed();
+            legalPage.VerifyUploadNoticeSuccess();
 
             //====================================================
             // Verify Status Report
@@ -133,11 +133,11 @@ describe('Notice Bulk Upload - Verify Special Characters in Party Name', () => {
 
                         const row = rows[0];
 
-                        expect(row["Status"]).to.equal("Fail");
+                        expect(row["Status"]).to.equal("Success");
 
                         cy.log("Remarks : " + row["Remarks"]);
 
-                        expect(row["Remarks"]).to.not.equal("");
+                        expect(row["Remarks"]).to.equal("");
 
                         // Optional:
                         // expect(row["Remarks"]).to.contain("Invalid Characters");

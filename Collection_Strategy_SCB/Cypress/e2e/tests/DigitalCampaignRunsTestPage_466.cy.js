@@ -27,7 +27,7 @@ describe("TC-466 Verify cancelled count increments", () => {
 
             cy.wait(2000);
 
-            collectionPage.DigitalCampaignTestPage_466();
+            collectionPage.DigitalCampaignRunsTestPage_466();
 
         });
 

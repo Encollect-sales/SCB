@@ -89,6 +89,8 @@ describe('Notice Bulk Upload - Upload a file exceeding the maximum allowed file 
             //====================================================
 
             legalPage.UploadLegalNoticeTemplate(fileName);
+                        legalPage.VerifyUploadNoticeFailed();
+
 
             // Expectation: System is expected to reject with a file-size error.
             // TODO: replace with a concrete VerifyNoticeUploadStatus(...) call

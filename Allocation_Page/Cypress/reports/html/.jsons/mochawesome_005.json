@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-26T13:42:31.226Z",
+    "end": "2026-11-26T13:43:19.129Z",
+    "duration": 47903,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "aa1e8fe9-f5a0-4174-a253-eb25421555ad",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AllocationPage_0103.cy.js",
+      "file": "cypress\\e2e\\tests\\AllocationPage_0103.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "74fea3d9-84d4-4304-a891-d856e92da267",
+          "title": "Agent Bulk Allocation - Account Level Loan (Telecaller → Agent) - Invalid file format validation",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Should show error for invalid file format",
+              "fullTitle": "Agent Bulk Allocation - Account Level Loan (Telecaller → Agent) - Invalid file format validation Should show error for invalid file format",
+              "timedOut": null,
+              "duration": 44975,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login2').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  allocationPage.Agent_Bulk_allocation_account_level_loan_account_telecaller_agent_0103();\n});",
+              "err": {},
+              "uuid": "bea371b2-3bde-422a-9fb4-87576fcccdb6",
+              "parentUUID": "74fea3d9-84d4-4304-a891-d856e92da267",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "bea371b2-3bde-422a-9fb4-87576fcccdb6"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 44975,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

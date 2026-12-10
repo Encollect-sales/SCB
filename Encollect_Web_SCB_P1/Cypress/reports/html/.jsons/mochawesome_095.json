@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-26T18:16:22.717Z",
+    "end": "2026-11-26T18:17:40.244Z",
+    "duration": 77527,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "0c5ca2ca-42fc-471e-a62d-94cd70d4bf9c",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AgentEmpanelmentRequestPageTest_635.cy.js",
+      "file": "cypress\\e2e\\tests\\AgentEmpanelmentRequestPageTest_635.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "9bd3be24-ad4c-4b04-84ab-be5b4db9a5de",
+          "title": "Agent Empanelment Request - Create Agent - User should be able to enter area pin code as this is mandatory field",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Agent Empanelment Request - TC_ID_635",
+              "fullTitle": "Agent Empanelment Request - Create Agent - User should be able to enter area pin code as this is mandatory field Agent Empanelment Request - TC_ID_635",
+              "timedOut": null,
+              "duration": 49857,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  agentemplimentationRequest.AgentEnpalmentRequest635();\n});",
+              "err": {
+                "message": "CypressError: Timed out retrying after 4050ms: `cy.click()` failed because the center of this element is hidden from view:\n\n`<span _ngcontent-ng-c3683641848=\"\">Documen...</span>`\n\nFix this problem, or use `{force: true}` to disable error checking.\n\nhttps://on.cypress.io/element-cannot-be-interacted-with",
+                "estack": "CypressError: Timed out retrying after 4050ms: `cy.click()` failed because the center of this element is hidden from view:\n\n`<span _ngcontent-ng-c3683641848=\"\">Documen...</span>`\n\nFix this problem, or use `{force: true}` to disable error checking.\n\nhttps://on.cypress.io/element-cannot-be-interacted-with\n    at ensureIsDescendent (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:112930:66)\n    at ensureDescendents (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:112966:5)\n    at possiblyScrollMultipleTimes (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113073:22)\n    at scrollContainers (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113095:16)\n    at possiblyScrollMultipleTimes (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113092:20)\n    at possiblyScrollMultipleTimes (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113085:24)\n    at scrollContainers (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113095:16)\n    at possiblyScrollMultipleTimes (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113092:20)\n    at possiblyScrollMultipleTimes (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113085:24)\n    at scrollContainers (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113095:16)\n    at ensureDescendentsAndScroll (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113099:14)\n    at ensureElIsNotCovered (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113103:5)\n    at runAllChecks (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113302:52)\n    at retryActionability (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:113339:16)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1830:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4338:29)\n    at whenStable (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:143744:68)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:143685:14)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1830:23)\n    at Promise._settlePromiseFromHandler (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1542:31)\n    at Promise._settlePromise (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1599:18)\n    at Promise._settlePromise0 (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1644:10)\nFrom Your Spec Code:\n    at AgentEmpanelmentRequestPage.AgentEnpalmentRequest635 (webpack:///./cypress/e2e/pages/AgentEmpanelmentRequestPage.js:1266:44)\n    at Context.eval (webpack:///./cypress/e2e/tests/AgentEmpanelmentRequestPageTest_635.cy.js:27:43)",
+                "diff": null
+              },
+              "uuid": "797c6473-d316-4e57-a459-0b333a2cefef",
+              "parentUUID": "9bd3be24-ad4c-4b04-84ab-be5b4db9a5de",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "797c6473-d316-4e57-a459-0b333a2cefef"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 49857,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

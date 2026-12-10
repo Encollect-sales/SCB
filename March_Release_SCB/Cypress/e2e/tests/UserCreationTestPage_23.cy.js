@@ -91,6 +91,31 @@ describe('UserManagement -If this field has value while uploading then system wi
                 
                 // Upload the file from `fixtures/`
                 usercreationpage.UserCreationAgencyTemplate_upload_01();
+
+                cy.wait(2000);
+
+                cy.task('readAgencyTemplateName', {
+                    filePath: destFilePath,
+                    sheetName: sheetName
+                }).then(processedAgencyName => {
+
+                    cy.log(`Agency Name from processed file: ${processedAgencyName}`);
+                    cy.contains("User Management").scrollIntoView().click({force:true});
+                    cy.wait(2000);
+                    cy.contains("Agency Empanelment").scrollIntoView().click({force:true});
+                    cy.wait(2000);
+                    cy.contains("Search Agency").scrollIntoView().click({force:true});
+                    cy.wait(2000);
+                    cy.get('#agencyName').clear().type(processedAgencyName);
+                    cy.wait(2000);
+                    cy.get('#empStatus').select('Saved As Draft');
+                    cy.wait(2000);
+                    cy.get('#btn-search').click({ force: true });
+                    cy.wait(2000);
+                    cy.get('tbody > tr > :nth-child(1)').should('be.visible').and('contain.text', processedAgencyName);
+                    cy.get('tbody > tr > :nth-child(4)').scrollIntoView().should('exist').and('contain.text', 'Saved As Draft');
+
+                });
             });
         });
     });

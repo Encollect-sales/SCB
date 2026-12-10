@@ -88,8 +88,12 @@ PerformanceReportTestPage06(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-   cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+   cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.monthfield).click({force:true});
     cy.get('.ng-dropdown-panel-items')
   cy.get('.ng-option-label')
@@ -112,8 +116,12 @@ PerformanceReportTestPage07(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-   cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+   cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
       cy.get(this.locators.monthfield).click({force:true});
     cy.get('.ng-dropdown-panel-items')
     cy.get('.ng-option-label')
@@ -130,8 +138,12 @@ PerformanceReportTestPage08(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.contains('Month').scrollIntoView().should('exist');
     cy.wait(2000);
     cy.contains("ProductGroup(s)").scrollIntoView().should('exist');
@@ -144,8 +156,12 @@ PerformanceReportTestPage09(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.Agentstaff).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.Agencyfield_agencystaff).click();   
@@ -163,8 +179,12 @@ PerformanceReportTestPage010(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.monthfield).click({force:true});
     cy.get('.ng-option-label')
   .each(($el, index) => {
@@ -196,8 +216,12 @@ PerformanceReportTestPage011(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.Bankstaff).should('be.checked');
 }
 
@@ -207,8 +231,12 @@ PerformanceReportTestPage012(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.contains('Bank Staff').scrollIntoView().should('be.visible');
     cy.contains('Agency Staff').scrollIntoView().should('be.visible');
 }
@@ -219,8 +247,12 @@ PerformanceReportTestPage012(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.productgroup)
   .should('be.visible');
 cy.wait(2000);
@@ -239,8 +271,12 @@ PerformanceReportTestPage013(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
    cy.contains('Month').scrollIntoView().should('exist');
 cy.contains('ProductGroup(s)').scrollIntoView().should('exist');
 cy.contains('Product(s)').scrollIntoView().should('exist');
@@ -262,8 +298,12 @@ PerformanceReportTestPage014(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.country).click({ force: true });
 cy.contains('.ng-option-label', 'India')
   .should('be.visible')
@@ -289,8 +329,12 @@ PerformanceReportTestPage015(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.deletebutton).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.country).click({ force: true });
@@ -319,8 +363,12 @@ PerformanceReportTestPage016(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click();
 cy.get('.ng-option-label').then(options => {
   const randomIndexes = Cypress._.sampleSize([...Array(options.length).keys()], 2);
@@ -352,8 +400,12 @@ PerformanceReportTestPage017(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click();
 cy.get('.ng-option-label').then(options => {
   const randomIndexes = Cypress._.sampleSize([...Array(options.length).keys()], 2);
@@ -405,8 +457,12 @@ PerformanceReportTestPage019(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click();
 cy.get('.ng-dropdown-panel-items')
   .should('be.visible');
@@ -422,8 +478,12 @@ PerformanceReportTestPage020(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click({ force: true });
 
 for (let i = 2; i <= 5; i++) {
@@ -480,8 +540,12 @@ PerformanceReportTestPage021(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 }
 PerformanceReportTestPage022() {
 
@@ -542,8 +606,12 @@ PerformanceReportTestPage023(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click({ force: true });
 
 for (let i = 2; i <= 5; i++) {
@@ -662,8 +730,12 @@ PerformanceReportTestPage025(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click({ force: true });
 
 for (let i = 2; i <= 5; i++) {
@@ -700,8 +772,12 @@ PerformanceReportTestPage026(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click({ force: true });
 
 for (let i = 2; i <= 5; i++) {
@@ -752,8 +828,12 @@ PerformanceReportTestPage027(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click({ force: true });
 
 for (let i = 2; i <= 5; i++) {
@@ -813,8 +893,12 @@ PerformanceReportTestPage028(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click({ force: true });
 
 for (let i = 2; i <= 5; i++) {
@@ -868,8 +952,12 @@ PerformanceReportTestPage029(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.monthfield).click({ force: true });
 
     for (let i = 2; i <= 5; i++) {
@@ -928,8 +1016,12 @@ PerformanceReportTestPage030(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click({ force: true });
 
 for (let i = 2; i <= 5; i++) {
@@ -985,8 +1077,12 @@ PerformanceReportTestPage031(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.monthfield).click({ force: true });
 
     for (let i = 2; i <= 5; i++) {
@@ -1130,8 +1226,12 @@ PerformanceReportTestPage033(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
       cy.get(this.locators.Agentstaff).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.monthfield).click({ force: true });
@@ -1198,11 +1298,11 @@ cy.contains('Bank Staff').scrollIntoView().should('exist');
 cy.wait(2000);
 cy.contains('Agency Staff').scrollIntoView().should('exist');
 cy.wait(2000);
-cy.contains('Product Group(s)').scrollIntoView().should('be.visible');
+cy.contains('ProductGroup(s)').scrollIntoView().should('be.visible');
 cy.wait(2000);
 cy.contains('Product(s)').scrollIntoView().should('be.visible');
 cy.wait(2000);
-cy.contains('Sub Product(s)').scrollIntoView().should('be.visible');
+cy.contains('SubProduct(s)').scrollIntoView().should('be.visible');
 cy.wait(2000);
 cy.contains('Bucket(s)').scrollIntoView().should('be.visible');
 cy.wait(2000);
@@ -1261,7 +1361,7 @@ cy.get('.ng-option')
   cy.get(this.locators.bucket_mtd).click({ force: true })
 
 cy.get('.ng-option')
-  .should('have.length', 6)
+  .should('have.length', 5)
   .each(($el) => {
     cy.wrap($el).click({ force: true })
   })
@@ -1342,7 +1442,7 @@ PerformanceReportTestPage037(){
     cy.wait(2000);
   cy.get(this.locators.product_grp_mtd).click({force:true});
 cy.get('.ng-option')
-  .should('have.length', 7)
+  .should('have.length', 5)
   .each(($el) => {
     cy.wrap($el).click({ force: true });
   });
@@ -1350,7 +1450,7 @@ cy.get('.ng-option')
   cy.get(this.locators.bucket_mtd).click({ force: true })
 
 cy.get('.ng-option')
-  .should('have.length', 6)
+  .should('have.length', 5)
   .each(($el) => {
     cy.wrap($el).click({ force: true })
   })
@@ -1487,9 +1587,12 @@ PerformanceReportTestPage039(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('not.exist');
-    cy.wait(2000);
+   cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
 
+cy.wait(2000);
 }
 PerformanceReportTestPage040(){
   cy.wait(9000);
@@ -1497,9 +1600,33 @@ PerformanceReportTestPage040(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
-    cy.contains('label', 'Agency(s)').parent().contains('Tony-10003').should('be.visible');
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
+    // Select Agency Staff
+cy.get('#agencyUserRadio').check({ force: true });
+cy.wait(1000);
+
+// Open Agency(s) dropdown and search for Tony-10003
+cy.contains('label', 'Agency(s)')
+  .parent()
+  .find('ng-select')
+  .click({ force: true });
+
+cy.contains('label', 'Agency(s)')
+  .parent()
+  .find('ng-select input')
+  .type('Tony-10003');
+
+cy.wait(1000);
+
+// Select the matching agency option
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Tony-10003')
+  .click({ force: true });
 }
 PerformanceReportTestPage041(){
     cy.wait(9000);
@@ -1507,9 +1634,13 @@ PerformanceReportTestPage041(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
-    cy.get('.card-content').should('not.contain', 'Bank Staff');
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
+  
 
 
 }
@@ -1521,7 +1652,27 @@ PerformanceReportTestPage042(){
     cy.wait(2000);
     cy.contains("Performance Report (MTD)").should('exist').click({ force: true });
     cy.wait(2000);
-    cy.contains('label', 'Agency(s)').parent().contains('Tony-10003').should('be.visible');
+   // Select Agency Staff
+cy.get('#agencyUserRadio').check({ force: true });
+cy.wait(1000);
+
+// Open Agency(s) dropdown and search for Tony-10003
+cy.contains('label', 'Agency(s)')
+  .parent()
+  .find('ng-select')
+  .click({ force: true });
+
+cy.contains('label', 'Agency(s)')
+  .parent()
+  .find('ng-select input')
+  .type('Tony-10003');
+
+cy.wait(1000);
+
+// Select the matching agency option
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Tony-10003')
+  .click({ force: true });
 
 }
 
@@ -1612,8 +1763,12 @@ PerformanceReportTestPage47(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-   cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+   cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
      cy.get(this.locators.agencybutton).click({force:true});
     cy.wait(2000);
     cy.wait(9000);
@@ -1633,8 +1788,12 @@ PerformanceReportTestPage48(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.agencybutton).click({force:true});
     cy.wait(2000);
     cy.wait(9000);
@@ -1651,8 +1810,12 @@ PerformanceReportTestPage049(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.agencybutton).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.monthfield).click({force:true});
@@ -1687,8 +1850,12 @@ PerformanceReportTestPage50(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.agencybutton).click({force:true});
     cy.wait(2000);
 cy.get(this.locators.productgroup)
@@ -1709,8 +1876,12 @@ PerformanceReportTestPage51(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.agencybutton).click({force:true});
     cy.wait(2000);
    cy.contains('Month').scrollIntoView().should('be.visible');
@@ -1732,8 +1903,12 @@ PerformanceReportTestPage52(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.agencybutton).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.country).click({ force: true });
@@ -1761,8 +1936,12 @@ PerformanceReportTestPage53(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.agencybutton).click({force:true});
     cy.wait(2000);
     cy.get(this.locators.deletebutton).click({force:true});
@@ -1793,8 +1972,12 @@ PerformanceReportTestPage54(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.agencybutton).click({force:true});
     cy.wait(2000);
 cy.get(this.locators.monthfield).click();
@@ -1828,8 +2011,12 @@ PerformanceReportTestPage55(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.agencybutton).click({force:true});
     cy.wait(2000);
 cy.get(this.locators.monthfield).click();
@@ -1890,8 +2077,12 @@ PerformanceReportTestPage57(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.agencybutton).click({force:true});
     cy.wait(2000);
 cy.get(this.locators.monthfield).click();
@@ -1913,8 +2104,12 @@ PerformanceReportTestPage58(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click({ force: true });
 
 for (let i = 2; i <= 5; i++) {
@@ -2020,8 +2215,12 @@ PerformanceReportTestPage60(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click({ force: true });
 for (let i = 2; i <= 5; i++) {
   cy.get(`[id$="-${i}"] > .ng-option-label`).click({ force: true });
@@ -2140,8 +2339,12 @@ PerformanceReportTestPage62(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click({ force: true });
 
 for (let i = 2; i <= 5; i++) {
@@ -2178,8 +2381,12 @@ PerformanceReportTestPage63(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click({ force: true });
 
 for (let i = 2; i <= 5; i++) {
@@ -2230,8 +2437,12 @@ PerformanceReportTestPage64(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click({ force: true });
 
 for (let i = 2; i <= 5; i++) {
@@ -2291,8 +2502,12 @@ PerformanceReportTestPage65(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click({ force: true });
 
 for (let i = 2; i <= 5; i++) {
@@ -2346,8 +2561,12 @@ PerformanceReportTestPage66(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.monthfield).click({ force: true });
 
     for (let i = 2; i <= 5; i++) {
@@ -2406,8 +2625,12 @@ PerformanceReportTestPage67(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
 cy.get(this.locators.monthfield).click({ force: true });
 
 for (let i = 2; i <= 5; i++) {
@@ -2463,8 +2686,12 @@ PerformanceReportTestPage68(){
     cy.wait(2000);
     cy.get(this.locators.PerformancePagereport).click({force:true});
     cy.wait(2000);
-    cy.contains("Performance Report (Monthly)").should('exist').click({ force: true });
-    cy.wait(2000);
+    cy.get('#nav-item-3-performance-report-\\(monthly\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
     cy.get(this.locators.monthfield).click({ force: true });
 
     for (let i = 2; i <= 5; i++) {

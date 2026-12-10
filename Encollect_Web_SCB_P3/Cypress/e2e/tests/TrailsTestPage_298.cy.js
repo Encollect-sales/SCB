@@ -34,8 +34,8 @@ describe('Trails - Bulk trail upload  -', () => {
             });
 
             const data = {
-                'A2': '1667',
-                'B2': '1660',
+                'A2': '1668',
+                'B2': '65756',
                 'C2': 'Yes',
                 'D2': 'PTP',
                 'E2': 'PTP',

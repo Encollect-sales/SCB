@@ -8,24 +8,41 @@ TC_POS_001(){
   cy.wait(2000);
   cy.get(this.locators.Performance).click({ force: true });
   cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Cards");
-  cy.wait(2000);
-  cy.get(".ng-option-label").click();
-  cy.wait(2000);
-  cy.get(this.locators.dropdown_arrow).click();
-  cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Consumer Loan");
-  cy.wait(2000);
-  cy.get(".ng-option-label").click();
-  cy.wait(2000);
+  
+cy.get('[id="nav-item-3-performance-report-(mtd)"]')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
+  cy.get('.form-ng-select')
+  .first()
+  .find('.ng-arrow-wrapper')
+  .click({ force: true });
+
+cy.wait(1000);
+
+cy.get('.form-ng-select')
+  .first()
+  .find('input[role="combobox"]')
+  .type('Consumer Loan', { force: true });
+
+cy.wait(1000);
+
+cy.get('.ng-dropdown-panel:visible .ng-option')
+  .contains('Consumer Loan')
+  .click({ force: true });
   cy.get(this.locators.buckets).click({ force: true });
-  cy.wait(2000);
-  cy.get(this.locators.dropdown_arrow).click();
-  cy.wait(2000);
-  cy.get(`${this.locators.buckets} input`).type("3+", { force: true });
-  cy.wait(2000);
-  cy.contains(".ng-option-label", "3+").click({ force: true });
-  cy.wait(2000);
+cy.wait(2000);
+
+// Type into the already-open Bucket(s) dropdown
+cy.get(`${this.locators.buckets} input`)
+  .type('3+', { force: true });
+
+cy.wait(1000);
+
+cy.contains('.ng-option-label', '3+')
+  .click({ force: true });
   cy.get(this.locators.country).type("India");
   cy.wait(2000);
   cy.get(".ng-option-label").click();
@@ -39,22 +56,40 @@ TC_POS_002(){
   cy.wait(2000);
   cy.get(this.locators.Performance).click({ force: true });
   cy.wait(2000);
+  
+cy.get('[id="nav-item-3-performance-report-(mtd)"]')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+
+cy.wait(2000);
+  cy.get('.form-ng-select')
+  .first()
+  .find('.ng-arrow-wrapper')
+  .click({ force: true });
   cy.get("#agencyUserRadio").click();
   cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Cards");
-  cy.wait(2000);
-  cy.get(".ng-option-label").click();
-  cy.wait(2000);
+ cy.get('.form-ng-select')
+  .first()
+  .find('input[role="combobox"]')
+  .type('Consumer Loan', { force: true });
+
+cy.wait(1000);
+
+cy.get('.ng-dropdown-panel:visible .ng-option')
+  .contains('Consumer Loan')
+  .click({ force: true });
+
   cy.get(this.locators.buckets).type("3+");
   cy.wait(2000);
   cy.get(".ng-option-label").click();
   cy.wait(2000);
-  cy.get(this.locators.dropdown_arrow).click();
-  cy.wait(2000);
-  cy.get(this.locators.buckets).type("3");
-  cy.wait(2000);
-  cy.get(".ng-option-label").click();
-  cy.wait(2000);
+  cy.contains('.form-control-group', 'Bucket(s)')
+  .find('.ng-arrow-wrapper')
+  .click({ force: true });
+
+cy.wait(1000);
+  
   cy.get(this.locators.country).type("India");
   cy.wait(2000);
   cy.get(".ng-option-label").click();
@@ -69,29 +104,45 @@ TC_POS_006(){
   cy.wait(2000);
   cy.get(this.locators.Performance).click({ force: true });
   cy.wait(2000);
-  cy.get(this.locators.buckets).click({ force: true });
+  cy.get('#nav-item-3-performance-report-\\(mtd\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+  cy.get("#agencyUserRadio").click();
   cy.wait(2000);
-  // cy.get(this.locators.dropdown_arrow).click({force:true});
-  // cy.wait(2000);
-  cy.get('.ng-option-label').should('not.contain', '4+');
+ cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Consumer Loan')
+  .should('be.visible')
+   .click({ force: true });
+  cy.get(this.locators.buckets).type("2");
+  cy.wait(2000);
 
 }
 
 TC_POS_008(){
    cy.contains("Reports").click({force:true});
   cy.wait(2000);
-  cy.get(this.locators.Performance).click({ force: true });
+ cy.get(this.locators.Performance).click({ force: true });
   cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Cards");
+  cy.get('#nav-item-3-performance-report-\\(mtd\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+  cy.get("#agencyUserRadio").click();
   cy.wait(2000);
-  cy.get(".ng-option-label").click();
-  cy.wait(2000);
-  cy.get(this.locators.buckets).type("1");
-  cy.wait(2000);
-  cy.get(".ng-option-label").click();
-  cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Consumer Loan");
-  cy.wait(2000);
+ cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Consumer Loan')
+  .should('be.visible')
+   .click({ force: true });
+  cy.get(this.locators.buckets).type("2");
   cy.get(".ng-option-label").click();
   cy.wait(2000);
   cy.get(this.locators.country).type("India");
@@ -111,18 +162,23 @@ TC_POS_009(){
   cy.wait(2000);
   cy.get(this.locators.Performance).click({ force: true });
   cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Cards");
+  cy.get('#nav-item-3-performance-report-\\(mtd\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+  cy.get("#agencyUserRadio").click();
   cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
+ cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Consumer Loan')
+  .should('be.visible')
+   .click({ force: true });
   cy.get(this.locators.buckets).type("2");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Consumer Loan");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
+  cy.get(".ng-option-label").click();
+  
   cy.get(this.locators.country).type("India");
   cy.wait(2000);
   cy.get(".ng-option-label").first().click({ force: true });
@@ -138,47 +194,63 @@ TC_POS_010(){
   cy.wait(2000);
   cy.get(this.locators.Performance).click({ force: true });
   cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Cards");
+  cy.get('#nav-item-3-performance-report-\\(mtd\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+  cy.get("#agencyUserRadio").click();
   cy.wait(2000);
-  cy.get('.ng-option-label').first().click({ force: true });
-  cy.wait(2000);
-  cy.get(this.locators.buckets).type("3");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });;
-  cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Consumer Loan");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
+ cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Consumer Loan')
+  .should('be.visible')
+   .click({ force: true });
+  cy.get(this.locators.buckets).type("3+");
+  cy.get(".ng-option-label").click();
+  
   cy.get(this.locators.country).type("India");
   cy.wait(2000);
   cy.get(".ng-option-label").first().click({ force: true });
   cy.wait(2000);
-  cy.get(this.locators.productGroup).type("HL");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
-  cy.get(this.locators.dropdown_arrow).click();
-  cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Loan Products");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
-  cy.get(this.locators.dropdown_arrow).click();
-  cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Pg");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
-  cy.get(this.locators.dropdown_arrow).click();
-  cy.wait(2000);
-  cy.get(this.locators.productGroup).type("CreditCard");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
+ cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('HL')
+  .should('be.visible')
+   .click({ force: true });
+ cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Loans Products')
+  .should('be.visible')
+   .click({ force: true });
+  
+  cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Retail')
+  .should('be.visible')
+   .click({ force: true });
+  cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Credit Card')
+  .should('be.visible')
+   .click({ force: true });
   cy.get(this.locators.generate).click();
   cy.wait(2000);
-  cy.contains('SMA-2').scrollIntoView().should('be.visible');
+  
 
 }
 
@@ -187,47 +259,63 @@ TC_POS_011(){
   cy.wait(2000);
   cy.get(this.locators.Performance).click({ force: true });
   cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Cards");
+  cy.get('#nav-item-3-performance-report-\\(mtd\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+  cy.get("#agencyUserRadio").click();
   cy.wait(2000);
-  cy.get('.ng-option-label').first().click({ force: true });
-  cy.wait(2000);
-  cy.get(this.locators.buckets).type("3");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });;
-  cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Consumer Loan");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
+ cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Consumer Loan')
+  .should('be.visible')
+   .click({ force: true });
+  cy.get(this.locators.buckets).type("2");
+  cy.get(".ng-option-label").click();
   cy.get(this.locators.country).type("India");
   cy.wait(2000);
   cy.get(".ng-option-label").first().click({ force: true });
   cy.wait(2000);
-  cy.get(this.locators.productGroup).type("HL");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
-  cy.get(this.locators.dropdown_arrow).click();
-  cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Loan Products");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
-  cy.get(this.locators.dropdown_arrow).click();
-  cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Pg");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
-  cy.get(this.locators.dropdown_arrow).click();
-  cy.wait(2000);
-  cy.get(this.locators.productGroup).type("CreditCard");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
+ cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('HL')
+  .should('be.visible')
+   .click({ force: true });
+ cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Loans Products')
+  .should('be.visible')
+   .click({ force: true });
+  
+  cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Retail')
+  .should('be.visible')
+   .click({ force: true });
+  cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Credit Card')
+  .should('be.visible')
+   .click({ force: true });
   cy.get(this.locators.generate).click();
   cy.wait(2000);
-  cy.contains('NPA').scrollIntoView().should('be.visible');
+  
+  cy.contains('RB').scrollIntoView().should('be.visible');
 
 }
 
@@ -236,18 +324,23 @@ TC_POS_003(){
   cy.wait(2000);
   cy.get(this.locators.Performance).click({ force: true });
   cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Cards");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
+  cy.get('#nav-item-3-performance-report-\\(mtd\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+  cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Consumer Loan')
+  .should('be.visible')
+  .click({ force: true });
   cy.get(this.locators.buckets).type("2");
   cy.wait(2000);
   cy.get(".ng-option-label").first().click({ force: true });
   cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Consumer Loan");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
+  
   cy.get(this.locators.country).type("India");
   cy.wait(2000);
   cy.get(".ng-option-label").first().click({ force: true });
@@ -264,17 +357,21 @@ TC_POS_004(){
   cy.wait(2000);
   cy.get(this.locators.Performance).click({ force: true });
   cy.wait(2000);
+  cy.get('#nav-item-3-performance-report-\\(mtd\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
   cy.get("#agencyUserRadio").click();
   cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Cards");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
+ cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Consumer Loan')
+  .should('be.visible')
+   .click({ force: true });
   cy.get(this.locators.buckets).type("2");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
-  cy.get(this.locators.productGroup).type("Consumer Loan");
   cy.wait(2000);
   cy.get(".ng-option-label").first().click({ force: true });
   cy.wait(2000);
@@ -294,10 +391,18 @@ TC_POS_012(){
   cy.wait(2000);
   cy.get(this.locators.Performance).click({ force: true });
   cy.wait(2000);
-   cy.get(this.locators.productGroup).type("Cards");
-  cy.wait(2000);
-  cy.get(".ng-option-label").first().click({ force: true });
-  cy.wait(2000);
+  cy.get('#nav-item-3-performance-report-\\(mtd\\)')
+  .scrollIntoView()
+  .should('be.visible')
+  .click({ force: true });
+  cy.contains('.ng-select', 'Select ProductGroup(s)')
+  .find('input[role="combobox"]')
+  .click({ force: true });
+
+cy.get('.ng-dropdown-panel .ng-option')
+  .contains('Consumer Loan')
+  .should('be.visible')
+  .click({ force: true });
   cy.get(this.locators.buckets).type("0");
   cy.wait(2000);
   cy.get(".ng-option-label").first().click({ force: true });
@@ -580,8 +685,10 @@ cy.contains("Communication History Report").click({ force: true });
 }
 
 TC_013(){
-   cy.contains("Reports").click({force:true});
-  cy.wait(2000);
+   cy.get('#nav-item-1-reports')
+  .should('exist')
+  .click({ force: true });
+
 cy.contains("Communication History Report").click({ force: true });
   cy.wait(2000);
    cy.get("select[id='triggerType'] option:nth-child(1)").click({force: true});

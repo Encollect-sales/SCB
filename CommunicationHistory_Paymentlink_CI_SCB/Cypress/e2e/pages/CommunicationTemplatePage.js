@@ -13,6 +13,7 @@ class CommunicationTemplatePage {
         cy.wait(1000);
         cy.contains('Create Communication Template', { timeout: 10000 }).scrollIntoView().should('exist').click({ force: true });
         cy.wait(2000);
+   
     }
     SelectRecipientType(){
         cy.get(this.locators.RecipientType).select("Agent");
@@ -22,7 +23,7 @@ class CommunicationTemplatePage {
         cy.wait(2000);
         cy.contains('Communication', { timeout: 10000 }).scrollIntoView().should('be.visible').click({ force: true });
         cy.wait(1000);
-        cy.contains('Search Communication Templates', { timeout: 10000 }).should('be.visible').click({ force: true });
+        cy.contains('Search Communication Templates').click({ force: true });
         cy.wait(2000);
     }
 
@@ -38,7 +39,7 @@ class CommunicationTemplatePage {
         return cy.wrap(templateName);
     }
 
- selectEntryPoint(entryPoint = 'Collection') {
+ selectEntryPoint(entryPoint = 'Account') {
     cy.get(this.locators.entryPoint || '[formcontrolname="entryPoint"]', { timeout: 10000 })
         .should('be.visible')
         .select(entryPoint, { force: true });
@@ -66,7 +67,7 @@ class CommunicationTemplatePage {
 
     verifyPaymentLinkVariableAvailable() {
         this.openDynamicVariables();
-        cy.get('.template-variable-mapping > span').scrollIntoView().click({force:true});
+        cy.get('p > span').scrollIntoView().click({force:true});
         cy.wait(2000);
         cy.get('.ng-arrow-wrapper').click({force:true});
         cy.wait(2000);
@@ -324,14 +325,14 @@ selectPaymentLinkVariable() {
     cy.contains('Update Template').scrollIntoView().click({force:true});
 }
 
-removePaymentLinkFromBody() {
-    cy.get(this.locators.templateBody || '[contenteditable="true"]', { timeout: 10000 }).should('be.visible').click();
-    cy.get(this.locators.templateBody || '[contenteditable="true"]').invoke('text').then(text => {
-        const updatedText = text.replace('Payment Link', '').trim();
-        cy.get(this.locators.templateBody || '[contenteditable="true"]').clear().type(updatedText);
-    });
-    cy.wait(1000);
-}
+// removePaymentLinkFromBody() {
+//     cy.get(this.locators.templateBody || '[contenteditable="true"]', { timeout: 10000 }).should('be.visible').click();
+//     cy.get(this.locators.templateBody || '[contenteditable="true"]').invoke('text').then(text => {
+//         const updatedText = text.replace('Payment Link', '').trim();
+//         cy.get(this.locators.templateBody || '[contenteditable="true"]').clear().type(updatedText);
+//     });
+//     cy.wait(1000);
+// }
 
 verifyPaymentLinkRemoved() {
     cy.get('tbody > tr > :nth-child(1)').should('not.contain.text', 'Payment Link');

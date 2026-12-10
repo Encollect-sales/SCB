@@ -27,7 +27,7 @@ describe("TC-469 Verify multiple clicks on Cancel Run button", () => {
 
             cy.wait(2000);
 
-            collectionPage.DigitalCampaignTestPage_469();
+            collectionPage.DigitalCampaignRunsTestPage_469();
 
         });
 

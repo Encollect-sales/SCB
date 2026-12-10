@@ -23,8 +23,11 @@ describe('Allocation - Primary Allocation by filters -User should be able to ent
     it('Allocate Button - TC_ID_750', () => {
         getTestData('loginData', 'login').then(user => {
             loginPage.login(user.Companyname, user.email, user.password);
-
+         
             allocationPage.ClickOnSearchResultAllocation();
+        //     allocationPage.fillproductgroupPAF6();
+        //    allocationPage.fillproductPAF6();
+        //    allocationPage.fillsubproductPAF6();
 
         });
     });

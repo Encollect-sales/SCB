@@ -155,7 +155,7 @@ describe('Case Bulk Upload - Verify downloadable error report', () => {
 
             legalPage.UploadCaseTemplate(fileName);
 
-            legalPage.VerifyUploadFailed();
+            legalPage.BulkLegalUpload_PartiallyProcessedcase();
 
             //====================================================
             // Transaction ID

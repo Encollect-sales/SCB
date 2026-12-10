@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-26T16:14:45.578Z",
+    "end": "2026-11-26T16:15:37.664Z",
+    "duration": 52086,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "f1c52067-863f-49e2-9886-929fd78f5586",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AllocationPage_02.cy.js",
+      "file": "cypress\\e2e\\tests\\AllocationPage_02.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "b6b5442b-a584-4488-8328-efd91ba526cb",
+          "title": "Allocation - Agency bulk allocation Account level - Mismatched template validation (Download template - Field agency, upload file - Telecalling agency)",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Should show error when template does not match Proceed with Allocation option ",
+              "fullTitle": "Allocation - Agency bulk allocation Account level - Mismatched template validation (Download template - Field agency, upload file - Telecalling agency) Should show error when template does not match Proceed with Allocation option ",
+              "timedOut": null,
+              "duration": 47549,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login2').then(user => {\n  // Login\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(1000);\n  allocationPage.Allocation_loan_account_02();\n});",
+              "err": {},
+              "uuid": "01a0f153-78fe-48e4-898d-6202fa77c3c8",
+              "parentUUID": "b6b5442b-a584-4488-8328-efd91ba526cb",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "01a0f153-78fe-48e4-898d-6202fa77c3c8"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 47549,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

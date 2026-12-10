@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-26T14:37:05.086Z",
+    "end": "2026-11-26T14:37:44.100Z",
+    "duration": 39014,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "052b8778-3c4e-477d-8d10-3965118b021e",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\BulkPaymentUpload_118.cy.js",
+      "file": "cypress\\e2e\\tests\\BulkPaymentUpload_118.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "6403ce72-cf3d-49f0-a73f-2cf4f4efafaf",
+          "title": "Bulk Payment Upload - Receipt Time Contains Alphabetic Characters",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Verify upload fails when Receipt Time contains alphabetic characters",
+              "fullTitle": "Bulk Payment Upload - Receipt Time Contains Alphabetic Characters Verify upload fails when Receipt Time contains alphabetic characters",
+              "timedOut": null,
+              "duration": 17915,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": "{\n  \"title\": \"cypress-mochawesome-reporter-screenshots\",\n  \"value\": [\n    [\n      \"\\\\BulkPaymentUpload_118.cy.js\\\\Bulk Payment Upload - Receipt Time Contains Alphabetic Characters -- Verify upload fails when Receipt Time contains alphabetic characters (failed).png\"\n    ]\n  ]\n}",
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login2').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(1000);\n  paymentPage.DownloadPaymentTemplate();\n  const sheetName = 'Sheet1';\n  Cypress.on('uncaught:exception', err => {\n    if (err.message.includes('ResizeObserver loop completed with undelivered notifications.')) {\n      return false;\n    }\n  });\n  const transactionId = _faker.faker.string.numeric(10);\n  const receiptNo = _faker.faker.string.numeric(8);\n  const data = {\n    'A2': transactionId,\n    'B2': '1667',\n    'C2': '2025-09-23',\n    'D2': '500',\n    'E2': 'Cash',\n    'F2': '',\n    'G2': '',\n    'H2': '',\n    'I2': '',\n    'J2': '',\n    // Invalid Receipt Time\n    'K2': 'AA:BB:CC',\n    'L2': receiptNo,\n    'M2': '',\n    'N2': '',\n    'O2': 'Father',\n    'P2': 'ABCDE1234F',\n    'Q2': '500',\n    'R2': '0',\n    'S2': '0',\n    'T2': '0',\n    'U2': '0',\n    'V2': '0',\n    'W2': '0',\n    'X2': '0',\n    'Y2': '0',\n    'Z2': '0',\n    'AA2': '0',\n    'AB2': '0',\n    'AC2': '',\n    'AD2': '',\n    'AE2': '',\n    'AF2': '',\n    'AG2': ''\n  };\n  const downloadsFolder = Cypress.config('downloadsFolder');\n  const excelFileName = 'BulkPaymentTemplate.xlsx';\n  const sourceFilePath = path.join(downloadsFolder, excelFileName);\n  cy.task('updateBulkPaymentCell', {\n    filePath: sourceFilePath,\n    sheetName,\n    data\n  });\n  cy.task('moveAllDownloadsToFixtures');\n  paymentPage.BulkPaymentUpload_Failed();\n});",
+              "err": {
+                "message": "CypressError: Timed out retrying after 4000ms: `cy.type()` could not be issued because this element is currently animating:\n\n`<ng-select id=\"login-company-name\" appendto=\"body\" placeholder=\"Search Company Name\" typetosearchtext=\"Search and Select Company Name\" formcontrolname=\"tenantId\" bindlabel=\"value\" bindvalue=\"id\" class=\"form-ng-select hide-dropdown ng-select ng-select-single ng-select-typeahead ng-select-searchable ng-select-clearable ng-untouched ng-pristine ng-invalid\">...</ng-select>`\n\nYou can fix this problem by:\n  - Passing `{force: true}` which disables all error checking\n  - Passing `{waitForAnimations: false}` which disables waiting on animations\n  - Passing `{animationDistanceThreshold: 20}` which decreases the sensitivity\n\nhttps://on.cypress.io/element-is-animating",
+                "estack": "CypressError: Timed out retrying after 4000ms: `cy.type()` could not be issued because this element is currently animating:\n\n`<ng-select id=\"login-company-name\" appendto=\"body\" placeholder=\"Search Company Name\" typetosearchtext=\"Search and Select Company Name\" formcontrolname=\"tenantId\" bindlabel=\"value\" bindvalue=\"id\" class=\"form-ng-select hide-dropdown ng-select ng-select-single ng-select-typeahead ng-select-searchable ng-select-clearable ng-untouched ng-pristine ng-invalid\">...</ng-select>`\n\nYou can fix this problem by:\n  - Passing `{force: true}` which disables all error checking\n  - Passing `{waitForAnimations: false}` which disables waiting on animations\n  - Passing `{animationDistanceThreshold: 20}` which decreases the sensitivity\n\nhttps://on.cypress.io/element-is-animating\n    at ensureElIsNotAnimating (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114472:66)\n    at ensureNotAnimating (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114745:3)\n    at runAllChecks (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114884:9)\n    at retryActionability (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114928:16)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at whenStable (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:147344:68)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:147285:14)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromise0 (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1591:10)\n    at Promise._settlePromises (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1671:18)\n    at Promise._fulfill (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1615:18)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:5420:46)\nFrom Your Spec Code:\n    at Object.proxyGetter [as get] (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:80410:22)\n    at exists (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:146526:26)\n    at elExists (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:146541:10)\n    at ensureExistence (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:146722:22)\n    at onFailFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:146751:53)",
+                "diff": null
+              },
+              "uuid": "c42126c7-2cc1-42d5-951b-f79575802ae9",
+              "parentUUID": "6403ce72-cf3d-49f0-a73f-2cf4f4efafaf",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "c42126c7-2cc1-42d5-951b-f79575802ae9"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 17915,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -20,7 +20,9 @@
 "ClickOnCall_Btn":"app-call-button > .btn",
 "last_page":".pagination-last > .page-link",
 "prev_button":"#PreviousButton",
-"next_button":"#nextButton"
+"next_button":"#nextButton",
+"prev_button": "li.previous a",
+"next_button": "li.next a"
 
 
 
