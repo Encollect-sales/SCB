@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a2441686e98eae8b6b18800e4b8b363,Telecaller,23976,Jacinto,Pagac,jacinto@yopmail.com,9717557325,Audit and Branch,Audit Manager,Bangalore,True, | Department is invalid

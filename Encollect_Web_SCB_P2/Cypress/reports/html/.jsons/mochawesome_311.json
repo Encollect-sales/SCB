@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T00:01:33.942Z",
+    "end": "2026-11-25T00:02:14.026Z",
+    "duration": 40084,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "a8d989b4-34b5-428b-81f1-7a5c568855ac",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\MoneymovmentinsightsBankStaffPageTest_186.cy.js",
+      "file": "cypress\\e2e\\tests\\MoneymovmentinsightsBankStaffPageTest_186.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "16af40bb-80d2-44db-a65d-154bf9541598",
+          "title": "TC186 - Money Movement Insights (Bank Staff)- Check Total Accounts by Hold Days graoh",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC186 -Money Movement Insights (Bank Staff)-Check Total Accounts by Hold Days graoh",
+              "fullTitle": "TC186 - Money Movement Insights (Bank Staff)- Check Total Accounts by Hold Days graoh TC186 -Money Movement Insights (Bank Staff)-Check Total Accounts by Hold Days graoh",
+              "timedOut": null,
+              "duration": 33292,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonmoneymovementingistspage186();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "33ca3c7f-8c8e-447d-b2a3-7f5190ed2dc4",
+              "parentUUID": "16af40bb-80d2-44db-a65d-154bf9541598",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "33ca3c7f-8c8e-447d-b2a3-7f5190ed2dc4"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 33292,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

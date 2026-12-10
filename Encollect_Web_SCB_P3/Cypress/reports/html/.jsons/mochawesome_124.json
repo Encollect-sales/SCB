@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T19:54:54.152Z",
+    "end": "2026-11-24T19:55:31.932Z",
+    "duration": 37780,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "9737b93c-85b2-4402-80d8-b7e5049943ed",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\NewDashboardTestPage_02.cy.js",
+      "file": "cypress\\e2e\\tests\\NewDashboardTestPage_02.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "e66f5176-ea35-46dc-be47-edd7b8b3b53f",
+          "title": "Dashboard - Show exact fields in the cc result grid ",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC_ID_02 - Show exact fields in the cc result grid",
+              "fullTitle": "Dashboard - Show exact fields in the cc result grid  TC_ID_02 - Show exact fields in the cc result grid",
+              "timedOut": null,
+              "duration": 32855,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  dashboardpage.NewDashboardTestPage_02();\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#cc-account-type`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#cc-account-type`, but never found it.\n    at DashboardPage.NewDashboardTestPage_02 (webpack://encollect_web/./cypress/e2e/pages/NewDashboardPage.js:26:7)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/NewDashboardTestPage_02.cy.js:25:30)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "59fc041c-d754-40e9-9eb6-f9bf55373e42",
+              "parentUUID": "e66f5176-ea35-46dc-be47-edd7b8b3b53f",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "59fc041c-d754-40e9-9eb6-f9bf55373e42"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 32855,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

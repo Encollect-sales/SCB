@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T00:19:29.955Z",
+    "end": "2026-11-25T00:20:13.051Z",
+    "duration": 43096,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "34e33d82-7c16-4bff-8ecd-a7d2a37f7ef0",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\SystemSettingPageTest_1134.cy.js",
+      "file": "cypress\\e2e\\tests\\SystemSettingPageTest_1134.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0ed4a02d-ca53-4ca2-9975-039b6f9a1485",
+          "title": "System Setting - Upload Master Status",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Bucket Master - TC_ID_1134 - Admin Clicked on Bulk upload master status and clicked on search button without selecting the file type. There should be an error message pop to be shown",
+              "fullTitle": "System Setting - Upload Master Status Bucket Master - TC_ID_1134 - Admin Clicked on Bulk upload master status and clicked on search button without selecting the file type. There should be an error message pop to be shown",
+              "timedOut": null,
+              "duration": 36612,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  systemsettingPage.BucketMaster1134();\n});",
+              "err": {},
+              "uuid": "dfb973fa-88bd-45e4-bd2d-b26a7d42139d",
+              "parentUUID": "0ed4a02d-ca53-4ca2-9975-039b6f9a1485",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "dfb973fa-88bd-45e4-bd2d-b26a7d42139d"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 36612,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

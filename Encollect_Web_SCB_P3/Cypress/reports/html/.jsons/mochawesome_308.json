@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T00:35:13.481Z",
+    "end": "2026-11-25T00:36:16.518Z",
+    "duration": 63037,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "ff47fbff-1639-4816-aaa6-8c204a94ce89",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\SystemSettingPageTest_1336.cy.js",
+      "file": "cypress\\e2e\\tests\\SystemSettingPageTest_1336.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "25312ec7-0c89-41d6-8a3e-4e6ec2db500d",
+          "title": "System Setting - Master Upload",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deposit Bank Master - TC_ID_1336 - Admin downloaded the standard deposit bank master file but did not entered any data and uploaded the file back to ENCollect",
+              "fullTitle": "System Setting - Master Upload Deposit Bank Master - TC_ID_1336 - Admin downloaded the standard deposit bank master file but did not entered any data and uploaded the file back to ENCollect",
+              "timedOut": null,
+              "duration": 57232,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  systemsettingPage.systemSettingModule();\n  systemsettingPage.DepositeBankMaster1336();\n});",
+              "err": {},
+              "uuid": "5545f4cf-1356-4b0e-95a0-96eba6e75268",
+              "parentUUID": "25312ec7-0c89-41d6-8a3e-4e6ec2db500d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "5545f4cf-1356-4b0e-95a0-96eba6e75268"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 57232,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

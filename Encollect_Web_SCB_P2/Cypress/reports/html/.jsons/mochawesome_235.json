@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T22:47:58.904Z",
+    "end": "2026-11-24T22:48:46.080Z",
+    "duration": 47176,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "39c5dcae-835e-461c-8c9e-ea68b134ae83",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\InsightsTrailGapPageTest_080.cy.js",
+      "file": "cypress\\e2e\\tests\\InsightsTrailGapPageTest_080.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "faca1c0b-6999-4a45-9349-19e4a4187387",
+          "title": "TC80 - Trail Gap Insights - Trail Gap Insights - hover on icon",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC80 - Trail Gap Insights - Trail Gap Insights - hover on icon",
+              "fullTitle": "TC80 - Trail Gap Insights - Trail Gap Insights - hover on icon TC80 - Trail Gap Insights - Trail Gap Insights - hover on icon",
+              "timedOut": null,
+              "duration": 41820,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonTrailGapInsights080();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "a7359b41-a826-4d84-88e2-15aad286e08e",
+              "parentUUID": "faca1c0b-6999-4a45-9349-19e4a4187387",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "a7359b41-a826-4d84-88e2-15aad286e08e"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 41820,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

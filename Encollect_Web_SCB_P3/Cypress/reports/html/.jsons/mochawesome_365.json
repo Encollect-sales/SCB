@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T01:38:23.253Z",
+    "end": "2026-11-25T01:39:24.445Z",
+    "duration": 61192,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "a1518014-1285-4a01-931b-b48776adcdab",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\SystemSettingTestPage_1199.cy.js",
+      "file": "cypress\\e2e\\tests\\SystemSettingTestPage_1199.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "2e84d927-d89d-4a27-8ec3-231507732baf",
+          "title": "System Setting - Disposition code Master - Admin entered disposition code master data in the downloaded disposition code master file and clicked on upload button to upload the file back to ENCollect .",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Master Upload- TC_ID_1199-  Admin after uploading the file back to ENCollect should be able to see pop up message \"File Uploaded successfully\" along with transaction id.",
+              "fullTitle": "System Setting - Disposition code Master - Admin entered disposition code master data in the downloaded disposition code master file and clicked on upload button to upload the file back to ENCollect . Master Upload- TC_ID_1199-  Admin after uploading the file back to ENCollect should be able to see pop up message \"File Uploaded successfully\" along with transaction id.",
+              "timedOut": null,
+              "duration": 49082,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  systemsettingpage.SystemSettingTestPage_1199();\n});",
+              "err": {},
+              "uuid": "530bdaf7-c6d5-413e-b77c-d60bba8c846b",
+              "parentUUID": "2e84d927-d89d-4a27-8ec3-231507732baf",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "530bdaf7-c6d5-413e-b77c-d60bba8c846b"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 49082,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

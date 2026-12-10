@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T00:49:17.587Z",
+    "end": "2026-11-25T00:50:11.228Z",
+    "duration": 53641,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "33d64e65-11d5-4445-a8be-5bb09e165d0e",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\MoneymovmentinsightsBankStaffPageTest_234.cy.js",
+      "file": "cypress\\e2e\\tests\\MoneymovmentinsightsBankStaffPageTest_234.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "8cb2b137-4a45-473d-83c7-9539e4794033",
+          "title": "TC234 - Money Movement Insights (Bank Staff)- -click on configure coloum to click on  Loan amount Bucket",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC234- Money Movement Insights (Bank Staff)- click on configure coloum - to click on  Loan amount Bucket",
+              "fullTitle": "TC234 - Money Movement Insights (Bank Staff)- -click on configure coloum to click on  Loan amount Bucket TC234- Money Movement Insights (Bank Staff)- click on configure coloum - to click on  Loan amount Bucket",
+              "timedOut": null,
+              "duration": 45291,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonmoneymovementingistspage234();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "9d6f7685-6f4b-4c26-86f9-525a5371f912",
+              "parentUUID": "8cb2b137-4a45-473d-83c7-9539e4794033",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "9d6f7685-6f4b-4c26-86f9-525a5371f912"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 45291,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T23:08:47.824Z",
+    "end": "2026-11-24T23:09:33.976Z",
+    "duration": 46152,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "49c62f1a-34d8-45a2-93e1-c7a0a335eaee",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\MoneymovmentinsightsAgencyStaffPageTest_141.cy.js",
+      "file": "cypress\\e2e\\tests\\MoneymovmentinsightsAgencyStaffPageTest_141.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "02876173-dc94-476a-8be1-364738ee9b98",
+          "title": "TC141- Money Movement Insights (Agency Staff)- check Total Accounts by Region graph ",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC141 -Money Movement Insights (Agency Staff)-  check Total Accounts by Region graph",
+              "fullTitle": "TC141- Money Movement Insights (Agency Staff)- check Total Accounts by Region graph  TC141 -Money Movement Insights (Agency Staff)-  check Total Accounts by Region graph",
+              "timedOut": null,
+              "duration": 38580,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonmoneymovementingistspage141();\n  // loginPage.logout();         \n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Total Accounts by Region' within the selector: 'h3' but never did.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Total Accounts by Region' within the selector: 'h3' but never did.\n    at InsightsPage.clickonmoneymovementingistspage141 (webpack://encollect_web/./cypress/e2e/pages/InsightsPage.js:3572:50)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/MoneymovmentinsightsAgencyStaffPageTest_141.cy.js:26:29)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "1031d235-036b-4f96-a447-d134d46e79d0",
+              "parentUUID": "02876173-dc94-476a-8be1-364738ee9b98",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "1031d235-036b-4f96-a447-d134d46e79d0"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 38580,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T23:28:18.124Z",
+    "end": "2026-11-24T23:29:20.106Z",
+    "duration": 61982,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "76f10123-350b-45b2-8189-8268ce1600a3",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\MoneymovmentinsightsAgencyStaffPageTest_163.cy.js",
+      "file": "cypress\\e2e\\tests\\MoneymovmentinsightsAgencyStaffPageTest_163.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "710f7dcc-65b3-4b15-8195-1490859383bc",
+          "title": "TC163- Money Movement Insights (Agency Staff)-  select filter by Product  and check detailed analysis ",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC163 -Money Movement Insights (Agency Staff)-   select filter by Product and check detailed analysis",
+              "fullTitle": "TC163- Money Movement Insights (Agency Staff)-  select filter by Product  and check detailed analysis  TC163 -Money Movement Insights (Agency Staff)-   select filter by Product and check detailed analysis",
+              "timedOut": null,
+              "duration": 54098,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonmoneymovementingistspage163();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "c09bd577-013b-4a1b-9f5e-1038e36ed48b",
+              "parentUUID": "710f7dcc-65b3-4b15-8195-1490859383bc",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "c09bd577-013b-4a1b-9f5e-1038e36ed48b"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 54098,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

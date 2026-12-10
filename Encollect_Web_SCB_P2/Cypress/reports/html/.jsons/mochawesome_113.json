@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T19:49:09.393Z",
+    "end": "2026-11-24T19:51:23.579Z",
+    "duration": 134186,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "4c594509-4f6f-46b2-a859-8851ee9e3446",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\CommunicationPageTest_165.cy.js",
+      "file": "cypress\\e2e\\tests\\CommunicationPageTest_165.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "1a58a865-3c0f-471e-8a29-19e72de96aa7",
+          "title": "TC_ID_165 - Communication - Create communication Template type Email with multiple language \"Malayalam and English\" and allow access from account details Yes",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Communication - TC_ID_165 - Create communication Template type Email with multiple language \"Malayalam and English\" and allow access from account details Yes",
+              "fullTitle": "TC_ID_165 - Communication - Create communication Template type Email with multiple language \"Malayalam and English\" and allow access from account details Yes Communication - TC_ID_165 - Create communication Template type Email with multiple language \"Malayalam and English\" and allow access from account details Yes",
+              "timedOut": null,
+              "duration": 115106,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(5000);\n  communicationPage.communicationModule();\n  communicationPage.CreateCommunicationTemplate165();\n  //loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "46c82fa7-84c3-4ce5-abda-8e1d7fd7f523",
+              "parentUUID": "1a58a865-3c0f-471e-8a29-19e72de96aa7",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "46c82fa7-84c3-4ce5-abda-8e1d7fd7f523"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 115106,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

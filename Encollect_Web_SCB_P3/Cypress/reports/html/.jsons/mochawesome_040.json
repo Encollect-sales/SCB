@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T18:29:37.959Z",
+    "end": "2026-11-24T18:29:59.629Z",
+    "duration": 21670,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "a679ade7-e9ae-419f-9228-3fd8894dbcdb",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AllocationTestPage_15.cy.js",
+      "file": "cypress\\e2e\\tests\\AllocationTestPage_15.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "9d1bffbf-7d7d-4dd5-a8ea-e30526324cef",
+          "title": "Allocation - Addition of customer id level and account level sub menu under upload owner allocation batch",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Allocation Module - TC_ID_15",
+              "fullTitle": "Allocation - Addition of customer id level and account level sub menu under upload owner allocation batch Allocation Module - TC_ID_15",
+              "timedOut": null,
+              "duration": 16863,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  allocationpage.AllocationTestPage_15();\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#login-company-name`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#login-company-name`, but never found it.\n    at LoginPage.fillcompanyname (webpack://encollect_web/./cypress/e2e/pages/LoginPage.js:38:5)\n    at LoginPage.login (webpack://encollect_web/./cypress/e2e/pages/LoginPage.js:94:11)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/AllocationTestPage_15.cy.js:23:22)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "33db1dc1-c6be-4549-8830-2e929915a620",
+              "parentUUID": "9d1bffbf-7d7d-4dd5-a8ea-e30526324cef",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "33db1dc1-c6be-4549-8830-2e929915a620"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 16863,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T01:30:37.888Z",
+    "end": "2026-11-25T01:31:37.268Z",
+    "duration": 59380,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "0b3fec1e-b844-4749-96d4-c9bbdff54ef5",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\SystemSettingTestPage_1181.cy.js",
+      "file": "cypress\\e2e\\tests\\SystemSettingTestPage_1181.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "4fa2ff04-7fff-42bb-a7f9-18b22bd7983a",
+          "title": "System Setting - Master Upload - Admin while uploading the geography master file into ENCollect should not change the file extension(i.e.xlsx).",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Master Upload- TC_ID_1181",
+              "fullTitle": "System Setting - Master Upload - Admin while uploading the geography master file into ENCollect should not change the file extension(i.e.xlsx). Master Upload- TC_ID_1181",
+              "timedOut": null,
+              "duration": 48150,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  systemsettingpage.SystemSettingTestPage_1181();\n});",
+              "err": {},
+              "uuid": "4035b301-fab3-4183-a321-c0e38091c258",
+              "parentUUID": "4fa2ff04-7fff-42bb-a7f9-18b22bd7983a",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "4035b301-fab3-4183-a321-c0e38091c258"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 48150,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

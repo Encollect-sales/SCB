@@ -1,0 +1,2 @@
+AgreementId,AddressType,Address,MobileNumber,WorkRequestId,UploadStatus,ErrorMessage
+1667,InvalidType,851 Victoria Place,6246812566,10072026082350272,Fail,AddressType is invalid

@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T17:51:28.154Z",
+    "end": "2026-11-24T17:52:40.001Z",
+    "duration": 71847,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "0890633f-d86d-4851-9d24-fbdd94c5d728",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AccountDetailsPageTest_243.cy.js",
+      "file": "cypress\\e2e\\tests\\AccountDetailsPageTest_243.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "e26343b5-d40a-421d-afbf-d92b70e0e7f4",
+          "title": "Account Details - Collection point",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Account Details - TC_ID_243 - Collection points value should show",
+              "fullTitle": "Account Details - Collection point Account Details - TC_ID_243 - Collection points value should show",
+              "timedOut": null,
+              "duration": 63720,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  accountdetailsPage.AccountDetails243();\n  //loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "a388e76f-c751-4007-aada-d6a191ba7750",
+              "parentUUID": "e26343b5-d40a-421d-afbf-d92b70e0e7f4",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "a388e76f-c751-4007-aada-d6a191ba7750"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 63720,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
+8768657,66668,yes,PTP,PTP,2026-12-26,109,,Bulk upload,3208953763,North Corinemouth,55410 Zetta Knolls,slqodpoe@yopmail.com,permanent,new,11262026080508587,Error,Account number does not exist in database

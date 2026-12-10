@@ -1,0 +1,2 @@
+AgreementId,AddressType,Address,MobileNumber,WorkRequestId,UploadStatus,ErrorMessage
+1667,InvalidType,496 Goyette Heights,8025283511,10072026084219652,Fail,AddressType is invalid

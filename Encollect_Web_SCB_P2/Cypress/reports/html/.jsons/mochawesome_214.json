@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T22:27:01.470Z",
+    "end": "2026-11-24T22:27:50.447Z",
+    "duration": 48977,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "fd480341-ef73-464e-b8e7-690fea730f9a",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\InsightsTrailGapPageTest_059.cy.js",
+      "file": "cypress\\e2e\\tests\\InsightsTrailGapPageTest_059.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "2c46edae-0e31-4e44-90fb-0de2bc15bcad",
+          "title": "TC59 - Trail Gap Insights - Trail Gap Insights - check Performing Field Secondary Accounts graph graph",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC59 - Trail Gap Insights - Trail Gap Insights - Performing Field Secondary Accounts graph",
+              "fullTitle": "TC59 - Trail Gap Insights - Trail Gap Insights - check Performing Field Secondary Accounts graph graph TC59 - Trail Gap Insights - Trail Gap Insights - Performing Field Secondary Accounts graph",
+              "timedOut": null,
+              "duration": 44284,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonTrailGapInsights059();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "2be8cb18-0f28-44ec-bc24-e9b91f81d70d",
+              "parentUUID": "2c46edae-0e31-4e44-90fb-0de2bc15bcad",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "2be8cb18-0f28-44ec-bc24-e9b91f81d70d"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 44284,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

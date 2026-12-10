@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T19:13:01.025Z",
+    "end": "2026-11-24T19:14:02.888Z",
+    "duration": 61863,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "ac68fdb5-be3f-4e5b-95ba-045e9c3f24bc",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AllocationHistoryPageTest_546.cy.js",
+      "file": "cypress\\e2e\\tests\\AllocationHistoryPageTest_546.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "b6b2b13e-4d3d-4c7d-8b3f-01f96be3279c",
+          "title": "Allocation History - Account search",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Allocation History - TC_ID_546 - Check the Allocation by below methods available in ENCollection application 1.Do allocation by primary and secondary bulk upload method 2.Do allocation by primary and secondary filters method 3.Do allocation while doing trial update >>Assign to method 4.Do allocation while execute segmentation and treatment method",
+              "fullTitle": "Allocation History - Account search Allocation History - TC_ID_546 - Check the Allocation by below methods available in ENCollection application 1.Do allocation by primary and secondary bulk upload method 2.Do allocation by primary and secondary filters method 3.Do allocation while doing trial update >>Assign to method 4.Do allocation while execute segmentation and treatment method",
+              "timedOut": null,
+              "duration": 56567,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(5000);\n  // Perform communication setup and download file\n  allocationHistoryPage.AccountSearch546();\n  // Wait for download to complete (adjust timeout as needed)\n  cy.wait(3000); // Increase timeout if necessary for slower downloads\n  // Define the data for new columns C1 and D1\n  const updatedData = [{\n    AccountNo: '12345',\n    AllocationOwnerCode: 'ABC',\n    AllocationExpireDate: '2024-07-10'\n  }\n  // Add more data objects as needed\n  ];\n  const newData = ['12345', 'ABC', '2024-07-10'];\n  // Upload the updated XLSX file\n  allocationHistoryPage.fileuploadAllocationHistory546().then(() => {\n    // Optionally assert success criteria after upload completes\n    cy.log('File upload completed');\n    //loginPage.logout();\n  });\n});",
+              "err": {
+                "message": "CypressError: `cy.selectFile(\"Cypress/downloads/PrimaryAgency_Accountlevel.xlsx\")` failed because the file does not exist at the following path:\n\n`D:\\Encollect_Project\\Web_Testing\\SCB\\Frameworks\\SCB\\Encollect_Web_SCB_P2\\Cypress\\downloads\\PrimaryAgency_Accountlevel.xlsx`\n\nhttps://on.cypress.io/selectfile",
+                "estack": "CypressError: `cy.selectFile(\"Cypress/downloads/PrimaryAgency_Accountlevel.xlsx\")` failed because the file does not exist at the following path:\n\n`D:\\Encollect_Project\\Web_Testing\\SCB\\Frameworks\\SCB\\Encollect_Web_SCB_P2\\Cypress\\downloads\\PrimaryAgency_Accountlevel.xlsx`\n\nhttps://on.cypress.io/selectfile\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:116104:70)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromise0 (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1591:10)\n    at Promise._settlePromises (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1667:18)\n    at _drainQueueStep (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:2377:12)\n    at _drainQueue (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:2370:9)\n    at Async._drainQueues (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:2386:5)\n    at Async.drainQueues (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:2256:14)\nFrom Your Spec Code:\n    at Object.proxyGetter [as get] (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:80410:22)\n    at exists (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:146526:26)\n    at elExists (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:146541:10)\n    at ensureExistence (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:146722:22)\n    at onFailFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:146751:53)",
+                "diff": null
+              },
+              "uuid": "3314f3fb-709e-4ac9-ad0a-224794bcdd64",
+              "parentUUID": "b6b2b13e-4d3d-4c7d-8b3f-01f96be3279c",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "3314f3fb-709e-4ac9-ad0a-224794bcdd64"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 56567,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

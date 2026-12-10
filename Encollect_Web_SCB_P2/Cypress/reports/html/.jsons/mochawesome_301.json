@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T23:52:53.939Z",
+    "end": "2026-11-24T23:53:51.878Z",
+    "duration": 57939,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "83c6aa5b-932d-40a5-8474-ebb44cfa19b1",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\MoneymovmentinsightsAgencyStaffPageTest_260.cy.js",
+      "file": "cypress\\e2e\\tests\\MoneymovmentinsightsAgencyStaffPageTest_260.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "032aa28a-e4aa-4e85-89a6-1b4abd5e9d8d",
+          "title": "TC260- Money Movement Insights (Agency Staff)- Click all the checkbox of Configure Columns.",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC260 -Money Movement Insights (Agency Staff)-  Click on all checkbbox of configure columns",
+              "fullTitle": "TC260- Money Movement Insights (Agency Staff)- Click all the checkbox of Configure Columns. TC260 -Money Movement Insights (Agency Staff)-  Click on all checkbbox of configure columns",
+              "timedOut": null,
+              "duration": 46284,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonmoneymovementingistspage260();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "9b129c51-04e6-454b-94be-246129f3eb0a",
+              "parentUUID": "032aa28a-e4aa-4e85-89a6-1b4abd5e9d8d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "9b129c51-04e6-454b-94be-246129f3eb0a"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 46284,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

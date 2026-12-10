@@ -1,0 +1,2 @@
+Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
+1668,66668,yes,PTP,PTP,2026-11-10,109,,Bulk upload,8217268587,North Isaiasburgh,104 Frieda Court,idhhnolf@yopmail.com,permanent,new,11112026061424246,Error,Next action date cannot be less than current date

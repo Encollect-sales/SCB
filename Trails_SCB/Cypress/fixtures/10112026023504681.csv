@@ -1,0 +1,2 @@
+Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
+1668,66668,yes,PTP,PTP,,109,,Bulk upload,9018920058,West Tobin,104 W 6th Street,wjynlbar@yopmail.com,permanent,new,10112026023504681,Error,Next action date cannot be blank for disposition code PTP

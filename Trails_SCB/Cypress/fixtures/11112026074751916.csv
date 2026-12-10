@@ -1,0 +1,2 @@
+Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
+1668,66668,yes,PTP,,2026-12-11,109,,Bulk upload,6865242915,Cormierberg,8643 Fourth Avenue,wvddokjz@yopmail.com,permanent,new,11112026074751916,Error,DispositionCode is blank

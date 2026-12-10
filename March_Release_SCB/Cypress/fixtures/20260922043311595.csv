@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a23daf58d1eb701e6df00b3255d7bea,Telecaller,88677,Darryl,Luettgen,darryl@yopmail.com,4782106828,Audit and Risk,Audit Manager,Bangalore,False,

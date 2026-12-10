@@ -1,0 +1,2 @@
+Id,IsParentAgency,ParentAgencyCode,AgencyCode,AgencyName,RecommendingOfficer,AgencyType,AgencySubType,TINNumber,PanCard,PrimaryOwnerFirstName,PrimaryOwnerLastName,RegisteredAgencyAddress,Landmark,MobileNo,EmailID,FirstAgreementDate,LastRenewalDate,ContractExpiryDate,Remarks,IsFailed,FailureReason
+3a2446563e8d836841a594bdd901593f,Yes,,482714,Bo,2256,Collections,Field Agents,12345321,PANCA9614B,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,P,Pune,wiki field,2700708113,bo@yopmail.com,12-10-2022,13-10-2023,10-10-2032,Bulk upload,False,

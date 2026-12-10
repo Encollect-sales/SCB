@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T01:50:47.292Z",
+    "end": "2026-11-25T01:51:57.109Z",
+    "duration": 69817,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "2e771838-800e-43cc-9821-ae7a5f3cd5d0",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\PaymentTestPage_173.cy.js",
+      "file": "cypress\\e2e\\tests\\PaymentTestPage_173.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "7843390b-48d2-49b1-83c5-5761d00393fe",
+          "title": "Payment - Walkin Customer Receipt",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Payment - TC_ID_173 -Walkin Customer Receipt\"",
+              "fullTitle": "Payment - Walkin Customer Receipt Payment - TC_ID_173 -Walkin Customer Receipt\"",
+              "timedOut": null,
+              "duration": 58678,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  paymentpage.PaymentTestPage_173();\n});",
+              "err": {},
+              "uuid": "cb1bdf2f-a971-4f88-a838-1472892c73ea",
+              "parentUUID": "7843390b-48d2-49b1-83c5-5761d00393fe",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "cb1bdf2f-a971-4f88-a838-1472892c73ea"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 58678,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

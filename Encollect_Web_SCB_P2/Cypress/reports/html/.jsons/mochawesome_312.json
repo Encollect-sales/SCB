@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T00:02:20.096Z",
+    "end": "2026-11-25T00:02:58.261Z",
+    "duration": 38165,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "cf84ce1e-db4e-4a07-959f-c036caf25ed1",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\MoneymovmentinsightsBankStaffPageTest_187.cy.js",
+      "file": "cypress\\e2e\\tests\\MoneymovmentinsightsBankStaffPageTest_187.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "cedd52af-0c43-450b-9537-844342319d97",
+          "title": "TC187 - Money Movement Insights (Bank Staff)- Check Collection Snapshot by Overdue Amount and Current Bucket graoh",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC187 -Money Movement Insights (Bank Staff)-Check Collection Snapshot by Overdue Amount and Current Bucket graoh",
+              "fullTitle": "TC187 - Money Movement Insights (Bank Staff)- Check Collection Snapshot by Overdue Amount and Current Bucket graoh TC187 -Money Movement Insights (Bank Staff)-Check Collection Snapshot by Overdue Amount and Current Bucket graoh",
+              "timedOut": null,
+              "duration": 32751,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonmoneymovementingistspage187();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "d99dd398-1f56-4f0c-b3b6-1126de5bc578",
+              "parentUUID": "cedd52af-0c43-450b-9537-844342319d97",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "d99dd398-1f56-4f0c-b3b6-1126de5bc578"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 32751,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

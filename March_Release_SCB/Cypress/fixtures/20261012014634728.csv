@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a24415c32750290db3be178fcc339b9,Telecaller,54155,,Keebler,jewel@yopmail.com,2204708461,Branch Backend,Branch Manager,Bangalore,True, | First Name is required

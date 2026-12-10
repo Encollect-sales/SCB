@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T21:22:03.469Z",
+    "end": "2026-11-24T21:23:18.655Z",
+    "duration": 75186,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "042e4aee-a7d8-43a9-b3b3-44708b54400a",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\PermissionTestPage_55.cy.js",
+      "file": "cypress\\e2e\\tests\\PermissionTestPage_55.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "489acb82-13de-4bf3-bb81-76601873e26b",
+          "title": "System Settings - permissions - user can enter the assigned permission scheme and chabge the pagination count",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "System Settings - permissions - TC_ID_55",
+              "fullTitle": "System Settings - permissions - user can enter the assigned permission scheme and chabge the pagination count System Settings - permissions - TC_ID_55",
+              "timedOut": null,
+              "duration": 55598,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  permissionpage.PermissionTestPage_55();\n});",
+              "err": {},
+              "uuid": "e7a7c1a4-e0df-43c5-8f11-d42201d2fe7e",
+              "parentUUID": "489acb82-13de-4bf3-bb81-76601873e26b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "e7a7c1a4-e0df-43c5-8f11-d42201d2fe7e"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 55598,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

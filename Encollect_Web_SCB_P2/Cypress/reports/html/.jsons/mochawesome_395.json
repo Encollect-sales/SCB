@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T01:28:54.718Z",
+    "end": "2026-11-25T01:29:52.854Z",
+    "duration": 58136,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "2d475ff1-eefd-4623-b2a4-ff5dfe9826bb",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\PaymentTestPage_157.cy.js",
+      "file": "cypress\\e2e\\tests\\PaymentTestPage_157.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "b0f07be7-61df-4ee4-b4d3-b69cecb574f4",
+          "title": "Payment - Search and edit batch",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Payment - TC_ID_157 - Logged in user to view Search and Edit Batch under payment module as per ACM ",
+              "fullTitle": "Payment - Search and edit batch Payment - TC_ID_157 - Logged in user to view Search and Edit Batch under payment module as per ACM ",
+              "timedOut": null,
+              "duration": 47217,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  paymentpage.PaymentTestPage_153();\n});",
+              "err": {},
+              "uuid": "4c008c32-3adb-4066-8e78-2ad48629e15d",
+              "parentUUID": "b0f07be7-61df-4ee4-b4d3-b69cecb574f4",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "4c008c32-3adb-4066-8e78-2ad48629e15d"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 47217,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a244160ea052f5823c0e4280e020404,Telecaller,26824,Johnpaul,Mohr,,6434462802,Audit and Risk,Audit Manager,Bangalore,True, | Email id is required

@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T22:35:50.570Z",
+    "end": "2026-11-24T22:36:37.956Z",
+    "duration": 47386,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "a18d7e00-b0dc-498e-baf5-eaa33a42e3f1",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\InsightsTrailGapPageTest_068.cy.js",
+      "file": "cypress\\e2e\\tests\\InsightsTrailGapPageTest_068.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "4ed59383-0f97-4ec2-945b-845e8a20eda3",
+          "title": "TC68 - Trail Gap Insights - Trail Gap Insights - check Attempted vs Unattempted Accounts By Total Overdue Amount Bucket graph",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC68 - Trail Gap Insights - Trail Gap Insights - check Attempted vs Unattempted Accounts By Total Overdue Amount Bucket graph",
+              "fullTitle": "TC68 - Trail Gap Insights - Trail Gap Insights - check Attempted vs Unattempted Accounts By Total Overdue Amount Bucket graph TC68 - Trail Gap Insights - Trail Gap Insights - check Attempted vs Unattempted Accounts By Total Overdue Amount Bucket graph",
+              "timedOut": null,
+              "duration": 42697,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonTrailGapInsights068();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "94ab9f41-f5bd-4415-9e7b-2d5c0f4a6f08",
+              "parentUUID": "4ed59383-0f97-4ec2-945b-845e8a20eda3",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "94ab9f41-f5bd-4415-9e7b-2d5c0f4a6f08"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 42697,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

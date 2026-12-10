@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T01:14:32.305Z",
+    "end": "2026-11-25T01:15:27.749Z",
+    "duration": 55444,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "8283aa91-c846-4412-9d0c-53691ac4f407",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\SystemSettingTestPage_1166.cy.js",
+      "file": "cypress\\e2e\\tests\\SystemSettingTestPage_1166.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "2abc109a-14e1-40f5-b02c-7e9338315cdc",
+          "title": "System Setting - Geography Master- Admin after uploading the geography master file back to ENCollect admin should receive a notification on email id with the status.",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Master Upload- TC_ID_1166-  As admin entered all mandatory data in the geography master file(country, region, state, city and base branch) all 10 records are succeessfully inserted into ENCollect DB.",
+              "fullTitle": "System Setting - Geography Master- Admin after uploading the geography master file back to ENCollect admin should receive a notification on email id with the status. Master Upload- TC_ID_1166-  As admin entered all mandatory data in the geography master file(country, region, state, city and base branch) all 10 records are succeessfully inserted into ENCollect DB.",
+              "timedOut": null,
+              "duration": 44012,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  systemsettingpage.SystemSettingTestPage_1166();\n});",
+              "err": {},
+              "uuid": "45e833db-2a79-4619-b348-be763706e9cd",
+              "parentUUID": "2abc109a-14e1-40f5-b02c-7e9338315cdc",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "45e833db-2a79-4619-b348-be763706e9cd"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 44012,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

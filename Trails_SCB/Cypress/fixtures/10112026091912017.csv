@@ -1,0 +1,2 @@
+Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
+1667,10145,yes,PTP,PTP,2026-11-10,109,,Bulk upload,6095231383,Raquelhaven,3446 Church Walk,oyaznorb@yopmail.com,permanent,new,10112026091912017,Error,Agent code is invalid

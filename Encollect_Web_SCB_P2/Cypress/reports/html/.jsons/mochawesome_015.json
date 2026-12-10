@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T17:55:19.318Z",
+    "end": "2026-11-24T17:56:23.394Z",
+    "duration": 64076,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "93be7cac-7b81-466e-9d19-4469657447b6",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AccountDetailsPageTest_248.cy.js",
+      "file": "cypress\\e2e\\tests\\AccountDetailsPageTest_248.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "772df824-73ee-49c9-ad13-4303dad8b2cb",
+          "title": "Account Details - Update feedback",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Account Details - TC_ID_248 - Remarks column should be mandatory for all the disposition codes",
+              "fullTitle": "Account Details - Update feedback Account Details - TC_ID_248 - Remarks column should be mandatory for all the disposition codes",
+              "timedOut": null,
+              "duration": 57715,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  accountdetailsPage.ViewAccountDetailsPageTest_248();\n  //loginPage.logout();         \n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#addTrail`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#addTrail`, but never found it.\n    at AccountDetailsPage.ViewAccountDetailsPageTest_248 (webpack://encollect_web/./cypress/e2e/pages/AccountDetailsPage.js:289:5)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/AccountDetailsPageTest_248.cy.js:27:35)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "6016b0c8-9e0a-47de-9ac7-afe3bcd30b14",
+              "parentUUID": "772df824-73ee-49c9-ad13-4303dad8b2cb",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "6016b0c8-9e0a-47de-9ac7-afe3bcd30b14"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 57715,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

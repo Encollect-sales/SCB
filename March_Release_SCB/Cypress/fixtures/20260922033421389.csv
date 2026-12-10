@@ -1,0 +1,2 @@
+Id,UserType,FirstName,LastName,AgencyCode,SupervisorEmailId,DialerId,DRACertificationDate,DRATrainingDate,DRAUniqueRegistrationNumber,Department,Designation,DateOfBirth,MobileNo,EmailId,FathersName,LocalResidentialAddress,PostalCode,CollectionEmploymentDate,LastRenewalDate,AuthorizationCardExpiryDate,Remarks,IsFailed,FailureReason
+3a23dabfaf70b352116eb319a9ff091b,FOS,Dameon,Flatley,99991,,435454,,,,Agency Frontend,Agent,18-10-1979,8325608936,dameon@yopmail.com,yop,bakori,765523,19-10-2022,19-10-2023,10-10-2033,resr,False,

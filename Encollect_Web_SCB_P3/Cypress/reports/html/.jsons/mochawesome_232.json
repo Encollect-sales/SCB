@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T22:33:59.158Z",
+    "end": "2026-11-24T22:35:59.924Z",
+    "duration": 120766,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "a36a90bc-f830-4dea-970e-21e20052ee09",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\ReoprtPaymentTestPage_356.cy.js",
+      "file": "cypress\\e2e\\tests\\ReoprtPaymentTestPage_356.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "4e75229a-f3d1-45d3-8afc-cc5d4b0ff624",
+          "title": "TC_ID_356 - Report - Agent Allocation Gap - Agency -  download report with product group consumer group",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Agent Allocation Gap  - TC_ID_356",
+              "fullTitle": "TC_ID_356 - Report - Agent Allocation Gap - Agency -  download report with product group consumer group Agent Allocation Gap  - TC_ID_356",
+              "timedOut": null,
+              "duration": 112250,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  reportpage.ReoprtPaymentTestPage_356();\n});",
+              "err": {},
+              "uuid": "e5e3bcfc-e243-4601-a62b-5507c640df3c",
+              "parentUUID": "4e75229a-f3d1-45d3-8afc-cc5d4b0ff624",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "e5e3bcfc-e243-4601-a62b-5507c640df3c"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 112250,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

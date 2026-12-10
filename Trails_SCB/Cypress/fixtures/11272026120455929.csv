@@ -1,0 +1,2 @@
+Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
+4726428046987990,66668,yes,Kamna,PTP,2026-12-27,109,,Bulk upload,1664231374,Keelingchester,8936 Meadow Lane,paeqdtat@yopmail.com,permanent,new,11272026120455929,Error,DispositionCode does not belong to DispositionGroupMaster

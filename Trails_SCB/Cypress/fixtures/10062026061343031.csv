@@ -1,0 +1,2 @@
+Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
+1667,10169,yes,PTP,PTP,2026-10-06,109, ,Bulk upload,9766132412,Fort Claudieside,210 Church Path,txzatmob@yopmail.com,permenant,new,10062026061343031,Error,Agent code is invalid

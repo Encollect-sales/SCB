@@ -1,0 +1,2 @@
+Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
+1668,66668,yes,PTP,Kamna,2026-12-26,109,,Bulk upload,4638291959,West Floridafort,70765 Hintz Isle,lnlljyhs@yopmail.com,permanent,new,11262026104215196,Error,Invalid DispositionCode

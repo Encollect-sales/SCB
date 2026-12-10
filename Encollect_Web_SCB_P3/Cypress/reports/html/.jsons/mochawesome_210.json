@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T21:47:31.741Z",
+    "end": "2026-11-24T21:49:47.215Z",
+    "duration": 135474,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "3fefd232-d733-442c-81a0-b2b7c8732897",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\ReoprtPaymentTestPage_313.cy.js",
+      "file": "cypress\\e2e\\tests\\ReoprtPaymentTestPage_313.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "a3d23c69-7881-424b-b6d6-0b4852386d38",
+          "title": "Report PaymentPage -  Agency Staff- select date and branch to download report from report payment",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Report PaymentPage - TC_ID_311",
+              "fullTitle": "Report PaymentPage -  Agency Staff- select date and branch to download report from report payment Report PaymentPage - TC_ID_311",
+              "timedOut": null,
+              "duration": 117927,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  reportpage.ReportPaymentTestPage_313();\n});",
+              "err": {},
+              "uuid": "afd06e5d-ab7f-49ea-971a-395a9a4318d6",
+              "parentUUID": "a3d23c69-7881-424b-b6d6-0b4852386d38",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "afd06e5d-ab7f-49ea-971a-395a9a4318d6"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 117927,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

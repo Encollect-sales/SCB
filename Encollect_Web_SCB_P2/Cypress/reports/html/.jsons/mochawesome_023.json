@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T18:01:54.098Z",
+    "end": "2026-11-24T18:03:47.567Z",
+    "duration": 113469,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "e5ff157f-73be-4f59-b644-0730494b7cec",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AccountDetailsTestPage_106.cy.js",
+      "file": "cypress\\e2e\\tests\\AccountDetailsTestPage_106.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "a65e3d47-8b53-4364-abd2-85205b39067c",
+          "title": "Account Details - Update Trail screen",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Account Details - TC_ID_106 - Update Trail screen",
+              "fullTitle": "Account Details - Update Trail screen Account Details - TC_ID_106 - Update Trail screen",
+              "timedOut": null,
+              "duration": 106439,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  accountdetailspage.AccountDetailsTestPage_106();\n});",
+              "err": {
+                "message": "CypressError: Timed out retrying after 4050ms: `cy.select()` failed because this element:\n\n`<select _ngcontent-ng-c555485357=\"\" formcontrolname=\"nextAction\" id=\"nextAction\" required=\"\" class=\"form-select input-md ng-untouched ng-pristine ng-invalid\">...</select>`\n\nis being covered by another element:\n\n`<th aria-label=\"weekday\">Wed</th>`\n\nFix this problem, or use {force: true} to disable error checking.\n\nhttps://on.cypress.io/element-cannot-be-interacted-with",
+                "estack": "CypressError: Timed out retrying after 4050ms: `cy.select()` failed because this element:\n\n`<select _ngcontent-ng-c555485357=\"\" formcontrolname=\"nextAction\" id=\"nextAction\" required=\"\" class=\"form-select input-md ng-untouched ng-pristine ng-invalid\">...</select>`\n\nis being covered by another element:\n\n`<th aria-label=\"weekday\">Wed</th>`\n\nFix this problem, or use {force: true} to disable error checking.\n\nhttps://on.cypress.io/element-cannot-be-interacted-with\n    at ensureIsDescendent (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114504:68)\n    at ensureDescendents (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114555:5)\n    at ensureDescendentsAndScroll (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114561:14)\n    at ensureElIsNotCovered (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114692:5)\n    at runAllChecks (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114891:52)\n    at retryActionability (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114928:16)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at whenStable (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:147344:68)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:147285:14)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromise0 (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1591:10)\n    at Promise._settlePromises (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1671:18)\n    at Promise._fulfill (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1615:18)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:5420:46)",
+                "diff": null
+              },
+              "uuid": "a3b73154-a13c-42fd-93c6-26cc738a7f88",
+              "parentUUID": "a65e3d47-8b53-4364-abd2-85205b39067c",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "a3b73154-a13c-42fd-93c6-26cc738a7f88"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 106439,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

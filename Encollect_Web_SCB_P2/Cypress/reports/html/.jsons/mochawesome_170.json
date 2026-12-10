@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T21:27:44.117Z",
+    "end": "2026-11-24T21:29:10.596Z",
+    "duration": 86479,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "69f1fb54-d534-4235-b785-5e0676a6b9b1",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\InsightsPageTest_014.cy.js",
+      "file": "cypress\\e2e\\tests\\InsightsPageTest_014.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "dce07705-14e7-4e7c-a17e-8b7a7a9fc031",
+          "title": "TC_014 - Insights - Primary Allocation Insights - Overview - select filter by Bucket",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC_014 - Insights - Primary Allocation Insights - Overview - select filter by Bucket",
+              "fullTitle": "TC_014 - Insights - Primary Allocation Insights - Overview - select filter by Bucket TC_014 - Insights - Primary Allocation Insights - Overview - select filter by Bucket",
+              "timedOut": null,
+              "duration": 78688,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonInsights014();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "9ce69742-1fb1-4bd1-91b2-dc9a6e46eb91",
+              "parentUUID": "dce07705-14e7-4e7c-a17e-8b7a7a9fc031",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "9ce69742-1fb1-4bd1-91b2-dc9a6e46eb91"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 78688,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

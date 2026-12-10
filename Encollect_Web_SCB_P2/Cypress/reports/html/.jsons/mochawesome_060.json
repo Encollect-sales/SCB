@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T18:42:58.097Z",
+    "end": "2026-11-24T18:43:59.896Z",
+    "duration": 61799,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "8009ce73-172b-4226-accc-b067ccbadaec",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AllocatedVsAchievedinsightsPageTest_128.cy.js",
+      "file": "cypress\\e2e\\tests\\AllocatedVsAchievedinsightsPageTest_128.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "47e84200-3df0-43c1-b062-872d267f3089",
+          "title": "TC128- Allocated vs Achieved Insights-Allocated vs Achieved Insights  - select filter by Agency and download report",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC128- Allocated vs Achieved Insights-Allocated vs Achieved Insights  - select filter by Agency and downlode report",
+              "fullTitle": "TC128- Allocated vs Achieved Insights-Allocated vs Achieved Insights  - select filter by Agency and download report TC128- Allocated vs Achieved Insights-Allocated vs Achieved Insights  - select filter by Agency and downlode report",
+              "timedOut": null,
+              "duration": 55899,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonAllocatedVsAchived128();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "caf46117-709d-4c60-8b3f-1092d9189f31",
+              "parentUUID": "47e84200-3df0-43c1-b062-872d267f3089",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "caf46117-709d-4c60-8b3f-1092d9189f31"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 55899,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

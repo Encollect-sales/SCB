@@ -1,0 +1,2 @@
+Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
+1668,66668,yes,Kamna,PTP,2026-12-26,109,,Bulk upload,2553578571,East Keelyworth,655 Trinity Road,dldwmyti@yopmail.com,permanent,new,11262026103759448,Error,DispositionCode does not belong to DispositionGroupMaster

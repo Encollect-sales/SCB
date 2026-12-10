@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a24415a71e1e0060ff4d7cdab01c759,Others,82963,hel@#onesa,Crist,watson@yopmail.com,7528856414,Branch Backend,Branch Manager,Bangalore,True, | Please enter valid First Name

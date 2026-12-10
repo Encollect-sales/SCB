@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T22:10:38.842Z",
+    "end": "2026-11-24T22:11:47.434Z",
+    "duration": 68592,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "78e958d6-3e55-4a31-b267-ed78f33914a1",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\InsightsSecondaryAllocationPageTest_045.cy.js",
+      "file": "cypress\\e2e\\tests\\InsightsSecondaryAllocationPageTest_045.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "a5b1bd78-31f1-40ce-8e6b-764631920c38",
+          "title": "TC_045 - Insights - Secondary Allocation Insights - Overview - select filter by Bucket and download the report",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC_045 - Insights - Secondary Allocation Insights - Overview - select filter by Bucket and download the report",
+              "fullTitle": "TC_045 - Insights - Secondary Allocation Insights - Overview - select filter by Bucket and download the report TC_045 - Insights - Secondary Allocation Insights - Overview - select filter by Bucket and download the report",
+              "timedOut": null,
+              "duration": 56830,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonSecondaryInsights045();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "a17879a8-031e-440e-969c-ea67bfe7ef11",
+              "parentUUID": "a5b1bd78-31f1-40ce-8e6b-764631920c38",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "a17879a8-031e-440e-969c-ea67bfe7ef11"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 56830,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

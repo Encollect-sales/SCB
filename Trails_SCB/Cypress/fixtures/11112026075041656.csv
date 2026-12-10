@@ -1,0 +1,2 @@
+Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
+1668,66668,yes,PTP,Kamna,2026-12-11,109,,Bulk upload,5124504019,New Maureen,9265 Mosciski Fields,gntwxbkh@yopmail.com,permanent,new,11112026075041656,Error,Invalid DispositionCode

@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T18:57:55.354Z",
+    "end": "2026-11-24T18:59:11.419Z",
+    "duration": 76065,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "bdb5e2ea-d7ad-43fe-bc07-d0f35f18d6e4",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AllocatedVsAchievedinsightsPageTest_254.cy.js",
+      "file": "cypress\\e2e\\tests\\AllocatedVsAchievedinsightsPageTest_254.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "810c2bd6-b188-45e8-8cfa-e844ba32b431",
+          "title": "TC254 - Allocated vs Achieved Insights-Allocated vs Achieved Insights  - configure columns - check assertion for  Last Modified Date and Time checkbox",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC254- Allocated vs Achieved Insights-Allocated vs Achieved Insights  - configure columns - check assertion for Last Modified Date and Time checkbox",
+              "fullTitle": "TC254 - Allocated vs Achieved Insights-Allocated vs Achieved Insights  - configure columns - check assertion for  Last Modified Date and Time checkbox TC254- Allocated vs Achieved Insights-Allocated vs Achieved Insights  - configure columns - check assertion for Last Modified Date and Time checkbox",
+              "timedOut": null,
+              "duration": 68044,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonAllocatedVsAchived254();\n  // loginPage.logout();         \n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'ProductGroup' but never did.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'ProductGroup' but never did.\n    at InsightsPage.clickonAllocatedVsAchived254 (webpack://encollect_web/./cypress/e2e/pages/InsightsPage.js:6588:3)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/AllocatedVsAchievedinsightsPageTest_254.cy.js:26:29)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "e0d49e52-b06b-4c2c-b30f-ccd3446e654c",
+              "parentUUID": "810c2bd6-b188-45e8-8cfa-e844ba32b431",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "e0d49e52-b06b-4c2c-b30f-ccd3446e654c"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 68044,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

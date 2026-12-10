@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T21:13:01.740Z",
+    "end": "2026-11-24T21:14:18.377Z",
+    "duration": 76637,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "5bd8c9a8-f9e8-4cef-bd9f-4076efaddc02",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\InsightsPageTest_003.cy.js",
+      "file": "cypress\\e2e\\tests\\InsightsPageTest_003.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "c4fd5114-1061-422f-a533-fa47c631151b",
+          "title": "Insights - Primary Allocation Insights - Overview - Click Accounts by Allocation Status graph and check the filter",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Insights - Primary Allocation Insights - Overview - Click Accounts by Allocation Status graph and check the filter",
+              "fullTitle": "Insights - Primary Allocation Insights - Overview - Click Accounts by Allocation Status graph and check the filter Insights - Primary Allocation Insights - Overview - Click Accounts by Allocation Status graph and check the filter",
+              "timedOut": null,
+              "duration": 66828,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonInsights003();\n  // loginPage.logout();         \n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Status : ACCOUNT ALLOCATED' within the element: <div.toast-message> but never did.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Status : ACCOUNT ALLOCATED' within the element: <div.toast-message> but never did.\n    at InsightsPage.clickonInsights003 (webpack://encollect_web/./cypress/e2e/pages/InsightsPage.js:52:68)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/InsightsPageTest_003.cy.js:26:29)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "defba210-3114-4a1e-997a-ceef8fab4a58",
+              "parentUUID": "c4fd5114-1061-422f-a533-fa47c631151b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "defba210-3114-4a1e-997a-ceef8fab4a58"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 66828,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a2446b0b7a1ae475a316400b64aa6e5,Telecaller,95016,Lexi,Maggio,lexi@yopmail.com,6459989575,Audit and Risk,Audit Manager,Bangalore,False,

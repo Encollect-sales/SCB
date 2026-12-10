@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T19:27:41.440Z",
+    "end": "2026-11-24T19:28:17.392Z",
+    "duration": 35952,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "f6167cb3-0131-4521-a83a-de3cb81f65ca",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\CommunicationPageTest_152.cy.js",
+      "file": "cypress\\e2e\\tests\\CommunicationPageTest_152.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "2fb2b4c9-0bfd-4593-ba4d-3bba5b75de42",
+          "title": "TC_ID_152 - Communication - Create communication Template type Email with allow access from account details Yes",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Communication - TC_ID_152 - Create communication Template type Email with allow access from account details Yes",
+              "fullTitle": "TC_ID_152 - Communication - Create communication Template type Email with allow access from account details Yes Communication - TC_ID_152 - Create communication Template type Email with allow access from account details Yes",
+              "timedOut": null,
+              "duration": 26622,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(5000);\n  communicationPage.communicationModule();\n  communicationPage.Communication152();\n  //loginPage.logout();\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#login-company-name`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#login-company-name`, but never found it.\n    at LoginPage.fillcompanyname (webpack://encollect_web/./cypress/e2e/pages/LoginPage.js:21:7)\n    at LoginPage.login (webpack://encollect_web/./cypress/e2e/pages/LoginPage.js:94:9)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/CommunicationPageTest_152.cy.js:25:22)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "3642e7dc-452a-4ed0-8125-4f1a9530428a",
+              "parentUUID": "2fb2b4c9-0bfd-4593-ba4d-3bba5b75de42",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "3642e7dc-452a-4ed0-8125-4f1a9530428a"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 26622,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

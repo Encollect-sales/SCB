@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T22:41:52.668Z",
+    "end": "2026-11-24T22:42:43.547Z",
+    "duration": 50879,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "c6269d2c-b95e-4cdf-98ff-ec7c0d78058e",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\InsightsTrailGapPageTest_074.cy.js",
+      "file": "cypress\\e2e\\tests\\InsightsTrailGapPageTest_074.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "3aac86df-6eca-4dd7-b257-b7358009cb69",
+          "title": "TC74 - Trail Gap Insights - Trail Gap Insights - check filters, close button and expand all button",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC74 - Trail Gap Insights - Trail Gap Insights - check filters, close button and expand all button",
+              "fullTitle": "TC74 - Trail Gap Insights - Trail Gap Insights - check filters, close button and expand all button TC74 - Trail Gap Insights - Trail Gap Insights - check filters, close button and expand all button",
+              "timedOut": null,
+              "duration": 45512,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonTrailGapInsights074();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "34460395-8c77-4138-b451-6ddf0ed47ab7",
+              "parentUUID": "3aac86df-6eca-4dd7-b257-b7358009cb69",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "34460395-8c77-4138-b451-6ddf0ed47ab7"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 45512,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

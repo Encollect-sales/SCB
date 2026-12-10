@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a2441672da35966dde278fccf6000a2,Telecaller,52956,Albin,Graham,albin@yopmail.com,3675886817,,Audit Manager,Bangalore,True, | Department is Required

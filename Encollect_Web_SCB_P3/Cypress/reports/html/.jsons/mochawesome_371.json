@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T01:45:23.844Z",
+    "end": "2026-11-25T01:46:26.477Z",
+    "duration": 62633,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "ff9ca81e-cfe4-485e-9ac3-3f3a07999e6f",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\SystemSettingTestPage_1207.cy.js",
+      "file": "cypress\\e2e\\tests\\SystemSettingTestPage_1207.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "bbdc7cdb-d3d1-4c70-ba91-81a333ef934d",
+          "title": "System Setting -Master Upload-  Admin uploaded disposition code master file with 10 records but for all records code  is not updated 2.Once the file got uploaded successfully admin should be able to see pop up with message \"File uploaded successfully\" along with transaction id",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Master Upload- TC_ID_1207",
+              "fullTitle": "System Setting -Master Upload-  Admin uploaded disposition code master file with 10 records but for all records code  is not updated 2.Once the file got uploaded successfully admin should be able to see pop up with message \"File uploaded successfully\" along with transaction id Master Upload- TC_ID_1207",
+              "timedOut": null,
+              "duration": 52378,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  systemsettingpage.SystemSettingTestPage_1207();\n});",
+              "err": {},
+              "uuid": "88361bad-7dc4-4c9d-ae91-595bee699981",
+              "parentUUID": "bbdc7cdb-d3d1-4c70-ba91-81a333ef934d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "88361bad-7dc4-4c9d-ae91-595bee699981"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 52378,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

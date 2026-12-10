@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T00:28:11.153Z",
+    "end": "2026-11-25T00:29:16.773Z",
+    "duration": 65620,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "6ef4588d-f3b9-4a3d-8505-43fd3d42f2cf",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\SystemSettingPageTest_1214.cy.js",
+      "file": "cypress\\e2e\\tests\\SystemSettingPageTest_1214.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "a2663ee0-0ec1-4c38-babf-99c38fbd3d18",
+          "title": "System Setting - Master Upload",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Disposition code Master - TC_ID_1214 - The sequence of fields in the standard disposition code master file should exactly match in the db.",
+              "fullTitle": "System Setting - Master Upload Disposition code Master - TC_ID_1214 - The sequence of fields in the standard disposition code master file should exactly match in the db.",
+              "timedOut": null,
+              "duration": 57709,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  systemsettingPage.systemSettingModule();\n  systemsettingPage.DispositionCodeMaster1214();\n});",
+              "err": {},
+              "uuid": "13b7f4d1-d92e-4293-b729-964bad77fdb0",
+              "parentUUID": "a2663ee0-0ec1-4c38-babf-99c38fbd3d18",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "13b7f4d1-d92e-4293-b729-964bad77fdb0"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 57709,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T19:16:46.113Z",
+    "end": "2026-11-24T19:17:10.534Z",
+    "duration": 24421,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "bd95051b-05b7-40a8-b630-e6ed797c83c9",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AllocationTestPage_113.cy.js",
+      "file": "cypress\\e2e\\tests\\AllocationTestPage_113.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "24ce856d-b3c4-4ded-bc82-f6945f25e1f2",
+          "title": "Account Details -Primary Allocation Status",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Account Details - TC_ID_113 - Primary Allocation Status",
+              "fullTitle": "Account Details -Primary Allocation Status Account Details - TC_ID_113 - Primary Allocation Status",
+              "timedOut": null,
+              "duration": 15315,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  allocationpage.AllocationTestPage_113();\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#login-company-name`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#login-company-name`, but never found it.\n    at LoginPage.fillcompanyname (webpack://encollect_web/./cypress/e2e/pages/LoginPage.js:21:7)\n    at LoginPage.login (webpack://encollect_web/./cypress/e2e/pages/LoginPage.js:94:9)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/AllocationTestPage_113.cy.js:24:22)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "11382dd3-bf8b-496b-bdbc-42b21d0c070d",
+              "parentUUID": "24ce856d-b3c4-4ded-bc82-f6945f25e1f2",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "11382dd3-bf8b-496b-bdbc-42b21d0c070d"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 15315,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

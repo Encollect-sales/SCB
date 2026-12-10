@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T19:40:54.319Z",
+    "end": "2026-11-24T19:41:19.303Z",
+    "duration": 24984,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "35310b42-eef3-4f2e-9e85-ef0d02149fc4",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\LoginTestPage_02.cy.js",
+      "file": "cypress\\e2e\\tests\\LoginTestPage_02.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "b2f8a130-d4de-4556-b500-102fff34101f",
+          "title": "Login and Dashboard Functionality Test",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should login successfully with valid credentials and navigate to dashboard",
+              "fullTitle": "Login and Dashboard Functionality Test should login successfully with valid credentials and navigate to dashboard",
+              "timedOut": null,
+              "duration": 13271,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('#login-company-name').type(\"Encollect\");\ncy.get('#ngb-typeahead-0-0').click();\ncy.wait(2000);\ncy.get('#login-email').type(\"rahmancbm@yopmail.com\");\ncy.wait(2000);\ncy.get('#login-password').type(\"123@aaAS\");\ncy.wait(2000);\ncy.get('#login-submit-button').click();\ncy.wait(2000);\n//cy.get('[role=\"alert\"]').should('contain', 'Incorrect Password, you have 1 attempts remaining');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#ngb-typeahead-0-0`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `#ngb-typeahead-0-0`, but never found it.\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/LoginTestPage_02.cy.js:15:9)",
+                "diff": null
+              },
+              "uuid": "ee976a53-17e5-4dcf-ae6c-7e2a948fdcfb",
+              "parentUUID": "b2f8a130-d4de-4556-b500-102fff34101f",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "ee976a53-17e5-4dcf-ae6c-7e2a948fdcfb"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 13271,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

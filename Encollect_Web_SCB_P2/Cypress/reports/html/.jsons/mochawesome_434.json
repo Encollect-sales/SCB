@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T02:18:58.045Z",
+    "end": "2026-11-25T02:20:17.409Z",
+    "duration": 79364,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "50149547-26b7-4440-abf7-860402dca466",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\PaymentTestPage_196.cy.js",
+      "file": "cypress\\e2e\\tests\\PaymentTestPage_196.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "77e54377-530e-4df4-a041-993c3c72a11e",
+          "title": "Payment - Central ops acknowledging payin slip",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Payment - TC_ID_196 -Central ops acknowledging payin slip \"",
+              "fullTitle": "Payment - Central ops acknowledging payin slip Payment - TC_ID_196 -Central ops acknowledging payin slip \"",
+              "timedOut": null,
+              "duration": 65235,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  paymentpage.PaymentTestPage_196();\n});",
+              "err": {},
+              "uuid": "e4ae31f1-7bd6-4698-b8d9-370605e823a7",
+              "parentUUID": "77e54377-530e-4df4-a041-993c3c72a11e",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "e4ae31f1-7bd6-4698-b8d9-370605e823a7"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 65235,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

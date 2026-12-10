@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T22:39:53.001Z",
+    "end": "2026-11-24T22:40:52.083Z",
+    "duration": 59082,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "10645be6-65f6-4be7-8350-dd08467b64d8",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\InsightsTrailGapPageTest_072.cy.js",
+      "file": "cypress\\e2e\\tests\\InsightsTrailGapPageTest_072.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "7f289af9-c408-4f73-a1c5-b9bdb8bc05bc",
+          "title": "TC72 - Trail Gap Insights - Trail Gap Insights - change chart type",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC72 - Trail Gap Insights - Trail Gap Insights - change chart type",
+              "fullTitle": "TC72 - Trail Gap Insights - Trail Gap Insights - change chart type TC72 - Trail Gap Insights - Trail Gap Insights - change chart type",
+              "timedOut": null,
+              "duration": 54211,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonTrailGapInsights072();\n  // loginPage.logout();         \n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Trail Gap - ProductGroup & Country Matrix' but never did.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Trail Gap - ProductGroup & Country Matrix' but never did.\n    at InsightsPage.clickonTrailGapInsights072 (webpack://encollect_web/./cypress/e2e/pages/InsightsPage.js:1754:61)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/InsightsTrailGapPageTest_072.cy.js:26:29)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "e28451e5-708b-43af-979b-57684f4fcba9",
+              "parentUUID": "7f289af9-c408-4f73-a1c5-b9bdb8bc05bc",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "e28451e5-708b-43af-979b-57684f4fcba9"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 54211,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

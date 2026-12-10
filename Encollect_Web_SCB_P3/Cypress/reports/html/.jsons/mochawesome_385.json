@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T02:01:59.985Z",
+    "end": "2026-11-25T02:03:00.078Z",
+    "duration": 60093,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "e7aa7bfd-4962-4342-9292-a47fc9d6fdba",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\SystemSettingTestPage_1224.cy.js",
+      "file": "cypress\\e2e\\tests\\SystemSettingTestPage_1224.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0de5d59d-b75f-43db-890f-54da9350f05f",
+          "title": "System Setting - Disposition code Master - Admin downloaded the standard disposition code master file and entered 500 records and uploaded the file back to ENCollect.",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Master Upload- TC_ID_1224-ENCollect system to validate the combination of disposition code group, code, permissible for field agent (yes/no), short description values should not repeat for all the records.\".",
+              "fullTitle": "System Setting - Disposition code Master - Admin downloaded the standard disposition code master file and entered 500 records and uploaded the file back to ENCollect. Master Upload- TC_ID_1224-ENCollect system to validate the combination of disposition code group, code, permissible for field agent (yes/no), short description values should not repeat for all the records.\".",
+              "timedOut": null,
+              "duration": 49847,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  systemsettingpage.SystemSettingTestPage_1224();\n});",
+              "err": {},
+              "uuid": "4349255c-8ed7-4b01-ab11-76d965336b71",
+              "parentUUID": "0de5d59d-b75f-43db-890f-54da9350f05f",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "4349255c-8ed7-4b01-ab11-76d965336b71"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 49847,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

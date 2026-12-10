@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T19:36:05.302Z",
+    "end": "2026-11-24T19:36:46.864Z",
+    "duration": 41562,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "719d2782-9fc4-49f5-9d55-a589b2e67375",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\IssueReceiptTestPage_08.cy.js",
+      "file": "cypress\\e2e\\tests\\IssueReceiptTestPage_08.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "f7918aad-7c8d-422e-be25-ea6e1957a134",
+          "title": "Payments - Issue Receipt - After submitting the payment user click on \"go to home\" button",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC_ID_08 -After submitting the payment user click on \"go to home\" button",
+              "fullTitle": "Payments - Issue Receipt - After submitting the payment user click on \"go to home\" button TC_ID_08 -After submitting the payment user click on \"go to home\" button",
+              "timedOut": null,
+              "duration": 31218,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  issuereceiptpage.IssueReceiptTestPage_08();\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Payments' but never did.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Payments' but never did.\n    at IssueReceiptPage.IssueReceiptTestPage_08 (webpack://encollect_web/./cypress/e2e/pages/IssueReceiptPage.js:399:7)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/IssueReceiptTestPage_08.cy.js:25:33)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "a2afb6b6-9319-4732-8595-8fefd1c8fa32",
+              "parentUUID": "f7918aad-7c8d-422e-be25-ea6e1957a134",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "a2afb6b6-9319-4732-8595-8fefd1c8fa32"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 31218,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

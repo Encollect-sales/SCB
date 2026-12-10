@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T17:55:27.790Z",
+    "end": "2026-11-24T17:57:31.290Z",
+    "duration": 123500,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "b39e017e-0c79-46de-a0d8-8f7a99712d43",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AllocatedvsAchievedReoprtTestPage_008.cy.js",
+      "file": "cypress\\e2e\\tests\\AllocatedvsAchievedReoprtTestPage_008.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "f9587aca-7878-482e-bca9-1ab9e43c3d8f",
+          "title": "TC_008 Reports - Allocated vs Achieved Report - Agency Staff - Search result should display properly",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC_008 Reports - Allocated vs Achieved Report - Agency Staff - Search result should display properly",
+              "fullTitle": "TC_008 Reports - Allocated vs Achieved Report - Agency Staff - Search result should display properly TC_008 Reports - Allocated vs Achieved Report - Agency Staff - Search result should display properly",
+              "timedOut": null,
+              "duration": 110598,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  reportpage.allocatedVsAchievedReports_008();\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected '<th.text-center>' to be 'visible'\n\nThis element `<th.text-center>` is not visible because it has CSS property: `position: fixed` and it's being covered by another element:\n\n`<div _ngcontent-ng-c4185060958=\"\" class=\"global-loader-container\">...</div>`",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected '<th.text-center>' to be 'visible'\n\nThis element `<th.text-center>` is not visible because it has CSS property: `position: fixed` and it's being covered by another element:\n\n`<div _ngcontent-ng-c4185060958=\"\" class=\"global-loader-container\">...</div>`\n    at ReportsPage.allocatedVsAchievedReports_008 (webpack://encollect_web/./cypress/e2e/pages/ReportsPage.js:6772:37)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/AllocatedvsAchievedReoprtTestPage_008.cy.js:24:27)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "0990b804-32f2-4383-89d5-3e6121387ef2",
+              "parentUUID": "f9587aca-7878-482e-bca9-1ab9e43c3d8f",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "0990b804-32f2-4383-89d5-3e6121387ef2"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 110598,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

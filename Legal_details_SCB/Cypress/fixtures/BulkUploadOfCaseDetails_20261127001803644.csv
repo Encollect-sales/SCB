@@ -1,0 +1,3 @@
+File Number,Loan Account Number,Sub LAN,Case Filing Date,Forum (court),Case type,Case Number,Case Year,Petitioner,Respondent,CNR (district courts),Lawyer,Next Hearing Date,TransactionId,Status,Remarks
+"=""FN028176""","=""68210000005802""",,"=""2024-05-10""","=""Civil Court""","=""Recovery""","=""CASE1001""","=""2024""","=""Dr. Randall Boyer""","=""Kelley Corkery""","=""CNR567833419935""","=""Delia Murphy II""","=""2028-12-31""","=""20261127001803644""",Success,
+,"=""68210000005802""",,"=""2028-12-31""","=""Civil Court""","=""Recovery""","=""CASE1002""","=""2024""",,"=""Dr. Roderick Shanahan""",,"=""Mr. Mario Huels I""","=""2028-12-31""","=""20261127001803644""",Fail,File Number cannot be blank | Invalid Case Filing Date | Petitioner cannot be blank

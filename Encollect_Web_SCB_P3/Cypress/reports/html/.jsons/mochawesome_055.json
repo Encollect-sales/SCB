@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T18:44:51.598Z",
+    "end": "2026-11-24T18:45:41.897Z",
+    "duration": 50299,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "d6c26a06-d377-45e1-81c7-6fd3804349a7",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\CashWalletLimitReportPage06.cy.js",
+      "file": "cypress\\e2e\\tests\\CashWalletLimitReportPage06.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "f26c6c70-1adf-457d-92fd-a95e330437b3",
+          "title": "T06 - CashWalletLimitReport-Click on Rejected and generate Report",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "T06- CashWalletLimitReport-Click on Rejected and generate Report",
+              "fullTitle": "T06 - CashWalletLimitReport-Click on Rejected and generate Report T06- CashWalletLimitReport-Click on Rejected and generate Report",
+              "timedOut": null,
+              "duration": 39656,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  reportpage.CashWalletLimitReportPage06();\n});",
+              "err": {},
+              "uuid": "5628d429-246e-494e-b0ae-7e0ad7db8cd8",
+              "parentUUID": "f26c6c70-1adf-457d-92fd-a95e330437b3",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "5628d429-246e-494e-b0ae-7e0ad7db8cd8"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 39656,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

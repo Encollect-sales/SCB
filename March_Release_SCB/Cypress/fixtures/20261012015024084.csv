@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a24415fb25d79642cce4e442eeccb5b,FOS,47741,Chet,,chet@yopmail.com,1836195525,Audit and Risk,Audit Manager,Bangalore,True, | Last Name is required

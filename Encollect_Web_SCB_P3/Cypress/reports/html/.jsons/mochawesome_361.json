@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T01:34:11.867Z",
+    "end": "2026-11-25T01:35:14.174Z",
+    "duration": 62307,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "46df6cb8-8dbc-4c16-a664-9541ff6df8f0",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\SystemSettingTestPage_1186.cy.js",
+      "file": "cypress\\e2e\\tests\\SystemSettingTestPage_1186.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "61ab13c5-2e08-45ab-a0e5-3a8d80300496",
+          "title": "System Setting - Geography Master- Admin entered 500 records in standard geography master file and for all records mandatory data is missing (I.e. country or region or state or city or base branch) and the file size is 3MB(Threshold).",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Master Upload- TC_ID_1186-  An email will trigger on admin email id with an attachment",
+              "fullTitle": "System Setting - Geography Master- Admin entered 500 records in standard geography master file and for all records mandatory data is missing (I.e. country or region or state or city or base branch) and the file size is 3MB(Threshold). Master Upload- TC_ID_1186-  An email will trigger on admin email id with an attachment",
+              "timedOut": null,
+              "duration": 51649,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  systemsettingpage.SystemSettingTestPage_1183();\n});",
+              "err": {},
+              "uuid": "2100d5a7-c7f9-4e00-a19d-b27a10892784",
+              "parentUUID": "61ab13c5-2e08-45ab-a0e5-3a8d80300496",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "2100d5a7-c7f9-4e00-a19d-b27a10892784"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 51649,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

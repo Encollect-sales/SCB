@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a244163688ebc9b0e2b62a847fff4c2,Telecaller,73035,Jillian,Leffler,jillian@yopmail.com,,Branch Backend,Branch Manager,Bangalore,True, | Mobile Number is required

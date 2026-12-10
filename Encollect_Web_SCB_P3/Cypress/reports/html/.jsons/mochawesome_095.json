@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T19:25:40.161Z",
+    "end": "2026-11-24T19:26:38.847Z",
+    "duration": 58686,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "bdca25ad-fd13-42ac-9ff4-739c3ee0a892",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\GeoReportTestPage_1371.cy.js",
+      "file": "cypress\\e2e\\tests\\GeoReportTestPage_1371.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "8674f69b-9948-4862-878e-46514bccfc11",
+          "title": " Report - Geo Report - Logged in user to generate user travel report for agency user",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "User Travel Report - TC_ID_1371",
+              "fullTitle": " Report - Geo Report - Logged in user to generate user travel report for agency user User Travel Report - TC_ID_1371",
+              "timedOut": null,
+              "duration": 50783,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  georeportpage.GeoReportTestPage_1371();\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Geo Report' but never did.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Geo Report' but never did.\n    at DbsToScb.GeoReportTestPage_1371 (webpack://encollect_web/./cypress/e2e/pages/GeoReportPage.js:22:7)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/GeoReportTestPage_1371.cy.js:25:30)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "750911c4-aedc-4e45-bba4-b5fe1164b32e",
+              "parentUUID": "8674f69b-9948-4862-878e-46514bccfc11",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "750911c4-aedc-4e45-bba4-b5fe1164b32e"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 50783,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T18:47:55.717Z",
+    "end": "2026-11-24T18:48:45.609Z",
+    "duration": 49892,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "5b8a91d8-38d4-4343-a714-dc5aec7a7895",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AllocatedVsAchievedinsightsPageTest_245.cy.js",
+      "file": "cypress\\e2e\\tests\\AllocatedVsAchievedinsightsPageTest_245.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "e0206a6a-6705-4b65-a271-0ee581af2f70",
+          "title": "TC245- Allocated vs Achieved Insights-Allocated vs Achieved Insights  - show only 50 results",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC245- Allocated vs Achieved Insights-Allocated vs Achieved Insights  - show only 50 results",
+              "fullTitle": "TC245- Allocated vs Achieved Insights-Allocated vs Achieved Insights  - show only 50 results TC245- Allocated vs Achieved Insights-Allocated vs Achieved Insights  - show only 50 results",
+              "timedOut": null,
+              "duration": 42564,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonAllocatedVsAchived245();\n  // loginPage.logout();         \n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `div[class='d-flex align-items-center justify-content-between mb-4'] button[class='btn btn-primary btn-filter px-4 py-2 h-auto rounded-4']`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `div[class='d-flex align-items-center justify-content-between mb-4'] button[class='btn btn-primary btn-filter px-4 py-2 h-auto rounded-4']`, but never found it.\n    at InsightsPage.clickonAllocatedVsAchived245 (webpack://encollect_web/./cypress/e2e/pages/InsightsPage.js:6237:7)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/AllocatedVsAchievedinsightsPageTest_245.cy.js:26:29)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "9c2f4cfd-7636-48fd-8217-fd8c620fe2c4",
+              "parentUUID": "e0206a6a-6705-4b65-a271-0ee581af2f70",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "9c2f4cfd-7636-48fd-8217-fd8c620fe2c4"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 42564,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

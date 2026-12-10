@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T17:43:04.518Z",
+    "end": "2026-11-24T17:44:03.776Z",
+    "duration": 59258,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "d22416e8-95de-425d-bc7c-d5d5f48ee7c1",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AccountDetailsPageTest_127.cy.js",
+      "file": "cypress\\e2e\\tests\\AccountDetailsPageTest_127.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "3f26e38a-df43-4b0b-9acc-0d21b5568f5a",
+          "title": "Account Details - Account details/Feedback",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Account Details - TC_ID_127s - Click on update trail button",
+              "fullTitle": "Account Details - Account details/Feedback Account Details - TC_ID_127s - Click on update trail button",
+              "timedOut": null,
+              "duration": 54208,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(15000);\n  accountdetailsPage.FeedBackHistoryDetails127();\n  //loginPage.logout();\n});",
+              "err": {},
+              "uuid": "1a769dad-c5f8-4521-9c02-b8d0c007926e",
+              "parentUUID": "3f26e38a-df43-4b0b-9acc-0d21b5568f5a",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "1a769dad-c5f8-4521-9c02-b8d0c007926e"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 54208,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

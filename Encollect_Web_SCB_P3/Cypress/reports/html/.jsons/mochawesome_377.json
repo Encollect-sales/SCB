@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T01:52:27.890Z",
+    "end": "2026-11-25T01:53:29.439Z",
+    "duration": 61549,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "fc9e6959-f215-4a52-a9ac-5575c1c678b9",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\SystemSettingTestPage_1216.cy.js",
+      "file": "cypress\\e2e\\tests\\SystemSettingTestPage_1216.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "d27752db-841f-4061-8082-fc7264ac0fb2",
+          "title": "System Setting - Disposition code Master - Admin entered 500 records in standard disposition code master file with all mandatory data and the file size is 3MB.",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Master Upload- TC_ID_1216-The disposition code master file should get processed successfully because all mandatory data available in the file and file size is 3MB.",
+              "fullTitle": "System Setting - Disposition code Master - Admin entered 500 records in standard disposition code master file with all mandatory data and the file size is 3MB. Master Upload- TC_ID_1216-The disposition code master file should get processed successfully because all mandatory data available in the file and file size is 3MB.",
+              "timedOut": null,
+              "duration": 50705,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  systemsettingpage.SystemSettingTestPage_1216();\n});",
+              "err": {},
+              "uuid": "d977c74f-4969-4e07-a538-122266b183e5",
+              "parentUUID": "d27752db-841f-4061-8082-fc7264ac0fb2",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "d977c74f-4969-4e07-a538-122266b183e5"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 50705,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a23db04e27754983177f670644539d9,Telecaller,99829,Afton,Hirthe,afton@yopmail.com,8357617593,Audit and Risk,Audit Manager,Bangalore,False,

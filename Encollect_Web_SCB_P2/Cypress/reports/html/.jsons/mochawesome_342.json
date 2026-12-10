@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T00:30:15.889Z",
+    "end": "2026-11-25T00:31:18.039Z",
+    "duration": 62150,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "757ff612-08ab-417a-8cbf-f67902f5989e",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\MoneymovmentinsightsBankStaffPageTest_217.cy.js",
+      "file": "cypress\\e2e\\tests\\MoneymovmentinsightsBankStaffPageTest_217.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0fdc8b14-f18a-4000-b5c0-0b742e1bf723",
+          "title": "TC217- Money Movement Insights (Bank Staff)- select filter by combination threshold and receipt Date and check detailed analysis ",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC217 - Money Movement Insights (Bank Staff)- select filter by combination threshold and receipt Date and check detailed analysis ",
+              "fullTitle": "TC217- Money Movement Insights (Bank Staff)- select filter by combination threshold and receipt Date and check detailed analysis  TC217 - Money Movement Insights (Bank Staff)- select filter by combination threshold and receipt Date and check detailed analysis ",
+              "timedOut": null,
+              "duration": 56906,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonmoneymovementingistspage217();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "915a548d-2036-4740-8bb3-a590ea9cf850",
+              "parentUUID": "0fdc8b14-f18a-4000-b5c0-0b742e1bf723",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "915a548d-2036-4740-8bb3-a590ea9cf850"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 56906,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

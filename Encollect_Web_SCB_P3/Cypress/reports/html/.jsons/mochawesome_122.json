@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T19:52:56.443Z",
+    "end": "2026-11-24T19:53:57.383Z",
+    "duration": 60940,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "0839acbd-05a4-4906-8115-f69c241a5d3f",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\MoneyMovementReportTestPage_424.cy.js",
+      "file": "cypress\\e2e\\tests\\MoneyMovementReportTestPage_424.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "ced57cee-7199-4cf2-867d-e47fae0f58b1",
+          "title": "Report - Money Movement Report - Account To check if the values in the \"Recipted From Date\" to \"Recipet To Date\"  field is Alpha-Numeric Auto Predictive",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Money Movement Report - TC_ID_424",
+              "fullTitle": "Report - Money Movement Report - Account To check if the values in the \"Recipted From Date\" to \"Recipet To Date\"  field is Alpha-Numeric Auto Predictive Money Movement Report - TC_ID_424",
+              "timedOut": null,
+              "duration": 48928,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  reportpage.MoneyMovementReportTestPage_424();\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.ng-option`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `.ng-option`, but never found it.\n    at ReportsPage.MoneyMovementReportTestPage_424 (webpack://encollect_web/./cypress/e2e/pages/ReportsPage.js:4818:7)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/MoneyMovementReportTestPage_424.cy.js:25:27)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "6a7fa380-c9d7-41b4-982c-ea5842cd78a5",
+              "parentUUID": "ced57cee-7199-4cf2-867d-e47fae0f58b1",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "6a7fa380-c9d7-41b4-982c-ea5842cd78a5"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 48928,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

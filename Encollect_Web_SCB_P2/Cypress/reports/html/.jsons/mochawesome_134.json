@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T20:35:32.964Z",
+    "end": "2026-11-24T20:36:43.574Z",
+    "duration": 70610,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "1139a06e-faf3-41bf-b8e3-f6cf05c4c84a",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\CommunicationPageTest_186.cy.js",
+      "file": "cypress\\e2e\\tests\\CommunicationPageTest_186.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "b9facbdb-e1c1-4343-8e07-d2da9f3dc89b",
+          "title": "TC_ID_186 - Communication - Create communication Template type Letter with multiple language \"Hindi and English\"",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Communication - TC_ID_186 - Create communication Template type Letter with multiple language \"Hindi and English\" and allow access from account details Yes",
+              "fullTitle": "TC_ID_186 - Communication - Create communication Template type Letter with multiple language \"Hindi and English\" Communication - TC_ID_186 - Create communication Template type Letter with multiple language \"Hindi and English\" and allow access from account details Yes",
+              "timedOut": null,
+              "duration": 55894,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(5000);\n  communicationPage.communicationModule();\n  communicationPage.CreateCommunicationTemplate186();\n  // loginPage.logout();\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `select[formcontrolname=\"tone\"]`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `select[formcontrolname=\"tone\"]`, but never found it.\n    at CommunicationPage.CreateCommunicationTemplate186 (webpack://encollect_web/./cypress/e2e/pages/CommunicationPage.js:2836:3)\n    at Context.eval (webpack://encollect_web/./cypress/e2e/tests/CommunicationPageTest_186.cy.js:27:34)\n    at getRet (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "88bbae0a-cf1d-4595-a6ae-3c52c3d32634",
+              "parentUUID": "b9facbdb-e1c1-4343-8e07-d2da9f3dc89b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "88bbae0a-cf1d-4595-a6ae-3c52c3d32634"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 55894,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

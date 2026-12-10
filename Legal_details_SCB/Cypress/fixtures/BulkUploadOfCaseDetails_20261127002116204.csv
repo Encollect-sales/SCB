@@ -1,0 +1,4 @@
+File Number,Loan Account Number,Sub LAN,Case Filing Date,Forum (court),Case type,Case Number,Case Year,Petitioner,Respondent,CNR (district courts),Lawyer,Next Hearing Date,TransactionId,Status,Remarks
+"=""FN321016""","=""68210000005802""",,"=""2024-05-10""","=""Civil Court""","=""Recovery""","=""CASE2001""","=""2024""","=""Lee Becker""","=""Irma Fritsch""","=""CNR383873839431""","=""Nancy Rodriguez""","=""2028-12-31""","=""20261127002116204""",Success,
+"=""FN718263""","=""68210000005802""",,"=""2024-05-12""","=""Civil Court""","=""Recovery""","=""CASE2002""","=""2024""","=""Mr. Saul Kuhlman""","=""Isabel Nikolaus""","=""CNR891958260519""","=""Eloise Hintz""","=""2028-12-31""","=""20261127002116204""",Success,
+"=""FN360414""","=""68210000005802""",,"=""2024-05-15""","=""District Court""","=""Civil""","=""CASE2003""","=""2024""","=""Brenda Grant""","=""Claire Wuckert""","=""CNR773700517329""","=""Phyllis Mraz""","=""2028-12-31""","=""20261127002116204""",Success,

@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T22:31:54.930Z",
+    "end": "2026-11-24T22:32:49.995Z",
+    "duration": 55065,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "334aa21c-7532-4b11-b832-e30a17dd7194",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\InsightsTrailGapPageTest_064.cy.js",
+      "file": "cypress\\e2e\\tests\\InsightsTrailGapPageTest_064.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "cf3270c9-87de-4920-96ae-093459751e77",
+          "title": "TC64 - Trail Gap Insights - Trail Gap Insights - check Attempted vs Unattempted Accounts by Region graph",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC64 - Trail Gap Insights - Trail Gap Insights - check Attempted vs Unattempted Accounts  graph",
+              "fullTitle": "TC64 - Trail Gap Insights - Trail Gap Insights - check Attempted vs Unattempted Accounts by Region graph TC64 - Trail Gap Insights - Trail Gap Insights - check Attempted vs Unattempted Accounts  graph",
+              "timedOut": null,
+              "duration": 48710,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonTrailGapInsights064();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "9fa32fab-8890-4f6c-ace5-79c3acc2450a",
+              "parentUUID": "cf3270c9-87de-4920-96ae-093459751e77",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "9fa32fab-8890-4f6c-ace5-79c3acc2450a"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 48710,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T00:16:03.933Z",
+    "end": "2026-11-25T00:17:05.075Z",
+    "duration": 61142,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "dab84b80-396d-41ae-b413-d72ece262e0b",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\SystemSettingPageTest_1130.cy.js",
+      "file": "cypress\\e2e\\tests\\SystemSettingPageTest_1130.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "fa35616f-45bd-48e3-be62-2489ac0c797b",
+          "title": "System Setting - Master Upload",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Bucket Master - TC_ID_1130 - Admin entered 10 records in standard bucket master file with all mandatory data and the file size is 3MB(Threshold)",
+              "fullTitle": "System Setting - Master Upload Bucket Master - TC_ID_1130 - Admin entered 10 records in standard bucket master file with all mandatory data and the file size is 3MB(Threshold)",
+              "timedOut": null,
+              "duration": 53423,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  systemsettingPage.systemSettingModule();\n  systemsettingPage.BucketMaster1130();\n});",
+              "err": {},
+              "uuid": "13a1e557-2754-4a65-94c0-64eb9ace7a57",
+              "parentUUID": "fa35616f-45bd-48e3-be62-2489ac0c797b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "13a1e557-2754-4a65-94c0-64eb9ace7a57"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 53423,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a23dae75d3ccc8f7e7905c7aae0681b,Telecaller,77678,Shanel,Bogan,shanel@yopmail.com,5053982830,Audit and Risk,Audit Manager,Bangalore,False,

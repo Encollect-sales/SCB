@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a244165ed28a1d54d998018ab5135c0,Telecaller,81585,Laney,O'Kon,laney@yopmail.com,32453049,Branch Backend,Branch Manager,Bangalore,True, | Please enter valid Last Name | Mobile Number 10 digits are required

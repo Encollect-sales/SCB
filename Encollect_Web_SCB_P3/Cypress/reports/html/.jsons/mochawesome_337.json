@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T01:07:58.689Z",
+    "end": "2026-11-25T01:08:42.449Z",
+    "duration": 43760,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "e8efee40-7bcd-4b89-bf2a-ec0da229dc5b",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\SystemSettingTestPage_1143.cy.js",
+      "file": "cypress\\e2e\\tests\\SystemSettingTestPage_1143.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "31beba99-c930-4083-b89f-aa2ee6997d17",
+          "title": "System Setting - Master Upload - Admin uploaded base branch master file with 10 records but for 5 records branch code  is not updated.",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Master Upload- TC_ID_1143- An email will trigger on admin email id with an attachment.",
+              "fullTitle": "System Setting - Master Upload - Admin uploaded base branch master file with 10 records but for 5 records branch code  is not updated. Master Upload- TC_ID_1143- An email will trigger on admin email id with an attachment.",
+              "timedOut": null,
+              "duration": 39179,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  systemsettingpage.SystemSettingTestPage_1143();\n});",
+              "err": {},
+              "uuid": "f8442f2a-74a1-454b-be48-48a38a4260e5",
+              "parentUUID": "31beba99-c930-4083-b89f-aa2ee6997d17",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "f8442f2a-74a1-454b-be48-48a38a4260e5"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 39179,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

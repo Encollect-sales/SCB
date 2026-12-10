@@ -1,0 +1,2 @@
+Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
+1668,66668,yes,PTP,Kamna,2026-12-19,109,,Bulk upload,6963561226,Hudsonberg,50774 Kerluke Pines,vkixrefl@yopmail.com,permanent,new,11192026115104445,Error,Invalid DispositionCode

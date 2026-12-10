@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T23:49:27.657Z",
+    "end": "2026-11-24T23:50:35.614Z",
+    "duration": 67957,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "72c2892b-da65-4487-a21c-5cd0dafde9c4",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\MoneymovmentinsightsAgencyStaffPageTest_257.cy.js",
+      "file": "cypress\\e2e\\tests\\MoneymovmentinsightsAgencyStaffPageTest_257.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "b86da328-0833-4a53-96f6-5eeacf36c060",
+          "title": "TC257 - Money Movement Insights (Agency Staff)-   show 50 result only",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC257 -Money Movement Insights (Agency Staff)-   show 50 result only",
+              "fullTitle": "TC257 - Money Movement Insights (Agency Staff)-   show 50 result only TC257 -Money Movement Insights (Agency Staff)-   show 50 result only",
+              "timedOut": null,
+              "duration": 62933,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonmoneymovementingistspage257();\n  // loginPage.logout();         \n});",
+              "err": {
+                "message": "CypressError: Timed out retrying after 4050ms: `cy.select()` failed because this element is not visible:\n\n`<select _ngcontent-ng-c1747678233=\"\" name=\"itemsPerPage\" id=\"ItemsPerPage\" class=\"form-select ng-untouched ng-pristine ng-valid\">...</select>`\n\nThis element `<select#ItemsPerPage.form-select.ng-untouched.ng-pristine.ng-valid>` is not visible because its parent `<tab.tab-pane>` has CSS property: `display: none`\n\nFix this problem, or use `{force: true}` to disable error checking.\n\nhttps://on.cypress.io/element-cannot-be-interacted-with",
+                "estack": "CypressError: Timed out retrying after 4050ms: `cy.select()` failed because this element is not visible:\n\n`<select _ngcontent-ng-c1747678233=\"\" name=\"itemsPerPage\" id=\"ItemsPerPage\" class=\"form-select ng-untouched ng-pristine ng-valid\">...</select>`\n\nThis element `<select#ItemsPerPage.form-select.ng-untouched.ng-pristine.ng-valid>` is not visible because its parent `<tab.tab-pane>` has CSS property: `display: none`\n\nFix this problem, or use `{force: true}` to disable error checking.\n\nhttps://on.cypress.io/element-cannot-be-interacted-with\n    at runVisibilityCheck (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:148517:58)\n    at Object.isStrictlyVisible (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:148531:10)\n    at runAllChecks (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114860:26)\n    at retryActionability (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114928:16)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at whenStable (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:147344:68)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:147285:14)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromise0 (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1591:10)\n    at Promise._settlePromises (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1671:18)\n    at Promise._fulfill (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1615:18)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:5420:46)",
+                "diff": null
+              },
+              "uuid": "8fdca0ba-7493-4398-aea8-c893a02d5f1a",
+              "parentUUID": "b86da328-0833-4a53-96f6-5eeacf36c060",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "8fdca0ba-7493-4398-aea8-c893a02d5f1a"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 62933,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

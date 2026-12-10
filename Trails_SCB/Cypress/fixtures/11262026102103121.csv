@@ -1,0 +1,2 @@
+Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
+8768657,66668,yes,PTP,PTP,2026-12-26,109,,Bulk upload,8998334757,Fort Eric,93761 Bernier Port,isbnjsjn@yopmail.com,permanent,new,11262026102103121,Error,Account number does not exist in database

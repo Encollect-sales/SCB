@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a244169a941d0b3d7a8eca40c878ad1,FOS,84352,Theodore,Rowe,theodore@yopmail.com,1298689448,Branch Backend,,Bangalore,True, | Designation is Required

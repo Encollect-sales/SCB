@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a23dafebba73df0a4835305fb5a659c,Telecaller,36434,Francesco,Ruecker,francesco@yopmail.com,4386137151,Audit and Risk,Audit Manager,Bangalore,False,

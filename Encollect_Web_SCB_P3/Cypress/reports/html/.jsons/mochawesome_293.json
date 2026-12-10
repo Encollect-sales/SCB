@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T00:18:20.491Z",
+    "end": "2026-11-25T00:19:23.361Z",
+    "duration": 62870,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "75a472ec-ad7d-4cc0-b15f-2682ed8cd87f",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\SystemSettingPageTest_1133.cy.js",
+      "file": "cypress\\e2e\\tests\\SystemSettingPageTest_1133.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "d8e4a882-1a13-4f7c-8d38-1891ad2804be",
+          "title": "System Setting - Master Upload",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Bucket Master - TC_ID_1133 - Admin downloaded the standard bucket master file and entered 10 records of current bucket and uploaded the file back to ENCollect",
+              "fullTitle": "System Setting - Master Upload Bucket Master - TC_ID_1133 - Admin downloaded the standard bucket master file and entered 10 records of current bucket and uploaded the file back to ENCollect",
+              "timedOut": null,
+              "duration": 56474,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  systemsettingPage.systemSettingModule();\n  systemsettingPage.BucketMaster1133();\n});",
+              "err": {},
+              "uuid": "df384147-e956-4f80-b632-4006a1d5662a",
+              "parentUUID": "d8e4a882-1a13-4f7c-8d38-1891ad2804be",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "df384147-e956-4f80-b632-4006a1d5662a"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 56474,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

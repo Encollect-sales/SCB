@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T17:48:55.794Z",
+    "end": "2026-11-24T17:50:51.283Z",
+    "duration": 115489,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "7112583b-775f-4c1c-b9c1-30115d83aa36",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\AllocatedvsAchievedReoprtTestPage_005.cy.js",
+      "file": "cypress\\e2e\\tests\\AllocatedvsAchievedReoprtTestPage_005.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "f4374839-cc7a-46ec-9269-c1aab1d0f546",
+          "title": "TC_005 Reports - Allocated vs Achieved Report -Agency Staff - Click on Allocated vs Achieved Report then search reports ",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC_005 Reports - Allocated vs Achieved Report - Bank Staff - Click on Allocated vs Achieved Report then search reports and check pagination and next page button",
+              "fullTitle": "TC_005 Reports - Allocated vs Achieved Report -Agency Staff - Click on Allocated vs Achieved Report then search reports  TC_005 Reports - Allocated vs Achieved Report - Bank Staff - Click on Allocated vs Achieved Report then search reports and check pagination and next page button",
+              "timedOut": null,
+              "duration": 103307,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  reportpage.allocatedVsAchievedReports_005();\n});",
+              "err": {},
+              "uuid": "359aad66-a082-470b-8f85-f06c4ba01918",
+              "parentUUID": "f4374839-cc7a-46ec-9269-c1aab1d0f546",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "359aad66-a082-470b-8f85-f06c4ba01918"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 103307,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

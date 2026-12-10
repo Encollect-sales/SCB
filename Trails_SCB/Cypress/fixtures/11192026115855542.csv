@@ -1,0 +1,2 @@
+Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
+1668,66668,yes,PTP,PTP,2026-12-19,,,Bulk upload,9205190100,Goldenshire,280 Cremin Mills,kmyjgbaj@yopmail.com,permanent,new,11192026115855542,Error,PTP amount cannot be blank for disposition code PTP

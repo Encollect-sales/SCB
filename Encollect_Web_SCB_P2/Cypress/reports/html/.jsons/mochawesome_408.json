@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-25T01:46:44.782Z",
+    "end": "2026-11-25T01:48:01.015Z",
+    "duration": 76233,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "a02c2434-f974-472a-b8dd-23e55872ba2d",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\PaymentTestPage_170.cy.js",
+      "file": "cypress\\e2e\\tests\\PaymentTestPage_170.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "9dc886ca-7eee-477c-afde-82433c3ce76d",
+          "title": "Payment - Receipt Cancellation request Approval/Rejection",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Payment - TC_ID_170 -Receipt Cancellation request Approval/Rejection\"",
+              "fullTitle": "Payment - Receipt Cancellation request Approval/Rejection Payment - TC_ID_170 -Receipt Cancellation request Approval/Rejection\"",
+              "timedOut": null,
+              "duration": 65320,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(2000);\n  paymentpage.PaymentTestPage_170();\n});",
+              "err": {},
+              "uuid": "3b6b6fda-e4f2-4362-b2d1-803569ce90c1",
+              "parentUUID": "9dc886ca-7eee-477c-afde-82433c3ce76d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "3b6b6fda-e4f2-4362-b2d1-803569ce90c1"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 65320,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

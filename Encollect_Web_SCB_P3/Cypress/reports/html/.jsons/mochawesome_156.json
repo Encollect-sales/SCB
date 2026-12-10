@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T20:30:17.245Z",
+    "end": "2026-11-24T20:31:29.220Z",
+    "duration": 71975,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "4dab37c8-6977-4702-b6fa-b6d4c3cf7f7e",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\PermissionTestPage_14.cy.js",
+      "file": "cypress\\e2e\\tests\\PermissionTestPage_14.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "1f5659f8-efe4-41b9-b8c8-8b1bdab0fae4",
+          "title": "System Settings - permissions - user cannot enter a scgeme name and it shows a error",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "System Settings - permissions- TC_ID_14",
+              "fullTitle": "System Settings - permissions - user cannot enter a scgeme name and it shows a error System Settings - permissions- TC_ID_14",
+              "timedOut": null,
+              "duration": 58049,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  permissionpage.PermissionTestPage_14();\n});",
+              "err": {},
+              "uuid": "9ace0f2a-5e1c-42cc-832a-ffdf2714851b",
+              "parentUUID": "1f5659f8-efe4-41b9-b8c8-8b1bdab0fae4",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "9ace0f2a-5e1c-42cc-832a-ffdf2714851b"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 58049,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

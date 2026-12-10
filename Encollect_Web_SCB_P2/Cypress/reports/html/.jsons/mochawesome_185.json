@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T21:49:47.714Z",
+    "end": "2026-11-24T21:50:50.311Z",
+    "duration": 62597,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "c62a39ab-46cb-4694-b007-ff630b621895",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\InsightsSecondaryAllocationPageTest_030.cy.js",
+      "file": "cypress\\e2e\\tests\\InsightsSecondaryAllocationPageTest_030.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "07deccc2-0c89-456f-80bc-79d3848ba91a",
+          "title": "TC_030- Insights - Secondary Allocation Insights - Overview - Click Accounts by Allocation Status graph and check the reset cross filters button",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC_030 - Insights - Secondary Allocation Insights - Overview - Click Accounts by Allocation Status graph and check the reset cross filters button",
+              "fullTitle": "TC_030- Insights - Secondary Allocation Insights - Overview - Click Accounts by Allocation Status graph and check the reset cross filters button TC_030 - Insights - Secondary Allocation Insights - Overview - Click Accounts by Allocation Status graph and check the reset cross filters button",
+              "timedOut": null,
+              "duration": 49209,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "(0, _testDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  insightsPage.clickonSecondaryInsights030();\n  // loginPage.logout();         \n});",
+              "err": {},
+              "uuid": "8fcbdc19-7f85-4551-a81e-14758200f0fa",
+              "parentUUID": "07deccc2-0c89-456f-80bc-79d3848ba91a",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "8fcbdc19-7f85-4551-a81e-14758200f0fa"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 49209,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

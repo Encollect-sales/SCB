@@ -1,0 +1,2 @@
+Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
+4726428046987990,66668,yes,PTP,PTP,2026-12-26,109,,Bulk upload,6039925521,New Lance,4520 W Elm Street,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@yopmail.com,permanent,new,11262026094317781,Error,Agent code is invalid

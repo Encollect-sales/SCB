@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a24416ad26ae6430002a2f5e799c68c,Telecaller,44537,Daphne,Gottlieb,daphne@yopmail.com,4990966446,Audit and Risk,Arun Audit Manager,Bangalore,True, | Designation is invalid

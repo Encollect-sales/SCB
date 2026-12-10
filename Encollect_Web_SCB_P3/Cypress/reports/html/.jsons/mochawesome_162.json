@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T20:38:45.360Z",
+    "end": "2026-11-24T20:39:54.456Z",
+    "duration": 69096,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "2a7b46bb-186c-4e7b-a33c-4c2b86887a3d",
+      "title": "",
+      "fullFile": "cypress\\e2e\\tests\\PermissionTestPage_20.cy.js",
+      "file": "cypress\\e2e\\tests\\PermissionTestPage_20.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "eaced007-ce73-4fbe-858c-f5c57eb491c2",
+          "title": "System Settings - permissions - user can see the search permission scheme under the permissions ",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "System Settings - permissions - TC_ID_20",
+              "fullTitle": "System Settings - permissions - user can see the search permission scheme under the permissions  System Settings - permissions - TC_ID_20",
+              "timedOut": null,
+              "duration": 55475,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "(0, _TestDataUtils.getTestData)('loginData', 'login').then(user => {\n  loginPage.login(user.Companyname, user.email, user.password);\n  cy.wait(900);\n  permissionpage.PermissionTestPage_20();\n});",
+              "err": {
+                "message": "CypressError: Timed out retrying after 4050ms: `cy.click()` failed because the center of this element is hidden from view:\n\n`<a _ngcontent-ng-c2591573576=\"\" title=\"System Settings\" id=\"nav-item-1-system-settings\">...</a>`\n\nFix this problem, or use `{force: true}` to disable error checking.\n\nhttps://on.cypress.io/element-cannot-be-interacted-with",
+                "estack": "CypressError: Timed out retrying after 4050ms: `cy.click()` failed because the center of this element is hidden from view:\n\n`<a _ngcontent-ng-c2591573576=\"\" title=\"System Settings\" id=\"nav-item-1-system-settings\">...</a>`\n\nFix this problem, or use `{force: true}` to disable error checking.\n\nhttps://on.cypress.io/element-cannot-be-interacted-with\n    at ensureIsDescendent (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114519:66)\n    at ensureDescendents (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114555:5)\n    at possiblyScrollMultipleTimes (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114662:22)\n    at scrollContainers (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114684:16)\n    at possiblyScrollMultipleTimes (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114681:20)\n    at possiblyScrollMultipleTimes (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114674:24)\n    at scrollContainers (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114684:16)\n    at ensureDescendentsAndScroll (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114688:14)\n    at ensureElIsNotCovered (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114692:5)\n    at runAllChecks (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114891:52)\n    at retryActionability (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:114928:16)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:4285:29)\n    at whenStable (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:147344:68)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:147285:14)\n    at tryCatcher (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromise0 (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1591:10)\n    at Promise._settlePromises (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1671:18)\n    at Promise._fulfill (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:1615:18)\n    at <unknown> (https://entqa.sumeruentiger.com/__cypress/runner/cypress_runner.js:5420:46)",
+                "diff": null
+              },
+              "uuid": "7e64fee6-c449-475c-a737-a272b1c685da",
+              "parentUUID": "eaced007-ce73-4fbe-858c-f5c57eb491c2",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "7e64fee6-c449-475c-a737-a272b1c685da"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 55475,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

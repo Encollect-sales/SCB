@@ -1,0 +1,2 @@
+Id,UserType,EmployeeId,FirstName,LastName,EmailId,MobileNumber,Department,Designation,BranchName,IsFailed,FailureReason
+3a244162207ab3037046e9d2d33cfd9d,Telecaller,57484,Elyssa,Kassulke,dbste89ststaf@$!f0788@yopmail.com,9480056202,Audit and Risk,Audit Manager,Bangalore,True, | Enter valid email
