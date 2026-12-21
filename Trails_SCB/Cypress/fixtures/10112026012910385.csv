@@ -1,3 +1,0 @@
-Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
-1668,66668,yes,PTP,PTP,2026-11-10,109,,Bulk upload,5155128969,Hackensack,49584 Roman Corners,wpkwfhpp@yopmail.com,permanent,new,10112026012910385,Success,
-187@#65,66668,yes,PTP,PTP,2026-11-10,109,,Bulk upload,5155128969,Hackensack,49584 Roman Corners,wpkwfhpp@yopmail.com,permanent,new,10112026012910385,Error,Account number does not exist in database

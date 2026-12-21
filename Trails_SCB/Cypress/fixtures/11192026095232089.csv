@@ -1,2 +1,0 @@
-Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
-1668,66668,yes,PTP,PTP,2026-11-18,109,,Bulk upload,7044345603,Pearl City,1745 School Lane,fjicgqqz@yopmail.com,permanent,new,11192026095232089,Error,Next action date cannot be less than current date

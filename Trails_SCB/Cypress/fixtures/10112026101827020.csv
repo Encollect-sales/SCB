@@ -1,2 +1,0 @@
-Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
-1668,66668,Maybe,PTP,PTP,2026-11-10,109,,Bulk upload,5472065769,Abrahamworth,20538 Mertz Walk,lpnzydlg@yopmail.com,permanent,new,10112026101827020,Error,Invalid right party contact.

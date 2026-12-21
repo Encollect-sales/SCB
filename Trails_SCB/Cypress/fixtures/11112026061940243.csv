@@ -1,2 +1,0 @@
-Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
-4726428046987990,66668,yes,PTP,PTP,,109,,Bulk upload,8783335445,Port Justina,859 Mill Street,wnwbaoqu@yopmail.com,permanent,new,11112026061940243,Error,Next action date cannot be blank for disposition code PTP

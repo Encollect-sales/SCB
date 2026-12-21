@@ -1,2 +1,0 @@
-Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
-4726428046987990,66668,yes,PTP,PTP,2026-11-25,109,,Bulk upload,1774229829,Port Domenick,79751 Julie Isle,szdsmpcc@yopmail.com,permanent,new,11262026084421842,Error,Next action date cannot be less than current date

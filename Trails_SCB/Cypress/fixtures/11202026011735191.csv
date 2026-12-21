@@ -1,2 +1,0 @@
-Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
-4726428046987990,66668,yes,,PTP,2026-12-20,109,,Bulk upload,8794387855,East Cullen,3332 Hackett Isle,jisaahmu@yopmail.com,permanent,new,11202026011735191,Error,DispositionCodeGroup is blank

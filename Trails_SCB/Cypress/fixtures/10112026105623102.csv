@@ -1,2 +1,0 @@
-Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
-1668,66668,yes,PTP,PTP,2026-10-10,109,,Bulk upload,7681850619,Powlowskiside,19862 Ivah Ports,cpboihwf@yopmail.com,permanent,new,10112026105623102,Error,Next action date cannot be less than current date

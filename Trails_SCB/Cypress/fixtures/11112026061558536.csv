@@ -1,2 +1,0 @@
-Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
-4726428046987990,66668,yes,PTP,PTP,2026-11-10,109,,Bulk upload,7311086251,Reagantown,9726 Tyra Junction,wthliaun@yopmail.com,permanent,new,11112026061558536,Error,Next action date cannot be less than current date

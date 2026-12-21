@@ -1,2 +1,0 @@
-Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
-187 65,66668,yes,PTP,PTP,2026-12-11,109,,Bulk upload,8618823077,Fort Evan,207 Lydia Overpass,kmxoqsjr@yopmail.com,permanent,new,11112026073335968,Error,Account number does not exist in database

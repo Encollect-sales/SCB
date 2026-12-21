@@ -1,2 +1,0 @@
-Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
-1668,66668,yes,PTP,PTP,,109,,Bulk upload,1147358543,South Archibaldchester,34190 Hegmann Mount,xmflpykm@yopmail.com,permanent,new,11192026095614487,Error,Next action date cannot be blank for disposition code PTP

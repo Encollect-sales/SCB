@@ -1,2 +1,0 @@
-Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
-1668,66668,yes,PTP,PTP,2026-10-12,109,,Bulk upload,8036565654,Fort Lawsonstad,9770 Christophe Mountains,iwkinaab@yopmail.com,permanent,new,11112026075331743,Error,Next action date cannot be less than current date

@@ -1,2 +1,0 @@
-Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
-111111111111111111111111111111111111111111111111111,66668,yes,PTP,PTP,2026-12-19,109,,Bulk upload,6366335323,Alafaya,161 N Court Street,ysvrftdk@yopmail.com,permanent,new,11192026093037073,Error,Account number does not exist in database

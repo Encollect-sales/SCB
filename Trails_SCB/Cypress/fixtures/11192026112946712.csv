@@ -1,2 +1,0 @@
-Agreement id,Agent ENCollect Code,RightPartyContact,DispositionCodeGroup,DispositionCode,Next Action Date,PTPAmount,NextActionCode,Remarks,Newcontactnumber,NewArea,NewAddress,NewEmailID,AddressType,PickupAddress,WorkRequestId,UploadStatus,ErrorMessage
-187 65,66668,yes,PTP,PTP,2026-12-19,109,,Bulk upload,9468680542,Elizabethside,5739 S Water Street,mhmrdwuj@yopmail.com,permanent,new,11192026112946712,Error,Account number does not exist in database
